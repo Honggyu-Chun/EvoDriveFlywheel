@@ -3,7 +3,7 @@
 **A Failure-driven Data Flywheel for Continuous Improvement of End-to-End Autonomous Driving**
 
 ## 프로젝트 목적
-Camera-only E2E 주행 모델을 MORAI에서 실행하고, 주행 실패를 분석하여 관련 데이터를 검색·선별·추가 취득하고 재학습하는 순환형 연구 플랫폼을 구축한다. 반복 실험에서 확인되는 기술적 한계와 비효율을 연구 문제로 정의하고 개선 방법론을 검증한다. 장기 목표는 실시간 경량 VLA 및 자율주행 경진대회 참가, 학술 논문화이다. 구체적인 방법론과 novelty는 아직 확정하지 않았다.
+Camera-only E2E 주행 모델을 CARLA에서 실행하고, 주행 실패를 분석하여 관련 데이터를 검색·선별·추가 취득하고 재학습하는 순환형 연구 플랫폼을 구축한다. 반복 실험에서 확인되는 기술적 한계와 비효율을 연구 문제로 정의하고 개선 방법론을 검증한다. 장기 목표는 실시간 경량 VLA 및 자율주행 경진대회 참가, 학술 논문화이다. 구체적인 방법론과 novelty는 아직 확정하지 않았다.
 
 ## 확정된 기술 요구사항
 
@@ -13,20 +13,22 @@ Camera-only E2E 주행 모델을 MORAI에서 실행하고, 주행 실패를 분�
 | LEAD 기준 소스 | `main` 계열, v1.5.1 릴리스 |
 | 데이터 프레임워크 | py123d / Apache Arrow |
 | 인지 입력 | Camera-only (LiDAR/Radar 미사용); Ego state 및 navigation 활용 |
-| 시뮬레이터 | MORAI 학교 전용 버전 |
+| 연구 시뮬레이터 | **CARLA 0.9.16**, 공식 LEAD 평가 파이프라인 |
+| 향후 배포·경진대회 | MORAI 학교 전용 버전 |
+| 초기 전문가·제어기 | 공식 LEAD Expert와 Controller |
 | 시뮬레이션/취득 PC | Ubuntu 20.04.6 LTS, i7-13700 (16C/24T), RAM 약 32GB, RTX 4080 SUPER 16GB, NVIDIA driver 560.35.03 (`nvidia-smi` CUDA 12.6, 시스템 Toolkit 11.1/11.8, PyTorch Runtime 12.8) |
 | 학습 서버 | RTX A5000 24GB × 3, 공개 체크포인트 기반 반복 fine-tuning |
-| 실시간 요구 | MORAI 동시 실행 중 최신 센서 관측 기반 새 planning 결과 10Hz 이상, end-to-end latency 100ms 이내 목표 |
+| 실행 성능 목표 | CARLA 연구에서는 wall-clock 처리율과 real-time factor를 보고한다. 향후 MORAI 배포에서는 fresh planning 10 Hz 이상과 end-to-end 100 ms 이내를 검증한다. |
 | 검증 | mean/p95/p99 latency, deadline miss rate, VRAM, 재학습 가능 여부 |
 | 장기 모델 | Camera-only lightweight VLA; 초기 TFv6 자체는 VLA가 아님 |
 
-Phase 2에서 공식 체크포인트의 카메라 rig, 좌표계와 입출력 계약을 확인했다. MORAI 이식과 10 Hz 폐루프, 학습 서버 실측은 후속 단계다. 내부 접속 주소 및 비공개 데이터는 공개 저장소에 기록하지 않는다. [TFv6 입력·출력 계약](docs/03_MODEL_INPUT_OUTPUT.md)
+CARLA에서는 모델 입력, 교사 수집, py123d 데이터 저장, 모델 학습과 평가에 공식 LEAD 파이프라인을 우선 사용한다. 개발의 초점은 주행 실패 분석과 모델·데이터 개선에 둔다. MORAI 연동은 시뮬레이터 간 일반화와 학술·경진대회 검증 단계에 배치한다. [CARLA 폴더 구조](CARLA/README.md) · [TFv6 입력·출력 계약](docs/03_MODEL_INPUT_OUTPUT.md)
 
 ## Data Flywheel
 
 ```mermaid
 flowchart TD
-    A[TFv6 Driving Model] --> B[MORAI Closed-loop Driving]
+    A[TFv6 Driving Model] --> B[CARLA Closed-loop Driving]
     B --> C[Evaluation and Logging]
     C --> D[Failure Analysis]
     D --> E[Targeted Data Retrieval and Acquisition]
@@ -39,6 +41,8 @@ flowchart TD
 시뮬레이션 PC는 MORAI 실행·데이터 취득·주행 평가 및 추론을 담당하는 것을 목표로 하며, 학습 서버는 데이터 처리 및 모델 업데이트를 담당한다. 상세 배치와 전송 방식은 미정이다. 모델/데이터/평가 이력과 실험 조건을 추적한다. 학습 풀, 개선 피드백 세트, 검증 세트 및 최종 테스트 세트를 분리한다. 모델 실패 궤적을 그대로 전문가 정답으로 사용하지 않으며 별도의 유효한 supervision을 확보한다.
 
 ## 기존 `molit_e2e` 구현 참고
+
+MORAI를 다시 연결할 때 사용할 구현 기록이다. 좌표·센서·제어 연결은 [MORAI 연동 요구사항](docs/09_MORAI_INTEGRATION_REQUIREMENTS.md)에 보존한다.
 
 - [Expert Recovery](Expert/README.md) — GT 기반 교사 주행, MPC 복구, 단독 데이터 수집 검증
 - [DAgger](DAgger/README.md) — 모델과 교사 사이의 제어권 전환, 복구 라벨, 재학습 연결
@@ -57,13 +61,20 @@ EvoDriveFlywheel의 초기 재현 기준은 LEAD `main` v1.5.1의 Vision-only Re
 
 ## 단계별 개발 계획
 
-1. Baseline 소스 분석 및 모델 로딩/독립 추론 검증
-2. MORAI 센서·navigation·차량 제어 연동 및 10Hz 검증
-3. 전문가 데이터 취득 및 학습 데이터 구성, A5000 3장 fine-tuning 검증
-4. Closed-loop 평가 및 실패 사례 기록·분석
-5. 실패 기반 데이터 검색·취득·재학습·재평가 연결
-6. 파이프라인 병목 분석, 연구 질문 정의 및 통제 비교 실험
-7. 반복 모델 개선, 경량 VLA 확장, 논문화 및 경진대회 검증
+| Phase | 개발 단계 | 상태 |
+|---|---|---|
+| 0 | Project Definition | 완료 |
+| 1 | LEAD Environment Setup | 완료 |
+| 2 | TFv6 Baseline Verification | 완료 |
+| 3 | CARLA Environment & Closed-loop Baseline | 완료 |
+| 4 | Official Data & Training Verification | 예정 |
+| 5 | Expert Data Generation | 예정 |
+| 6 | Baseline Evaluation & Failure Analysis | 예정 |
+| 7 | Failure-driven Data Flywheel | 예정 |
+| 8 | Model & Data Research | 예정 |
+| 9 | VLA Extension | 예정 |
+| 10 | MORAI Deployment | 예정 |
+| 11 | Real-time & Competition Validation | 예정 |
 
 ScaleDrive, BridgeDrive, DRIFT, SimLingo는 후속 연구 참고 후보이며 도입 확정 사항이 아니다.
 
@@ -89,4 +100,4 @@ ScaleDrive, BridgeDrive, DRIFT, SimLingo는 후속 연구 참고 후보이며 �
 
 ## Current status
 
-**Phase 2 완료.** 64,044,368개 파라미터의 공식 seed 0 모델이 엄격한 가중치 로딩 및 공개 CARLA 연속 세 관측 추론을 통과했다. RTX 4080 SUPER에서 공식 BF16 설정의 p99는 모델 단독 14.36 ms, 20개 관측의 offline pipeline 23.31 ms였다. 다음은 MORAI 카메라·navigation·제어 연동 및 전체 10 Hz 측정이다. [환경과 검증 명령](TFv6/README.md) · [벤치마크](docs/08_INFERENCE_BENCHMARK.md) · [MORAI 연동 요구사항](docs/09_MORAI_INTEGRATION_REQUIREMENTS.md)
+**Phase 3 완료.** CARLA 0.9.16과 공식 추가 지도를 설치하고, TFv6 Vision-only seed 0이 공식 LEAD Controller로 Town04·Town07의 Bench2Drive 단일 경로를 각각 완주했다. 두 경로의 완료율과 Driving Score가 각각 100이었다. Town07의 Epic·Numba 2스레드 실행은 실제 새 계획 6.42 Hz 및 real-time factor 0.319×를 기록했다. 다음은 공개 공식 데이터와 소규모 학습 검증이다. [CARLA 폴더 구조](CARLA/README.md) · [Phase 3 실측](docs/13_CARLA_BASELINE_VERIFICATION.md)

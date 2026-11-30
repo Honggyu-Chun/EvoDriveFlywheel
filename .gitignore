@@ -3,3 +3,8 @@
 /TFv6/checkpoints/
 /TFv6/phase2-local/
 /TFv6/tools/__pycache__/
+/CARLA/sim/
+/CARLA/cache/
+/CARLA/runs/
+/CARLA/data/
+/CARLA/tools/**/__pycache__/

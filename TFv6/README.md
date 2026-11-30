@@ -116,4 +116,8 @@ TFv6/.venv/bin/python -Bu TFv6/tools/verify_baseline.py
 TFv6/.venv/bin/python -Bu TFv6/tools/benchmark_baseline.py
 ```
 
-체크포인트, 원본 로그, 측정 JSON은 Git에서 제외한 `TFv6/checkpoints/`, `TFv6/phase2-local/`에 저장된다. 다음 단계 요구사항은 [MORAI 연동](../docs/09_MORAI_INTEGRATION_REQUIREMENTS.md)에 기록했다. MORAI 폐루프 10 Hz와 A5000 학습은 이 단계에서 미검증이다.
+체크포인트, 원본 로그, 측정 JSON은 Git에서 제외한 `TFv6/checkpoints/`, `TFv6/phase2-local/`에 저장된다. Phase 2에서의 미검증 범위는 시뮬레이터 폐루프와 A5000 학습이다. MORAI 설계 기록은 향후 배포 단계에서 참조한다. [MORAI 연동 요구사항](../docs/09_MORAI_INTEGRATION_REQUIREMENTS.md)
+
+## Phase 3 CARLA 폐루프
+
+이 가상환경과 seed 0 체크포인트를 연구용 CARLA 0.9.16에 연결해 공식 Town04와 Town07 경로 완주를 검증했다. CARLA 바이너리·지도는 [CARLA 구조](../CARLA/README.md)의 `sim/`, 측정 결과는 `runs/`에 둔다. 서버와 추가 지도 설치, 공식 LEAD 평가기 실행 및 연결 검사는 단계별 문서에서 확인한다. [환경 구축](../docs/11_CARLA_ENVIRONMENT_SETUP.md) · [폐루프 파이프라인](../docs/12_CARLA_CLOSED_LOOP_PIPELINE.md) · [주행 검증](../docs/13_CARLA_BASELINE_VERIFICATION.md)
