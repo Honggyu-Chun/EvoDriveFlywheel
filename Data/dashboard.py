@@ -28,6 +28,8 @@ from auth import load_credentials
 from integrity import ANCHOR_US, CAMERAS, IMAGE_TYPES, read_arrow
 from quality import atomic_json, check
 from raw import MANIFEST, confined, read_json, sha256
+from research_review import JUDGMENTS, event_queue, review_scope
+import review_media
 from samples import (
     ExactDataset,
     ExactScenes,
@@ -75,22 +77,59 @@ def scene_identity(report, row):
     }
 
 
-def create_app(root, reviewer, credentials, purpose="research"):
+def create_app(root, reviewer, credentials, purpose="research", *, evaluation_root=None, evaluation_test_reviews=False,
+               pilot_evaluation_root=None, pilot_native_infra_root=None, pilot_native_capture_root=None,
+               independent_reference_root=None, independent_reference_test=False, independent_reference_read_only=False,
+               independent_reference_approved_reviewer=None, native_diagnosis_review_root=None, native_diagnosis_review_test=False, native_diagnosis_approved_reviewer=None):
+    blind = independent_reference_root is not None
+    diagnosis_only = native_diagnosis_review_root is not None
+    if diagnosis_only:
+        if (blind or purpose != "verification" or pilot_native_capture_root is None or evaluation_test_reviews or
+                any(x is not None for x in (evaluation_root, pilot_evaluation_root, pilot_native_infra_root))):
+            raise ValueError("Native diagnosis review requires its own authenticated official evaluation instance")
+        if native_diagnosis_review_test:
+            if native_diagnosis_approved_reviewer is not None:
+                raise ValueError("Technical diagnosis review cannot be combined with a research reviewer")
+        elif not native_diagnosis_approved_reviewer or native_diagnosis_approved_reviewer != credentials["username"]:
+            raise ValueError("Native research review requires the explicitly approved authenticated reviewer")
+    elif native_diagnosis_review_test or native_diagnosis_approved_reviewer is not None:
+        raise ValueError("Native diagnosis review requires its separated ledger root")
+    if blind and (purpose != "verification" or pilot_native_capture_root is None or
+                  evaluation_test_reviews or any(x is not None for x in (evaluation_root, pilot_evaluation_root, pilot_native_infra_root))):
+        raise ValueError("Independent reference requires its own authenticated verification instance")
+    if not blind and (independent_reference_test or independent_reference_read_only
+                      or independent_reference_approved_reviewer is not None):
+        raise ValueError("Independent reference storage is required")
+    if independent_reference_test and independent_reference_approved_reviewer is not None:
+        raise ValueError("Technical independent reference cannot be combined with a research reviewer")
+    if evaluation_test_reviews and evaluation_root is None:
+        raise ValueError("Evaluation test reviews require isolated storage")
+    pilot_roots = (pilot_evaluation_root, pilot_native_infra_root, pilot_native_capture_root)
+    if pilot_evaluation_root is not None and any(pilot_roots[1:]):
+        raise ValueError("Select a draft or native Pilot verification store")
+    evaluation_catalog = any(path is not None for path in (evaluation_root, *pilot_roots[1:]))
+    for feature_root in (evaluation_root, *pilot_roots):
+        if feature_root is None:
+            continue
+        expert = Path(root).resolve()
+        evaluation = Path(feature_root).resolve(strict=True)
+        if (purpose != "verification" or evaluation.is_relative_to(expert)
+                or expert.is_relative_to(evaluation)):
+            raise ValueError("Evaluation replay requires separate verification storage")
     app = Flask(__name__, static_folder="web", static_url_path="/assets")
+    cookie = ("__Host-evo-reference-test" if independent_reference_test else "__Host-evo-reference") if blind else "__Host-evo-review"
+    if diagnosis_only:
+        cookie = "__Host-evo-native-diagnosis-test" if native_diagnosis_review_test else "__Host-evo-native-diagnosis"
     app.config.update(
         MAX_CONTENT_LENGTH=1 << 20,
         SECRET_KEY=credentials["secret_key"],
-        SESSION_COOKIE_NAME="__Host-evo-review",
+        SESSION_COOKIE_NAME=cookie,
         SESSION_COOKIE_SECURE=True,
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Strict",
         SESSION_REFRESH_EACH_REQUEST=False,
         PERMANENT_SESSION_LIFETIME=12 * 60 * 60,
     )
-    repo = Repository(root)
-    worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="quality")
-    jobs = {}
-    jobs_lock = Lock()
     login_lock = Lock()
     failures = deque()
 
@@ -153,7 +192,8 @@ def create_app(root, reviewer, credentials, purpose="research"):
     @app.after_request
     def secure(response):
         response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Cache-Control"] = "no-store"
+        private_pilot = (pilot_native_infra_root is not None or pilot_native_capture_root is not None) and request.path.startswith("/api/pilot/")
+        response.headers["Cache-Control"] = "private, no-store" if private_pilot or blind else "no-store"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' blob:; style-src 'self'; script-src 'self'; frame-ancestors 'none'"
         )
@@ -168,6 +208,37 @@ def create_app(root, reviewer, credentials, purpose="research"):
             if isinstance(error, ValueError)
             else "Requested record or source is unavailable"
         ), 400
+
+    if blind:
+        from phase6_independent_reference import register_reference
+
+        approved = bool(independent_reference_approved_reviewer
+                        and independent_reference_approved_reviewer == credentials["username"])
+        read_only = independent_reference_read_only or not (independent_reference_test or approved)
+        register_reference(app, pilot_native_capture_root, independent_reference_root, technical=independent_reference_test,
+                           read_only=read_only)
+        return app
+
+    if diagnosis_only:
+        from phase6_evaluation_catalog import register_evaluation_catalog
+        from phase6_live_preview import register_live_preview
+        from phase6_native_capture import NativeCaptureStore
+        from phase6_native_review import NativeDiagnosisAccess
+
+        capture = NativeCaptureStore(pilot_native_capture_root)
+        access = NativeDiagnosisAccess(capture, native_diagnosis_review_root, technical=native_diagnosis_review_test,
+                                       approved_reviewer=credentials["username"])
+        register_live_preview(app, capture, native_capture=True, diagnosis_reviews=access)
+        register_evaluation_catalog(app, None, capture, None)
+        access.restrict_app(app)
+        return app
+
+    repo = Repository(root)
+    worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="quality")
+    jobs = {}
+    video_worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="review-video-cpu")
+    video_tasks = {}
+    jobs_lock = Lock()
 
     @app.get("/")
     def index():
@@ -202,7 +273,7 @@ def create_app(root, reviewer, credentials, purpose="research"):
                 )
                 summary["eligible"] = sum(row["eligible"] for row in report["scenes"])
                 summaries.append(summary)
-        return jsonify(revision=revision, collections=summaries, purpose=purpose)
+        return jsonify(revision=revision, collections=summaries, purpose=purpose, evaluation_catalog=evaluation_catalog)
 
     @app.get("/api/collection/<collection>")
     def collection_detail(collection):
@@ -398,6 +469,82 @@ def create_app(root, reviewer, credentials, purpose="research"):
             collection, (metadata.st_ino, metadata.st_mtime_ns, metadata.st_size)
         )
 
+    @app.get("/api/collection/<collection>/review-events")
+    def review_events(collection):
+        with repo.session() as db:
+            revision = repo.revision(db)
+            report, quality = repo.evaluate(db, collection, purpose)
+            audit = repo.actions(db, collection, purpose)
+        return jsonify(
+            revision=revision, quality_hash=quality, judgments=JUDGMENTS,
+            events=event_queue(report, audit.values(), quality),
+            report={
+                **{key: report[key] for key in (
+                    "collection_id", "episode_id", "spec", "source_hash", "episode_status"
+                )},
+                "scenes": [
+                    {key: row[key] for key in (
+                        "id", "anchor_us", "view", "status", "log", "exclusion",
+                        "structural_exclusion", "eligible",
+                    )}
+                    for row in report["scenes"]
+                ],
+            },
+        )
+
+    @app.post("/api/collection/<collection>/review-scope/<operation>")
+    def scoped_review(collection, operation):
+        body = request.get_json()
+        if operation not in ("preview", "commit"):
+            abort(404)
+        if not isinstance(body, dict):
+            raise ValueError("검수 요청의 내용을 확인하세요.")
+        return jsonify(review_scope(
+            repo, collection, purpose, reviewer, body, dry_run=operation == "preview"
+        ))
+
+    def video_bundle(collection, view, quality):
+        report, actual, _ = read_report(collection)
+        if quality != actual:
+            raise ValueError("품질 보고서가 변경됐습니다. 새로고침 후 영상을 다시 여세요.")
+        raw = confined(repo.root, "raw", collection)
+        if sha256(confined(raw, MANIFEST)) != report["source_hash"]:
+            raise ValueError("원본 Manifest가 품질 보고서와 다릅니다.")
+        return report, review_media.directory(repo.root, report, quality, view)
+
+    @app.route("/api/collection/<collection>/media/<view>/<quality>", methods=["GET", "POST"])
+    def media_status(collection, view, quality):
+        report, folder = video_bundle(collection, view, quality)
+        if folder.is_dir():
+            return jsonify(status="READY", manifest=review_media.manifest_for(folder))
+        # A completed failure can be retried explicitly. A single CPU worker
+        # bounds parallel encodes, and the cache locks across processes.
+        with jobs_lock:
+            for key, task in list(video_tasks.items()):
+                if task.done() and task.exception() is None:
+                    video_tasks.pop(key)
+            future = video_tasks.get(folder)
+            if request.method == "POST" and (future is None or future.done()):
+                future = video_tasks[folder] = video_worker.submit(
+                    review_media.build, repo.root, report, quality, view
+                )
+        if future is None:
+            return jsonify(status="MISSING")
+        if not future.done():
+            return jsonify(status="GENERATING"), 202
+        if future.exception() is not None:
+            app.logger.warning("Review video %s/%s failed: %s", collection, view, future.exception())
+            return jsonify(status="FAILED", error="영상을 준비하지 못했습니다. 원본 프레임으로 보거나 다시 시도하세요.")
+        return jsonify(status="READY", manifest=review_media.manifest_for(folder))
+
+    @app.get("/api/collection/<collection>/media/<view>/<quality>/<artifact>")
+    def media_file(collection, view, quality, artifact):
+        _, folder = video_bundle(collection, view, quality)
+        files = {"mosaic.mp4": "video/mp4", "timeline.json": "application/json"}
+        if artifact not in files or not folder.is_dir():
+            abort(404)
+        return send_file(confined(folder, artifact), mimetype=files[artifact], conditional=True)
+
     def get_scene(collection, anchor, view):
         report, digest, rows = read_report(collection)
         row = rows.get((anchor, view))
@@ -541,6 +688,7 @@ def create_app(root, reviewer, credentials, purpose="research"):
                 )
                 + shift
             ],
+            world_transform={"origin": np.asarray(center).tolist(), "yaw_rad": float(yaw)},
             expert_original=local(meta.get("route_original", meta["route"])),
             expert_modified=local(meta["route"]),
             ego_future=local(future) if future else [],
@@ -760,6 +908,33 @@ def create_app(root, reviewer, credentials, purpose="research"):
         repo.set_current(body["version"], body["sha256"])
         return jsonify(current=body["version"])
 
+    synthetic = infra = capture = None
+    if evaluation_root is not None:
+        from phase6_replay import register_replay
+
+        synthetic = register_replay(app, evaluation_root, test_reviews=evaluation_test_reviews)
+    if pilot_evaluation_root is not None:
+        from phase6_live import LiveStore
+        from phase6_live_preview import register_live_preview
+
+        register_live_preview(app, LiveStore(pilot_evaluation_root))
+    if pilot_native_infra_root is not None:
+        from phase6_live_preview import register_live_preview
+        from phase6_native_infra import NativeInfraStore
+
+        infra = NativeInfraStore(pilot_native_infra_root)
+    if pilot_native_capture_root is not None:
+        from phase6_live_preview import register_live_preview
+        from phase6_native_capture import NativeCaptureStore
+
+        capture = NativeCaptureStore(pilot_native_capture_root)
+        register_live_preview(app, capture, native_capture=True, infra_store=infra)
+    elif infra is not None:
+        register_live_preview(app, infra, native_infra=True)
+    if evaluation_catalog:
+        from phase6_evaluation_catalog import register_evaluation_catalog
+
+        register_evaluation_catalog(app, synthetic, capture, infra)
     return app
 
 
@@ -769,17 +944,44 @@ def main():
     parser.add_argument("--reviewer", required=True)
     parser.add_argument("--credentials", type=Path, required=True)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--evaluation-root", type=Path)
+    parser.add_argument("--evaluation-test-reviews", action="store_true")
+    pilot = parser.add_mutually_exclusive_group()
+    pilot.add_argument("--pilot-evaluation-root", type=Path)
+    pilot.add_argument("--pilot-native-capture-root", type=Path)
+    parser.add_argument("--pilot-native-infra-root", type=Path)
+    parser.add_argument("--independent-reference-root", type=Path)
+    parser.add_argument("--independent-reference-test", action="store_true")
+    parser.add_argument("--independent-reference-read-only", action="store_true", help="Keep independent reference read-only even with approval")
+    parser.add_argument("--independent-reference-approved-reviewer", metavar="USERNAME",
+                        help="Enable research writes only for this exact authenticated username")
+    parser.add_argument("--native-diagnosis-review-root", type=Path)
+    parser.add_argument("--native-diagnosis-review-test", action="store_true")
+    parser.add_argument("--native-diagnosis-approved-reviewer")
     parser.add_argument(
         "--purpose", choices=("research", "verification"), default="research"
     )
     args = parser.parse_args()
     root = args.root.resolve()
-    root.relative_to(ROOT)
+    if args.pilot_native_capture_root is not None and args.purpose == "verification":
+        from phase6_ingest import PROJECT_ROOT
+
+        root.relative_to(PROJECT_ROOT)
+    else:
+        root.relative_to(ROOT)
     credentials_file = args.credentials.resolve(strict=True)
     credentials_file.relative_to(root)
     os.environ.setdefault("MPLBACKEND", "Agg")
     app = create_app(
-        root, args.reviewer, load_credentials(credentials_file), args.purpose
+        root, args.reviewer, load_credentials(credentials_file), args.purpose,
+        evaluation_root=args.evaluation_root, evaluation_test_reviews=args.evaluation_test_reviews,
+        pilot_evaluation_root=args.pilot_evaluation_root, pilot_native_infra_root=args.pilot_native_infra_root, pilot_native_capture_root=args.pilot_native_capture_root,
+        independent_reference_root=args.independent_reference_root, independent_reference_test=args.independent_reference_test,
+        independent_reference_read_only=args.independent_reference_read_only,
+        independent_reference_approved_reviewer=args.independent_reference_approved_reviewer,
+        native_diagnosis_review_root=args.native_diagnosis_review_root,
+        native_diagnosis_review_test=args.native_diagnosis_review_test,
+        native_diagnosis_approved_reviewer=args.native_diagnosis_approved_reviewer,
     )
     app.run(
         host="127.0.0.1", port=args.port, threaded=True, debug=False, use_reloader=False

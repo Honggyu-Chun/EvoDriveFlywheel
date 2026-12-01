@@ -1,0 +1,108 @@
+{
+  "schema": "phase6-sim-wave1/1",
+  "data_role": "evaluation_only",
+  "protocol": {
+    "carla_version": "0.9.16",
+    "lead_revision": "3764f79698922896638638df8062f2e064034610",
+    "py123d_revision": "4d20a6cfd50f7966647448084f6482c0b65effff",
+    "quality": "Epic",
+    "precision": "BF16",
+    "controller": "official_config",
+    "traffic_manager_seed": 0,
+    "numba_num_threads": 2
+  },
+  "benchmark_source": {
+    "revision": "55831bf43c8097404157753afb21990a192c7a6d",
+    "ref": "0.0.4",
+    "url": "https://github.com/Thinklab-SJTU/Bench2Drive/blob/0.0.4/leaderboard/data/drivetransformer_bench2drive_dev10.xml",
+    "sha256": "6dc398c3835578f026d6268c9a8db4bcabf2113a2f9a141611b66fe48bc68327",
+    "lead_bundle_sha256": "b6338407cabbe438f6671fb4473b4fed6ea9b1d3f3beddcabfccaebe6f0aa127"
+  },
+  "model": {
+    "name": "visiononly_resnet34_v1.5.1",
+    "seed": 0,
+    "repository": "ln2697/transfuser-carla-123d",
+    "revision": "0a7a540df6a9dff6e0f3a64eb03222216b3f430c",
+    "checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+    "config_sha256": "2c01fa4193125200424c276a2c300b0fd9b3ee18cc09e439442ae99bd78ab1dd"
+  },
+  "lead_dataset_revision": "49565fcf35fd02b03c322a5ab560631b9c706a53",
+  "sets": {
+    "dev10": [
+      {
+        "route": 3514,
+        "town": "Town13",
+        "scenario": "ParkingExit",
+        "xml_sha256": "f12952f3e85f3bab60bb28e8dd7de13706b127412150ece121f920b997ac677f"
+      },
+      {
+        "route": 3255,
+        "town": "Town13",
+        "scenario": "ParkingCrossingPedestrian",
+        "xml_sha256": "b4d131a596371e29243fdf484f1b30bbaec9cbb892e20636138847608210d3f0"
+      },
+      {
+        "route": 26405,
+        "town": "Town15",
+        "scenario": "StaticCutIn",
+        "xml_sha256": "90b85d88982987bf88730821d12830427754487b92a09305d6912e5cceab321a"
+      },
+      {
+        "route": 25381,
+        "town": "Town05",
+        "scenario": "HazardAtSideLane",
+        "xml_sha256": "f8acfa4ded0cfe58085866d5eec4de70f27cd2c30a53615b23753b725e92ec61"
+      },
+      {
+        "route": 25378,
+        "town": "Town03",
+        "scenario": "YieldToEmergencyVehicle",
+        "xml_sha256": "f364022bd93f561901f82c02596fb6f2ef922352f86c9eb5b4c1b085e4faff55"
+      },
+      {
+        "route": 25424,
+        "town": "Town11",
+        "scenario": "ConstructionObstacleTwoWays",
+        "xml_sha256": "4bfff4a16b9ddf8e3b3eccec1323112665aa96856041d2c80327968805b1b313"
+      },
+      {
+        "route": 2091,
+        "town": "Town12",
+        "scenario": "NonSignalizedJunctionLeftTurn",
+        "xml_sha256": "b2caab599f7f1bae39ae784ae058fa4fdecf00d0de9f7f4bfa283a6ef0c1b6e1"
+      },
+      {
+        "route": 27494,
+        "town": "Town04",
+        "scenario": "BlockedIntersection",
+        "xml_sha256": "02bf813559f36414feeffe4a08271ee5c48fcf296c8ac44779e0348c84698605"
+      },
+      {
+        "route": 17569,
+        "town": "Town12",
+        "scenario": "SequentialLaneChange",
+        "xml_sha256": "d5a4d395b6371724c9737a0c14b2d167a61805472f4daa7320a2d1b79340720b"
+      },
+      {
+        "route": 28198,
+        "town": "Town15",
+        "scenario": "SignalizedJunctionLeftTurnEnterFlow",
+        "xml_sha256": "3782ec2b29fe2f315560cd4964ca5885eb3e4ee70712b0b6b1208ce11da4a60d"
+      }
+    ],
+    "set_a": [
+      {
+        "route": 27529,
+        "town": "Town04",
+        "scenario": "PedestrianCrossing",
+        "xml_sha256": "9c709cf14fe9a0da13aa3a13ef6b3f2ab046d4116186f678cc5bc586477d95dc"
+      },
+      {
+        "route": 25975,
+        "town": "Town07",
+        "scenario": "VanillaSignalizedTurnEncounterGreenLight",
+        "xml_sha256": "a5cfa34da272a09311d3e152eae1bff67a96fb2d8c493664ea8a5c847a0d55a8"
+      }
+    ]
+  }
+}

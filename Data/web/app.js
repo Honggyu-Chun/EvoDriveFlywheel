@@ -1,4 +1,5 @@
 import { t, names, guides, measurements, motionMetrics, actionErrors, labels } from './ko.js';
+import { judgmentField, renderResearch } from './research.js';
 
 const state = {
   page: 'overview',
@@ -183,6 +184,7 @@ async function refresh(signal) {
   state.collections = data.collections;
   state.revision = data.revision;
   state.purpose = data.purpose;
+  document.querySelector('#evaluation-link').hidden = !data.evaluation_catalog;
   if (!state.active || !state.collections.some((item) => item.collection_id === state.active))
     state.active = data.collections[0]?.collection_id;
   const badge = document.querySelector('#revision');
@@ -239,6 +241,25 @@ function collectionTable(parent, cols) {
   );
 }
 function overview() {
+  const path = card('대시보드에서 하는 일');
+  const steps = el('div', '', 'workflow');
+  for (const [title, page, copy] of [
+    ['클립 검수', 'review', '검토할 영상을 보고 승인 또는 거절과 사유를 저장합니다.'],
+    ['데이터셋 발행', 'versions', '포함할 화면을 준비하고 학습·검증 역할을 정해 버전을 확정합니다.'],
+    ['학습 실행', null, '발행된 버전과 해시를 지정해 학습 서버에서 별도로 시작합니다.'],
+  ]) {
+    const step = el('section');
+    step.append(page ? button(title, () => go(page), 'link') : el('strong', title), el('p', copy));
+    steps.append(step);
+  }
+  path.append(steps, el('p', '검수나 발행만으로는 학습이 시작되지 않습니다.', 'subtle'));
+  const links = el('div', '', 'controls');
+  links.append(
+    button('주행 탐색 · 영상과 지도', () => go('scenes')),
+    button('데이터 분포 · 통계', () => go('distribution')),
+    button('개발자 정보 · 검사 근거와 이력', () => go('developer')),
+  );
+  path.append(links);
   const cols = state.collections;
   const sum = (key) => cols.reduce((n, row) => n + (row[key] ?? 0), 0);
   const metrics = el('div', '', 'metrics');
@@ -253,7 +274,7 @@ function overview() {
     ],
     ['정답 생성 성공', sum('valid_labels'), '실제 TFv6 입력과 정답 검사'],
     ['승인 후보', sum('candidates'), '주행·화면 필수 검사 충족'],
-    ['연구 승인', sum('eligible'), '연구자가 승인한 화면'],
+    ['데이터셋 포함 준비 완료', sum('eligible'), '데이터셋 관리에서 포함 후보로 확정한 화면'],
   ]) {
     const panel = card('', metrics);
     panel.classList.add('metric');
@@ -531,15 +552,17 @@ function episodeEvidence(parent, report, rule) {
   if (reason) elRule.append(el('p', reason, 'subtle'));
   if (rule.evidence) kv(elRule, [['근거 위치', rule.evidence]]);
 }
-async function review(signal) {
+async function developer(signal) {
   if (!state.active) return;
   const bundle = await api(`/api/collection/${state.active}`, { signal });
   signal.throwIfAborted();
   const { report, audit } = bundle;
   const board = card('검수할 주행', target);
-  collectionPicker(board, report.collection_id, (id) => go('review', id));
+  collectionPicker(board, report.collection_id, (id) => go('developer', id));
   const grid = el('div', '', 'cols');
   target.append(grid);
+  board.append(button('수집 목록', () => go('collections', report.collection_id)),
+    button('검수 센터', () => go('review', report.collection_id)));
   const findings = card('자동 검사와 근거', grid, '영상으로 이동해 실제 장면과 판정 근거를 대조하세요.');
   report.episode_checks.forEach((rule) => episodeEvidence(findings, report, rule));
   const side = el('div');
@@ -549,33 +572,21 @@ async function review(signal) {
     side,
     '주행 단위 승인은 필수 조건이 충족된 화면을 연구용으로 선택할 수 있게 합니다.',
   );
-  const reason = el('textarea');
-  reason.setAttribute('aria-label', '주행 검수 사유');
-  reason.placeholder = '예: 저속 경고 구간 영상에서 정차 이유를 확인했습니다.';
-  editor.append(pill(report.episode_status), field('검수 사유', reason));
+  editor.append(pill(report.episode_status));
+  const reason = judgmentField(researchContext, editor);
   const actions = el('div', '', 'controls');
   editor.append(actions);
+  actions.append(button('승인 검토', () => go('review', report.collection_id), 'primary'));
   for (const [title, action, cls] of [
-    ['주행 승인', 'approve', 'primary'],
-    ['통과 화면 일괄 승인', 'approve_pass', ''],
     ['주행 전체 제외', 'exclude', 'danger'],
     ['주행 판단 해제', 'clear', ''],
   ]) {
-    const btn = button(
-      title,
-      async () => {
-        await updateReview(bundle, {
-          kind: 'episode',
-          target: report.episode_id,
-          action,
-          reason: reason.value,
-        });
-        if (!signal.aborted) await go('review', report.collection_id);
-      },
-      cls,
-    );
-    btn.disabled = action.startsWith('approve') && !['PASS', 'REVIEW'].includes(report.episode_status);
-    actions.append(btn);
+    actions.append(button(title, async () => {
+      await updateReview(bundle, {
+        kind: 'episode', target: report.episode_id, action, reason: reason.value(),
+      });
+      if (!signal.aborted) await go('developer', report.collection_id);
+    }, cls));
   }
   actions.append(button('장면 재생', () => go('scenes', report.collection_id, firstScene(report))));
   actions.append(
@@ -592,7 +603,7 @@ async function review(signal) {
             result.status !== 'FINISHED',
           );
           await refresh(signal);
-          await go('review', report.collection_id);
+          await go('developer', report.collection_id);
         }
       };
       await poll();
@@ -619,7 +630,7 @@ async function review(signal) {
       auditTarget(row),
       row.reason,
       row.reviewer,
-      button(
+      row.kind === 'event' ? '' : button(
         '복원',
         async () => {
           await api(`/api/collection/${report.collection_id}/restore`, {
@@ -630,7 +641,7 @@ async function review(signal) {
             },
           });
           await refresh();
-          await go('review', report.collection_id);
+          await go('developer', report.collection_id);
           notice('선택한 판단을 복원했습니다.');
         },
         'link',
@@ -726,15 +737,16 @@ function sceneChecks(host, row) {
   });
   table(host, ['검사 항목', '판정', '판정 근거'], cells);
 }
-async function scenes(signal) {
+async function frames(signal) {
   const request = state.requested;
   if (!state.active) return;
   const bundle = await api(`/api/collection/${state.active}`, { signal });
   signal.throwIfAborted();
   const { report } = bundle;
   const all = report.scenes;
-  const bar = card('촬영 시점 선택');
-  collectionPicker(bar, report.collection_id, (id) => go('scenes', id));
+  const bar = card('원본 프레임 선택');
+  bar.append(button('영상 검수로 돌아가기', () => go('review', report.collection_id, current ?? request)));
+  collectionPicker(bar, report.collection_id, (id) => go('frames', id));
   if (!all.length) {
     bar.append(el('p', '표시할 촬영 시점이 없습니다.', 'subtle'));
     return;
@@ -1058,7 +1070,7 @@ async function scenes(signal) {
           identity,
           () => !playing && shown?.identity === identity && current.id === identity.scene_id,
           () => {
-            if (!signal.aborted) return go('scenes', report.collection_id, row);
+            if (!signal.aborted) return go('frames', report.collection_id, row);
           },
         );
       else editHost.append(el('p', '영상 일치를 모두 확인하기 전에는 편집할 수 없습니다.', 'loading'));
@@ -1093,16 +1105,22 @@ function sceneEditor(host, bundle, row, identity, active, reload) {
   host.append(form);
   const draftKey = `${bundle.quality_hash}/${identity.scene_id}`;
   const pending = state.reviewDrafts.get(draftKey);
-  const reason = el('textarea');
-  reason.setAttribute('aria-label', '화면 검수 사유');
-  reason.placeholder = '화면을 승인하거나 제외한 근거를 남겨 주세요.';
-  if (pending) reason.value = pending.reason;
-  form.append(field('화면 검수 사유', reason));
+  const reason = judgmentField(researchContext, form, [], pending?.reason);
   const controls = el('div', '', 'controls');
   form.append(controls);
   const send = async (kind, action, target, payload) => {
     if (!active()) throw new Error('재생을 멈추고 현재 화면이 표시된 후 편집하세요.');
-    await updateReview(bundle, { kind, action, target, reason: reason.value, payload, scene: identity });
+    if (action === 'approve') {
+      await api(`/api/collection/${bundle.report.collection_id}/review-scope/commit`, {
+        body: {
+          kind, action, scene: identity.scene_id, revision: bundle.revision, quality_hash: bundle.quality_hash,
+          judgment: reason.choice.value, comment: reason.comment.value,
+        },
+      });
+      await refresh();
+    } else {
+      await updateReview(bundle, { kind, action, target, reason: reason.value(), payload, scene: identity });
+    }
     state.reviewDrafts.delete(draftKey);
     await reload();
   };
@@ -1192,7 +1210,7 @@ function sceneEditor(host, bundle, row, identity, active, reload) {
   form.addEventListener('input', () => {
     state.reviewDrafts.delete(draftKey);
     state.reviewDrafts.set(draftKey, {
-      reason: reason.value,
+      reason: reason.draft(),
       start: start.value,
       stop: stop.value,
       lateral: lateral.value,
@@ -1715,12 +1733,41 @@ async function versions(signal) {
   const builder = card(
     `${t(state.purpose)} 데이터셋 발행`,
     grid,
-    '승인된 주행에 역할을 지정합니다. 같은 경로 그룹은 두 역할에 함께 들어갈 수 없습니다.',
+    '포함할 화면을 준비한 뒤 학습 또는 검증 역할을 선택하고 버전을 발행하세요. 발행해도 학습은 시작되지 않습니다.',
   );
+  const prepareResult = el('div', '', 'dataset-preparation');
   const choices = new Map();
+  async function prepareCollection(collection, name, countCell) {
+    const base = `/api/collection/${collection}`;
+    const current = await api(`${base}/review-events`, { signal });
+    const body = { action: 'prepare', kind: 'episode', revision: current.revision,
+      quality_hash: current.quality_hash, judgment: 'normal' };
+    const plan = await api(`${base}/review-scope/preview`, { body, signal });
+    signal.throwIfAborted();
+    const blocked = Object.entries(plan.blocked).map(([reason, count]) => `${reason} ${count}개`).join(' · ');
+    const counts = el('p', `${name} · 포함 가능 ${plan.count}개 / ${plan.scope_count}개`);
+    prepareResult.replaceChildren(counts);
+    if (blocked) prepareResult.append(el('p', blocked, 'subtle'));
+    if (plan.count) {
+      const confirm = button('이 화면들을 포함 후보로 확정', async () => {
+        confirm.disabled = true;
+        try {
+          await api(`${base}/review-scope/commit`, { body, signal });
+          await refresh(signal);
+          countCell.textContent = state.collections.find((col) => col.collection_id === collection)?.eligible ?? 0;
+          prepareResult.replaceChildren(el('p', `${name} · 포함 후보 ${countCell.textContent}개를 준비했습니다. 역할을 고르고 버전을 발행할 수 있습니다.`));
+        } catch (error) {
+          prepareResult.append(el('p', error.message, 'error'));
+          confirm.disabled = false;
+        }
+      }, 'primary');
+      prepareResult.append(confirm);
+    }
+  }
+
   table(
     builder,
-    ['수집 주행', '승인 화면', '학습 역할'],
+    ['수집 주행', '포함할 화면', '화면 준비', '버전 내 역할'],
     state.collections.map((col) => {
       const choice = select(
         [
@@ -1732,12 +1779,24 @@ async function versions(signal) {
         `${routeName(col.spec)} ${col.spec.route_id} 역할`,
       );
       choices.set(col.collection_id, choice);
-      return [routeName(col.spec), col.eligible, choice];
+      const label = routeName(col.spec);
+      const count = el('span', String(col.eligible));
+      const prepare = button('포함 후보 확인', () => prepareCollection(col.collection_id, label, count));
+      prepare.disabled = !['PASS', 'REVIEW'].includes(col.episode_status);
+      return [label, count, prepare, choice];
     }),
     true,
   );
-  const reason = input('발행 사유');
-  builder.append(field('발행 사유', reason));
+  builder.append(prepareResult);
+  const purposeReason = select([
+    ['', '발행 목적을 선택하세요'], ['연구자 검수 완료', '연구자 검수 완료'],
+    ['기술 검증', '기술 검증'], ['기타', '기타'],
+  ], '', '발행 목적');
+  builder.append(field('발행 목적', purposeReason));
+  const issueDetails = details(builder, '추가 설명', '');
+  const issueText = input('발행 추가 설명');
+  issueDetails.append(issueText);
+  purposeReason.addEventListener('change', () => { if (purposeReason.value === '기타') issueDetails.open = true; });
   const advanced = details(
     builder,
     '특정 화면만 선택',
@@ -1750,7 +1809,7 @@ async function versions(signal) {
   function draft() {
     return {
       revision: state.revision,
-      reason: reason.value,
+      reason: [purposeReason.value, issueText.value.trim()].filter(Boolean).join(' / '),
       splits: Object.fromEntries(
         [...choices].filter(([, node]) => node.value).map(([id, node]) => [id, node.value]),
       ),
@@ -1767,7 +1826,8 @@ async function versions(signal) {
     async () => {
       const body = draft();
       if (signature(body) !== approvedPreview) throw new Error('선택을 미리본 후 발행하세요.');
-      if (!body.reason.trim()) throw new Error('발행 사유를 입력하세요.');
+      if (!purposeReason.value || (purposeReason.value === '기타' && !issueText.value.trim()))
+        throw new Error('발행 목적과 필요한 추가 설명을 입력하세요.');
       publish.disabled = true;
       try {
         const saved = await api('/api/versions', { body: { ...body, selection_sha256: selectionHash } });
@@ -1956,10 +2016,19 @@ async function versions(signal) {
     );
   }
 }
-const renderers = { overview, collections, distribution, review, scenes, versions };
+const researchContext = {
+  api, button, card, clock, details, el, field, fmt, go, input, notice, pill,
+  refresh, run, select, state, table, target,
+};
+const renderers = {
+  overview, collections, distribution, developer, frames, versions,
+  review: (signal) => renderResearch(researchContext, signal, true),
+  scenes: (signal) => renderResearch(researchContext, signal, false),
+};
 function showLogin() {
   state.screen?.abort();
   state.purpose = null;
+  document.querySelector('#evaluation-link').hidden = true;
   target.hidden = true;
   target.replaceChildren();
   login.hidden = false;

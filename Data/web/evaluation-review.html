@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EvoDrive 실패 검수</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/evaluation-review.css" />
+    <script type="module" src="/assets/evaluation-review.js"></script>
+  </head>
+  <body class="evaluation-page">
+    <main>
+      <header class="evaluation-title">
+        <div class="evaluation-actions"><a id="dashboard-link" href="/">대시보드</a><a id="catalog-link" href="/evaluation-review" hidden>평가 목록</a>
+          <a id="failure-queue-link" href="/evaluation-review?view=failures">실패·위험 검수</a></div>
+        <h1 id="evaluation-title">평가 검수</h1><p id="run-summary"></p>
+      </header>
+      <p id="screen-message" role="status" aria-live="polite"></p>
+      <form id="login" class="evaluation-card" hidden>
+        <h2>로그인</h2>
+        <label for="username">사용자</label><input id="username" autocomplete="username" required />
+        <label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required />
+        <button class="primary" type="submit">로그인</button>
+      </form>
+      <section id="catalog" class="evaluation-card" aria-label="평가 목록" hidden>
+        <h2>실제 평가 배치</h2>
+        <div id="evaluation-batches"></div>
+        <div id="evaluation-batch-navigation" class="evaluation-actions" hidden></div>
+        <details id="verification-catalog" open>
+          <summary>CPU·합성 검증 자료</summary>
+          <ul id="catalog-items" class="evaluation-catalog"></ul>
+        </details>
+        <div id="catalog-navigation" class="evaluation-actions" hidden>
+          <button id="catalog-prev" type="button">이전 목록</button><span id="catalog-position"></span>
+          <button id="catalog-next" type="button">다음 목록</button>
+        </div>
+      </section>
+      <section id="evaluation-statistics" class="evaluation-card" aria-label="최초 Dev10 기술통계" hidden></section>
+      <section id="failure-queue" class="evaluation-card" aria-labelledby="failure-queue-title" hidden>
+        <h2 id="failure-queue-title">실패·위험 검수</h2>
+        <p id="failure-queue-coverage"></p>
+        <form id="failure-filters">
+          <div id="failure-filter-fields" class="failure-filter-fields"></div>
+          <div class="evaluation-actions"><button type="submit" class="primary">필터 적용</button>
+            <button type="reset">초기화</button></div>
+        </form>
+        <p id="failure-queue-status" role="status"></p>
+        <div id="failure-groups"></div>
+        <div id="failure-page" class="evaluation-actions" hidden></div>
+      </section>
+      <section id="workspace" hidden>
+        <p id="fixture-notice" class="evaluation-notice" hidden>합성 Fixture · 기술 검증 전용 · Expert 학습 승인 및 연구 통계 제외</p>
+        <p id="native-notice" class="evaluation-notice" hidden></p>
+        <nav id="events" class="evaluation-events" aria-label="실패 이벤트"></nav>
+        <div class="evaluation-layout">
+          <section class="evaluation-card">
+            <h2>영상과 실제 프레임</h2>
+            <div id="video-choice" class="evaluation-actions" hidden>
+              <label for="video-select">영상 유형</label><select id="video-select"></select>
+              <a id="source-video" hidden>원본 MKV</a>
+            </div>
+            <video id="player" controls playsinline preload="auto"></video>
+            <p id="video-state" aria-live="polite"></p>
+            <p id="video-disposition"></p>
+            <p id="media-loss" aria-live="polite" hidden></p>
+            <div id="video-actions" class="evaluation-actions">
+              <button id="previous-event" type="button">이전 이벤트</button>
+              <button id="seek-event" type="button">발생 시점</button>
+              <button id="play-clip" type="button">근거 구간 재생</button>
+              <button id="next-event" type="button">다음 이벤트</button>
+              <label>배속 <select id="speed"><option>0.5</option><option selected>1</option><option>2</option></select></label>
+            </div>
+            <p id="event-navigation-state" role="status" hidden></p>
+            <div id="frame-choice" class="evaluation-actions"><label for="frame-select">실제 World Frame</label><select id="frame-select"></select></div>
+            <p id="frame-state" aria-live="polite"></p>
+            <p id="prediction-state"></p>
+            <p id="control-state" hidden></p>
+            <details id="frame-record"><summary>프레임, 적용 제어 및 예측 원본</summary><pre id="frame-source"></pre></details>
+          </section>
+          <section class="evaluation-card">
+            <h2 id="event-heading">이벤트와 자동 진단</h2>
+            <p id="event-time"></p><p id="event-window" hidden></p><p id="review-state"></p>
+            <p id="diagnosis"></p><p id="diagnostic-candidates"></p><p id="diagnostic-metrics"></p>
+            <section id="native-diagnosis" class="native-diagnosis" hidden aria-labelledby="diagnostic-heading">
+              <h3 id="diagnostic-heading">자동 진단 근거</h3>
+              <p id="native-diagnosis-status" role="status"></p>
+              <div id="native-diagnosis-content"></div>
+            </section>
+            <div id="evidence-frames" class="evaluation-actions"></div>
+            <details><summary>원본 근거 및 출처</summary><div id="artifacts" class="evaluation-actions"></div><pre id="event-source"></pre></details>
+            <section id="camera-evidence" hidden>
+              <h3>6카메라 상세 팩</h3>
+              <div class="evaluation-actions"><label for="pack-select">증거 프레임</label><select id="pack-select"></select>
+                <a id="raw-pack" hidden>원본 ZIP</a><a id="calibration" hidden>카메라 보정 정보</a></div>
+              <p id="pack-state" aria-live="polite"></p>
+              <div id="camera-images" class="evaluation-camera-grid"></div>
+            </section>
+            <form id="review-form">
+              <h2>검수 판단</h2>
+              <label for="judgment">판단</label><select id="judgment" required></select>
+              <div id="native-review-evidence" hidden>
+                <p id="native-review-provenance"></p>
+                <label for="review-frame">근거 Frame</label><select id="review-frame"></select>
+              </div>
+              <fieldset id="candidate-causes" hidden><legend>원인 후보 선택</legend><div id="cause-list"></div></fieldset>
+              <div id="reason-area" hidden><label for="reason">판단 근거</label><textarea id="reason" maxlength="600"></textarea></div>
+              <details><summary>추가 설명</summary><textarea id="note" maxlength="1200" aria-label="추가 설명"></textarea></details>
+              <div class="evaluation-actions"><button id="save-review" class="primary" type="submit" disabled>판단 저장</button>
+                <button id="reload-review" type="button">검수 이력 새로고침</button></div>
+              <p id="review-message" role="status" aria-live="polite"></p>
+            </form>
+            <details id="review-history"><summary>검수 판본과 변경 이력</summary><ol id="history"></ol></details>
+          </section>
+        </div>
+        <section id="native-planning" class="evaluation-card evaluation-physical" hidden aria-labelledby="planning-heading">
+          <h2 id="planning-heading">주행 경로와 계획</h2>
+          <p id="planning-state" role="status"></p>
+          <p id="planning-context"></p>
+          <div class="planning-models">
+            <section><h3>제어에 적용된 계획</h3><p id="planning-applied-clock"></p>
+              <canvas id="planning-applied-plot" width="420" height="260" aria-label="적용 예측의 TFv6 전방·우측 좌표"></canvas></section>
+            <section><h3>선택 프레임에서 생성한 계획</h3><p id="planning-generated-clock"></p>
+              <canvas id="planning-generated-plot" width="420" height="260" aria-label="신규 예측의 TFv6 전방·우측 좌표"></canvas></section>
+            <section><h3>월드 좌표의 관측 기록</h3><p id="planning-world-context"></p>
+              <canvas id="planning-world-plot" width="420" height="260" aria-label="CARLA 월드 위치와 궤적"></canvas></section>
+          </div>
+          <div id="planning-controller" class="planning-controller" aria-label="실제 Controller Reference"></div>
+          <div id="planning-layers" class="planning-layers" aria-label="레이어 및 원본 수치"></div>
+        </section>
+        <section id="native-comparison" class="evaluation-card evaluation-physical" hidden>
+          <h2>정상 주행 비교</h2>
+          <p>같은 경로와 평가 조건을 확인한 비교 Attempt를 선택합니다. 각 영상은 자체 시각으로 탐색합니다.</p>
+          <div class="evaluation-actions">
+            <label for="comparison-select">비교 Attempt</label><select id="comparison-select"></select>
+          </div>
+          <p id="comparison-status" role="status"></p>
+          <div class="evaluation-layout">
+            <div><h3>현재 주행</h3><p id="comparison-primary-clock"></p><p id="comparison-primary-source"></p></div>
+            <div id="comparison-reference" hidden>
+              <h3>비교 주행</h3><p id="comparison-reference-source"></p>
+              <video id="comparison-player" controls playsinline preload="metadata"></video>
+              <div class="evaluation-actions">
+                <label for="comparison-frame">비교 World Frame</label><select id="comparison-frame"></select>
+                <a id="comparison-outcome">비교 평가 결과</a><a id="comparison-manifest">비교 Manifest</a><a id="comparison-original">비교 원본 MKV</a>
+              </div>
+              <p id="comparison-reference-clock" aria-live="polite"></p>
+              <p id="comparison-reference-control"></p>
+            </div>
+          </div>
+        </section>
+        <section id="physical" class="evaluation-card evaluation-physical">
+          <h2>경로와 물리량</h2>
+          <div id="path-layout" class="evaluation-layout">
+            <div id="ego-section"><h3>Ego 이동 · CARLA World X/Y (m)</h3><canvas id="ego-plot" width="440" height="116" aria-label="기록된 Ego 이동"></canvas></div>
+            <div><h3>적용 예측 · 전방 X / 우측 Y (m)</h3>
+              <div class="evaluation-actions"><label><input type="checkbox" id="show-route" checked /> 주황 실선 · 공간 경로</label>
+                <label><input type="checkbox" id="show-waypoints" checked /> 보라 점선 · 시간별 위치</label></div>
+              <canvas id="plan-plot" width="440" height="116" aria-label="제어에 사용된 예측 경로"></canvas></div>
+          </div>
+          <p id="metrics"></p><canvas id="control-plot" width="880" height="100" aria-label="영상과 동기화된 물리량과 이벤트 시점"></canvas>
+          <div id="native-series" hidden>
+            <div class="evaluation-actions">
+              <label for="series-signal">물리량</label><select id="series-signal"></select>
+              <p id="series-current"></p>
+            </div>
+            <p id="series-source"></p>
+            <p id="series-window"></p>
+            <details><summary>이벤트 시점과 기록 상태</summary><ul id="series-markers" class="evaluation-markers"></ul></details>
+            <p id="series-path-note"></p>
+          </div>
+          <p id="control-legend">Steering · 파랑 / Throttle · 초록 / Brake · 빨강. 모델 계획과 Ego 월드 궤적은 각 원본 좌표로 표시합니다.</p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
