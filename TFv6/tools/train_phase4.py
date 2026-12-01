@@ -185,7 +185,9 @@ class MeasuredLEAD(LeadLightningModule):
         torch.cuda.reset_peak_memory_stats()
 
     def transfer_batch_to_device(self, batch, device, dataloader_idx):
-        self.batch_ready = perf_counter()
+        if self.training:
+            self.events = {}
+            self.batch_ready = perf_counter()
         return super().transfer_batch_to_device(batch, device, dataloader_idx)
 
     def _log_scalars(self, losses, extra_metrics, batch):
@@ -231,7 +233,7 @@ class MeasuredLEAD(LeadLightningModule):
         end = cuda_event()
         end.synchronize()
         finished = perf_counter()
-        if self.global_step == 1:
+        if self.global_step == 1 and "optimizer_start" in self.events:
             for prefix, (name, parameter) in self.representatives.items():
                 row = self.first_update[prefix]
                 before = row.pop("reference")
@@ -263,7 +265,10 @@ class MeasuredLEAD(LeadLightningModule):
             "backward_ms": events["backward_start"].elapsed_time(
                 events["backward_end"]
             ),
-            "optimizer_ms": events["optimizer_start"].elapsed_time(end),
+            "optimizer_ms": (
+                events["optimizer_start"].elapsed_time(end)
+                if "optimizer_start" in events else None
+            ),
             "iteration_ms": (finished - self.last_batch_end) * 1000,
         }
         assert all(

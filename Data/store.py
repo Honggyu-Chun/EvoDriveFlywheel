@@ -46,11 +46,16 @@ def sync_path(path):
 
 
 class Repository:
-    def __init__(self, root):
+    def __init__(self, root, *, read_only=False):
+        self.read_only = read_only
         self.root = root.resolve()
         self.reviews = confined(self.root, "reviews")
-        self.reviews.mkdir(parents=True, exist_ok=True)
         self.path = confined(self.root, "reviews/audit.sqlite")
+        if read_only:
+            if not self.path.is_file():
+                raise FileNotFoundError(self.path)
+            return
+        self.reviews.mkdir(parents=True, exist_ok=True)
         with self.session() as db:
             db.execute("""CREATE TABLE IF NOT EXISTS audit (
                 revision INTEGER PRIMARY KEY,
@@ -72,11 +77,16 @@ class Repository:
 
     @contextmanager
     def session(self, write=False):
-        connection = sqlite3.connect(self.path, timeout=10)
+        if self.read_only and write:
+            raise ValueError("The canonical snapshot is read-only")
+        database = self.path.as_uri() + "?mode=ro" if self.read_only else self.path
+        connection = sqlite3.connect(database, timeout=10, uri=self.read_only)
         connection.row_factory = sqlite3.Row
         try:
             if write:
                 connection.execute("BEGIN IMMEDIATE")
+            elif self.read_only:
+                connection.execute("BEGIN")
             yield connection
             connection.commit()
         except BaseException:

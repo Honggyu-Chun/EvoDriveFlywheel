@@ -71,3 +71,13 @@ Phase 2의 기준은 LEAD `main` v1.5.1, Vision-only ResNet34 seed 0이다. 독�
 | 22 | [전체 검증과 실측](22_PHASE5_END_TO_END_VERIFICATION.md) | CARLA 수집·브라우저 검수·실제 학습·회귀 결과 |
 
 [요구사항 추적표](PHASE5_REQUIREMENTS.md) · [서버 운영 방법](../Data/README.md)
+
+## Phase 5.2 · 다중 서버와 본 학습
+
+| 순서 | 문서 | 확인할 내용 |
+|---:|---|---|
+| 24 | [다중 서버 연구 운영](24_MULTI_SERVER_ARCHITECTURE.md) | 장비별 운영 권한, 데이터와 체크포인트 흐름 |
+| 25 | [8-GPU 환경](25_8GPU_TRAINING_ENVIRONMENT.md) | 고정 환경, Slurm, GPU·CPU·메모리 격리 |
+| 26 | [승인 데이터셋 배포](26_DATASET_DEPLOYMENT.md) | 발행 증거, Export·Import, 최신 승인 |
+| 27 | [본 학습과 확장 검증](27_MAIN_TRAINING_AND_SCALING.md) | 프로필, DDP, Validation, Resume, 측정 |
+| 28 | [Phase 5.2 검증 기록](28_PHASE5_2_VERIFICATION.md) | Job, 체크포인트, 감사 결과, 통합 검증 제한 |

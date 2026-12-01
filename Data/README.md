@@ -43,3 +43,7 @@ TFv6/.venv/bin/python Data/store.py Collected_Data \
 ```
 
 실측과 검증 상태는 [Phase 5 보고서](../docs/22_PHASE5_END_TO_END_VERIFICATION.md)와 [요구사항 추적표](../docs/PHASE5_REQUIREMENTS.md)에 있다.
+
+## 학습 서버 배포
+
+3-GPU 기준 서버에서 이미 발행한 Version을 `Data/deploy.py export`로 내보낸다. 8-GPU 학습 서버에서 검증 후 `Data/deploy.py import`로 활성화한다. 신규 연구용 Job은 기준 서버의 최신 승인을 확인한 뒤 고정 Scene·View를 사용한다. [배포 명령](../docs/26_DATASET_DEPLOYMENT.md) · [서버별 Slurm 실행](../docs/27_MAIN_TRAINING_AND_SCALING.md)

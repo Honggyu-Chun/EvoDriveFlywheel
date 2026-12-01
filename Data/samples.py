@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from publication import scene_id as scene_id
+
 import numpy as np
 import torch
 import yaml
@@ -92,10 +94,6 @@ def loader_for(root, manifest, config, *, training=True, perturbated=False):
         past_tick_ages=policy.past_lidar_tick_ages,
         target_point_pop_distance=policy.target_point_pop_distance,
     )
-
-
-def scene_id(episode, log, time_us, view):
-    return f"{episode}/{log}/{time_us}/{view}"
 
 
 def check_view(loader, index, view, anchor_key=None):
