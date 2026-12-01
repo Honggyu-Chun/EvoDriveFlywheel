@@ -48,3 +48,13 @@ Phase 2의 기준은 LEAD `main` v1.5.1, Vision-only ResNet34 seed 0이다. 독�
 연구 환경과 실험을 이해하려면 **11 환경 → 12 폐루프 → 13 실측**을 읽고, 학습 단계에서는 04–06과 10을 참조한다. 09는 Phase 2 당시 MORAI 연동 설계이며 새 로드맵의 Phase 10에서 참고한다.
 
 **Phase 3 검증 PASS.** CARLA 0.9.16·추가 지도·카메라를 확인했고, 공식 seed 0으로 Town04와 Town07의 공식 단일 경로를 완주했다. Town07 실측은 6.42 fresh plans/s, GPU forward p99 21.03 ms, RTF 0.319×였다. [결과와 공식 영상](13_CARLA_BASELINE_VERIFICATION.md)
+
+## Phase 4 · 공식 데이터와 fine-tuning
+
+| 순서 | 문서 | 확인할 내용 |
+|---:|---|---|
+| 14 | [학습 서버 환경과 공식 LEAD 데이터](14_TRAINING_ENVIRONMENT_AND_DATASET.md) | 서버 환경, 원본 경로와 고정 리비전, split, Label, Cache |
+| 15 | [TFv6 실제 학습 파이프라인](15_TFV6_TRAINING_PIPELINE.md) | 초기 가중치, SceneLoader, AdamW, BF16, DDP, 체크포인트 저장 |
+| 16 | [Fine-tuning과 CARLA 회귀 실측](16_FINE_TUNING_BASELINE_VERIFICATION.md) | Single·DDP, 파라미터 변화, validation, 전송 해시, 폐루프 |
+
+**Phase 4 파이프라인 검증 PASS.** 공개 로그에서 공식 정답을 생성하고 실제 학습과 strict reload를 검증했다. 새 체크포인트는 Phase 3과 같은 두 CARLA 경로에서 100점을 기록했다. [데이터 manifest](phase4/dataset_manifest.json) · [실측 요약](phase4/results.json)

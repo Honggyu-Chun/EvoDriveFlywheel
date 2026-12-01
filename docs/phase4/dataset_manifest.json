@@ -1,0 +1,1578 @@
+{
+  "repository": "ln2697/lead-123d",
+  "revision": "49565fcf35fd02b03c322a5ab560631b9c706a53",
+  "bytes": 559552414,
+  "shared_files": [
+    {
+      "path": "config.yaml",
+      "bytes": 17938,
+      "sha256": null
+    },
+    {
+      "path": "maps/carla/carla_town01.arrow",
+      "bytes": 2623482,
+      "sha256": "2073a8b274a5886153541e7874e5c68fdbb57a1bb42439d2f909fd2b282a4a68"
+    },
+    {
+      "path": "maps/carla/carla_town03.arrow",
+      "bytes": 5478202,
+      "sha256": "b7bfbc65d55ab193921653ac30bad5b3255f4e868423869948338930740074d0"
+    },
+    {
+      "path": "maps/carla/carla_town12.arrow",
+      "bytes": 226575178,
+      "sha256": "9d0c61d2a43c709863b0fb2123418612748897ee5d25b84541c82f1849041138"
+    }
+  ],
+  "logs": [
+    {
+      "scenario": "SignalizedJunctionLeftTurn",
+      "town": "Town01",
+      "log": "Town01_Rep0_route_002516_route0_08_02_07_01_23",
+      "view": "normal_view",
+      "split": "train",
+      "files": [
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/box_detections_se3.arrow",
+          "bytes": 901170,
+          "sha256": "3fb3ef23807ec550077bc3134c2b0e50712c56d636858d44a4dcf94575720c5f"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_b0.arrow",
+          "bytes": 680490,
+          "sha256": "a670a4f3335bc66117c8f2e1c5a0b45ebb0ef11a00353087e8b8a1c6823a1f34"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_f0.arrow",
+          "bytes": 639146,
+          "sha256": "13e00d35ec74b6c4a4da8713b99b51681cb8060d4f1847de18dfad678cd14fbc"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_l0.arrow",
+          "bytes": 672178,
+          "sha256": "49e9a90aa4ffd42dee34df3467ba8d95d5bdb3109173741df33e47643a5c3531"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_l1.arrow",
+          "bytes": 677194,
+          "sha256": "01d46109e6bd91426fc885e43ba09607ed36720f05ee0791d48240c25ed538d3"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_r0.arrow",
+          "bytes": 805370,
+          "sha256": "b38688d280ca8d9ca1b05e60093f9bb3c3db1c2f1b2b5c9a7995af2fe0f807c0"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_r1.arrow",
+          "bytes": 988618,
+          "sha256": "f103f9a1d5e0dffe89b6c0a721b3859ceecc3171aefd569834a1002f8e2f813f"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_b0.arrow",
+          "bytes": 705186,
+          "sha256": "877cfb479654feccf30b286818a5f142cda38df54eff368ac40db5f785d0bb42"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_f0.arrow",
+          "bytes": 803474,
+          "sha256": "3f7fbdbd107a8e777948dccfd470ef1301c2fe3bf940626a5b778e9d8dea9754"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_l0.arrow",
+          "bytes": 1097090,
+          "sha256": "be57e4242ada64c8b3d0753858f6b078c57197ac372628084f65db5b0907b494"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_l1.arrow",
+          "bytes": 965034,
+          "sha256": "b71ed11598a0055a6d8928a5880f6e406ced842cc5e6ff67fef15f5da1093052"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_r0.arrow",
+          "bytes": 924994,
+          "sha256": "3cb4460fadac1ab06c28b2d3d827f4c0d3a953e66cd3641ee1d15d8cc1242443"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_r1.arrow",
+          "bytes": 905474,
+          "sha256": "74dfa7b1eeb5b1608df23c0cdd52bea8bb17f33ae9a1b15f61821c0cd68daa5e"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_b0.arrow",
+          "bytes": 994586,
+          "sha256": "c17e5784172c1f3108407b3388ab195567eacdc025e1ad1c18282f66bd9c892d"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_f0.arrow",
+          "bytes": 997010,
+          "sha256": "2aa5df3ed6f12ac425350aff5a9e85bc260ed7f94b3b027857b37a60106ef992"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_l0.arrow",
+          "bytes": 702602,
+          "sha256": "61d933b38409cf56f401f64f580b4d0ff6aada6b626bc0f06352cadfc41e2a0d"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_l1.arrow",
+          "bytes": 618538,
+          "sha256": "5bbc06c4e82fd7e5f5a3b0da9707b61557c0633d14c91c43abf549cdaad89138"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_r0.arrow",
+          "bytes": 1378522,
+          "sha256": "878ae11107a7160e9406116ebe67932912ded46299bd112a5e9066d6d5cc5721"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_r1.arrow",
+          "bytes": 1376930,
+          "sha256": "b2f9b45ebe917c218718cc2fb9ec9b4f3843606d5835b3b811ededb6cbb46ebe"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_b0.arrow",
+          "bytes": 493562,
+          "sha256": "bbd1cf814c20c656fa05d59100ae81289a525f8c3c7cccca02b824aabd1db555"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_f0.arrow",
+          "bytes": 471010,
+          "sha256": "4ae212d811ba2d5592868c3a96a5fe22740f3f669ef3aeaacf6d710598963115"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_l0.arrow",
+          "bytes": 335698,
+          "sha256": "57093e6ed9f883c44d32c67c0ac5ed45457330deee934cb52324ec8b91992851"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_l1.arrow",
+          "bytes": 304562,
+          "sha256": "c57aa181b1a8b0a88dff948321d4df0dab381fb5d4dc4b5f52594e2ebb428190"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_r0.arrow",
+          "bytes": 730346,
+          "sha256": "07e2de0e4b7402b3ebc7a609b5db1468a90ba68feec31e28d5911a19132d0c69"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_r1.arrow",
+          "bytes": 710242,
+          "sha256": "e0667cd3a34928e21c206b47aff832e837ee925dafe39f8d572618721bfe0fdf"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/custom.driving_meta.arrow",
+          "bytes": 1966546,
+          "sha256": "5205f7f32b57ba9c2d0a72bbee25be520ed9203531b409206c7906d978461ac1"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/ego_state_se3.arrow",
+          "bytes": 48314,
+          "sha256": "0195bbd91a609a8ff6f16d555df7bfad48d0fac3d71009c33109dd61987a33a5"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/sync.arrow",
+          "bytes": 98394,
+          "sha256": "e5a5e6d39cdc60ffe64fcf32adc1e795bcda9f82ad5c94e87b723dc7317e8765"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/traffic_light_detections.arrow",
+          "bytes": 28010,
+          "sha256": "a22574cb3cdcc8109f5c0a01222d62dc2074f8f19a7f038b8277bdec1c7452d6"
+        }
+      ],
+      "valid_scenes": 61,
+      "bytes": 22020290
+    },
+    {
+      "scenario": "noScenarios",
+      "town": "Town01",
+      "log": "Town01_Rep0_short_route_route0_08_02_08_08_54",
+      "view": "normal_view",
+      "split": "train",
+      "files": [
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/box_detections_se3.arrow",
+          "bytes": 143066,
+          "sha256": "e8369875690f51b8b5b49abeb81f83bf32d788f31f6952d938519f1dc1e88760"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera.pcam_b0.arrow",
+          "bytes": 273114,
+          "sha256": "96db6b3681e4c52b5eeb1ba4a426284bbca9647f1cbce856022c23950c395bb2"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera.pcam_f0.arrow",
+          "bytes": 260722,
+          "sha256": "de82e132ee724caddd5aee970faddbf6bb7705cfffe858f4ad2722393bcb5250"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera.pcam_l0.arrow",
+          "bytes": 219242,
+          "sha256": "cc552e547b3b566fcbf45cb4145a2a57dd0bdeb7e34034fe894f2b536334ca86"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera.pcam_l1.arrow",
+          "bytes": 230938,
+          "sha256": "bf7f67c1e772a0750a1951aaa954b89b9a4c2e034e065b1bc3f266f29712a3e3"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera.pcam_r0.arrow",
+          "bytes": 194114,
+          "sha256": "b176a12cc00082cc95432225a3cba71f9fc14fec069e7de87ffe21b8098d33c7"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera.pcam_r1.arrow",
+          "bytes": 177746,
+          "sha256": "308bc5906e3fd8fbd17c98ad5b38dd8523e7e8937177481198ab8d77d076ac54"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_depth.pcam_b0.arrow",
+          "bytes": 214314,
+          "sha256": "dc8ba8921590d346fe91056fadbe2434286ace2675d6ddf6cb3f2fe4fa3cc5b0"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_depth.pcam_f0.arrow",
+          "bytes": 242762,
+          "sha256": "8aa8fff61943575eea3338288cbaf496436de0306db71fae1b9d8372d1e3be9e"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_depth.pcam_l0.arrow",
+          "bytes": 363866,
+          "sha256": "882ab6f763371d6e2a7235dd2524d9f409a0720f65c506e80f4ef950d7c4ca8c"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_depth.pcam_l1.arrow",
+          "bytes": 447002,
+          "sha256": "42633d2524fa9c947b370bbde273abf40dda8c8b7a5209d24e80f58586969f59"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_depth.pcam_r0.arrow",
+          "bytes": 687050,
+          "sha256": "7c3a234f89c1ec9690553da78f1e5e4b429c96b41bbb80f6bbc29f6d2083d93a"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_depth.pcam_r1.arrow",
+          "bytes": 702426,
+          "sha256": "0791c81e2a4262840f1c229c8f18e4f4d4e2a9a603d0c1c5703f6f623a8fcdc5"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_instance.pcam_b0.arrow",
+          "bytes": 274722,
+          "sha256": "9e1743453a3a984adc34532e7e709ebe71b4905b961ca184b8edb81d71629b82"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_instance.pcam_f0.arrow",
+          "bytes": 299682,
+          "sha256": "99c5e27e39bd1b521461416f7434b61d2e9f830892bccf833b075f6385f48597"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_instance.pcam_l0.arrow",
+          "bytes": 279882,
+          "sha256": "1dc2a1f6cfef64cd2a0997199adb72c166d568715b9235a36d32dba454a886cb"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_instance.pcam_l1.arrow",
+          "bytes": 311298,
+          "sha256": "09973505af904f94ab8a905467e0a46240084bafce8ff57b9bcaf54ea56751cb"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_instance.pcam_r0.arrow",
+          "bytes": 215722,
+          "sha256": "bf55f1416a32e69e22f838e53b35a2c1237917d807dd9ba21a40b2fe8b474075"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_instance.pcam_r1.arrow",
+          "bytes": 227146,
+          "sha256": "5c7110bf5c78a28fc62f8864717dfc2ed28041217cbff7ee9f59ca8b8e1645c7"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_semantic.pcam_b0.arrow",
+          "bytes": 137114,
+          "sha256": "1ccef0539f81b1be65f61bfac1009a2678ecbceb2530074e9e1a6e58d2a5a28a"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_semantic.pcam_f0.arrow",
+          "bytes": 131298,
+          "sha256": "0f25e6da2e58c31f0d36e5b921f519b75cd2a8bd73404ca61c59fda76aa9784c"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_semantic.pcam_l0.arrow",
+          "bytes": 127034,
+          "sha256": "e4aaacdc780f48c1b2be71237ab2b1484b6a1c9ee5b6dd1008a873ab96bbfd47"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_semantic.pcam_l1.arrow",
+          "bytes": 142962,
+          "sha256": "f6fb3e42a5f304626a8a460bd3d16e16689d30fc53a7f2209b763b1b8e27448b"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_semantic.pcam_r0.arrow",
+          "bytes": 71154,
+          "sha256": "b5235006f4b9a41178c4a2ff1a9805330fbed9b255ebe82e18800a9b8ae9798a"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/camera_semantic.pcam_r1.arrow",
+          "bytes": 75122,
+          "sha256": "99b48ded0568fa2e4b2b3f8b57cd8176f11b1a576be3a91c21db8b0745f2febf"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/custom.driving_meta.arrow",
+          "bytes": 447194,
+          "sha256": "a43e359909398c0a65ccdd043fb1c65d9909af4ed6d4f039231f62468475756a"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/ego_state_se3.arrow",
+          "bytes": 14994,
+          "sha256": "d3ae95b5e8eb6af7d889835c1a89f75dd1ccbd156e3ea6592799c1815aee8bbd"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/sync.arrow",
+          "bytes": 32914,
+          "sha256": "ac000d854d6fd829ce69f2c4484cbbacd9a2336ceaf621c5ca8d87620eebc88f"
+        },
+        {
+          "path": "logs/normal_view/noScenarios/Town01_Rep0_short_route_route0_08_02_08_08_54/traffic_light_detections.arrow",
+          "bytes": 2898,
+          "sha256": "10e7ce2d5f00f650caba4c53fb171d6c97edd3ddd9c997db446c21fec427e897"
+        }
+      ],
+      "valid_scenes": 12,
+      "bytes": 6947498
+    },
+    {
+      "scenario": "ConstructionObstacle",
+      "town": "Town03",
+      "log": "Town03_Rep0_route_001977_route0_08_01_19_14_50",
+      "view": "normal_view",
+      "split": "train",
+      "files": [
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/box_detections_se3.arrow",
+          "bytes": 1549650,
+          "sha256": "b451462c645016eb49cafd1024e97cefd90965978189b14dd1d39a82fa7a2887"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera.pcam_b0.arrow",
+          "bytes": 1228842,
+          "sha256": "b9957c93d361bb48584dda6557e60c8c277f5835f2d33752e4771c9f028324ad"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera.pcam_f0.arrow",
+          "bytes": 1101866,
+          "sha256": "ea33a3db9e06539a2233bc5bf5bcd2f6e33e24b0a68bf445001a2129c6fd8361"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera.pcam_l0.arrow",
+          "bytes": 1119538,
+          "sha256": "9095cae9d71ddadb876daa988ab5de896f2ddd6896e56f9696493b72322d3115"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera.pcam_l1.arrow",
+          "bytes": 1251906,
+          "sha256": "013576b2e7cf0f734927dbf860b4ebb55236bcaf9b58ecf947573e59b49cd7d4"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera.pcam_r0.arrow",
+          "bytes": 1970210,
+          "sha256": "af4355336bbe0f5ba2e5090740dd2186e73d2e246354026ee3741b0b1a4c72c6"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera.pcam_r1.arrow",
+          "bytes": 2070026,
+          "sha256": "9afbce51a28dec66711aacbd8adbdc93a248d002ccf5720679c73f4bffca8b1b"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_depth.pcam_b0.arrow",
+          "bytes": 872722,
+          "sha256": "9ec71ea0704389836a769b231fed366b10147f59c1feba89235b8da345409706"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_depth.pcam_f0.arrow",
+          "bytes": 780106,
+          "sha256": "109f63d8725e0cb7d6ea70fe6015c11c15148f84a90e3c5db806fa2363f9f121"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_depth.pcam_l0.arrow",
+          "bytes": 912778,
+          "sha256": "8fa0c107be77dcb8ba25e519f64a79fea7241574fb04ab75d04c1e8a24d659b1"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_depth.pcam_l1.arrow",
+          "bytes": 939010,
+          "sha256": "814c859ae886d1855d1869beeee7a7dbf047abe643b35e670e895f29989e9acb"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_depth.pcam_r0.arrow",
+          "bytes": 2384234,
+          "sha256": "3396919be09d4ed0b284f88247c2535167884a17d9e882b5b494aa1d5116f473"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_depth.pcam_r1.arrow",
+          "bytes": 2047602,
+          "sha256": "a3d5bbd61f7731511deb9cfdaa9ff4ff800af3177da03d81b0f6fab96a4f6583"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_instance.pcam_b0.arrow",
+          "bytes": 1430754,
+          "sha256": "e53d44e03619409140dda3432823772428a741761486b94715f8fac84bbc690d"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_instance.pcam_f0.arrow",
+          "bytes": 1370290,
+          "sha256": "acf958dfd0ea58d25906724c7846ddfc25eb42b96ba61101da164506f15c72d9"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_instance.pcam_l0.arrow",
+          "bytes": 847546,
+          "sha256": "cc249be272b7faeaa63cbe93658f501b0d9db7bcefd8bb142f2709d5540031af"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_instance.pcam_l1.arrow",
+          "bytes": 879938,
+          "sha256": "e05a039a10e3ab9041a9bddb2ca9ac69c564caa4da767cdaa44e97da7513730d"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_instance.pcam_r0.arrow",
+          "bytes": 1735650,
+          "sha256": "af281c997be1d04d7c22f2be41dba8fce8f5fe2166bd49894ddf8a633e1c350f"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_instance.pcam_r1.arrow",
+          "bytes": 1632642,
+          "sha256": "db7007a03ec4abd0805a3c51742258846150a7e8abbe87a9166282fbea087512"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_semantic.pcam_b0.arrow",
+          "bytes": 708098,
+          "sha256": "6a6643b29d43ebf27905062d504d099981a1f6685a1de18b1df70e0562bf0ea7"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_semantic.pcam_f0.arrow",
+          "bytes": 693130,
+          "sha256": "0bf7ae68b18bfb6395f634fdef1445d488ee9cb5200398e98acb5ee4efb4bff3"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_semantic.pcam_l0.arrow",
+          "bytes": 486122,
+          "sha256": "309e60ab303bcf759fff29e73589ffa347bbc51df1b5c34ebfa538bb6f8952d0"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_semantic.pcam_l1.arrow",
+          "bytes": 501922,
+          "sha256": "c3fd1ebc57cabb74fda0d50880ce95dfdec1129dc049bb72ffa08ced4bee4ac8"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_semantic.pcam_r0.arrow",
+          "bytes": 725362,
+          "sha256": "d5748b73ada678fe269e0c08486bb0b72a0046579fa24098fd6d815a3520d669"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/camera_semantic.pcam_r1.arrow",
+          "bytes": 731754,
+          "sha256": "370339ee23001252ddea10e811c7528ce7474d8056922a15a122a29499de19af"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/custom.driving_meta.arrow",
+          "bytes": 2924114,
+          "sha256": "67f751471fa4cb690288a44fd4d23cc759243a4c0e6db3c5e226074ee29d5f11"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/ego_state_se3.arrow",
+          "bytes": 67218,
+          "sha256": "f1f2eee7a4ed770599baf81086e1d7728ce8b1b3da48441fc89312c257470587"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/sync.arrow",
+          "bytes": 135458,
+          "sha256": "11c8539aabfa547b35f96813e933df96a835e0c3f50934d89c0f4587c65d1b1d"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001977_route0_08_01_19_14_50/traffic_light_detections.arrow",
+          "bytes": 13642,
+          "sha256": "a1eeccf2592d4f2bbdf46adf11dfc71b82d9b9a8ca526169c67afca734051e91"
+        }
+      ],
+      "valid_scenes": 88,
+      "bytes": 33112130
+    },
+    {
+      "scenario": "PedestrianCrossing",
+      "town": "Town12",
+      "log": "Town12_Rep0_1664_0_route0_08_01_22_00_04",
+      "view": "normal_view",
+      "split": "train",
+      "files": [
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/box_detections_se3.arrow",
+          "bytes": 3857738,
+          "sha256": "2f8a7270097bbc4f9ebdaa512e1f33c03be65644d4411881cb048ebcfc324ce2"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera.pcam_b0.arrow",
+          "bytes": 2201402,
+          "sha256": "eac58f823f04929d602d2ff4b5d625ddf40b326264f8cf2f6528abcc7d3a15af"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera.pcam_f0.arrow",
+          "bytes": 2026338,
+          "sha256": "0dad456ad4785daa851cb9df2d226ac27eae982c6ed530e1eebc72ec2c66fe0a"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera.pcam_l0.arrow",
+          "bytes": 2193330,
+          "sha256": "5f8dfd988881e60e5022650ebd5968be631d247dde9d3c2824fbc5eb491a176d"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera.pcam_l1.arrow",
+          "bytes": 2410642,
+          "sha256": "236027c9efbb588257925d9cba4265b677e3a681a5ad6c323e1afa7cd4b8fcd1"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera.pcam_r0.arrow",
+          "bytes": 2350658,
+          "sha256": "47259c41a1b8c6bd44d57cc5e57237f50f15c225020f17a3a2976daccf8bdee0"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera.pcam_r1.arrow",
+          "bytes": 2396698,
+          "sha256": "b98f5dd63913c6857817ad05ab24ee0d800eb0ee5eeb5dc220f3ff1f531287a6"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_depth.pcam_b0.arrow",
+          "bytes": 2063050,
+          "sha256": "b6a0c00071d5dae18888122d6afe0a1d1c65285be4f2f48a51727e633a0e68f5"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_depth.pcam_f0.arrow",
+          "bytes": 2016874,
+          "sha256": "57dd77a5e17fb0b5b3a0d3102d16c424d7266da13b63536901e35d82ff90fc7a"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_depth.pcam_l0.arrow",
+          "bytes": 2222314,
+          "sha256": "120cabad76c6998dcf862a8fd84d5f828c12546df059b267cc01a49adf0930e7"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_depth.pcam_l1.arrow",
+          "bytes": 2707498,
+          "sha256": "5c243a091f14fb9184d43bf22cfa09230fc897129134def20448bb657e4563da"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_depth.pcam_r0.arrow",
+          "bytes": 3252346,
+          "sha256": "0362217e7878b518bff0920e9b3b3c81c693f9c0b0300beb887b6fa81d2edb91"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_depth.pcam_r1.arrow",
+          "bytes": 2579986,
+          "sha256": "78cb0eec408c0a78a28e3731745539199ed3e0a4e2cab9114d3523d95a2f07e8"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_instance.pcam_b0.arrow",
+          "bytes": 2078698,
+          "sha256": "310480e217faec747384e8fc2a6b6e71506e2d85d1457bf24a07557ae6a9acd7"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_instance.pcam_f0.arrow",
+          "bytes": 2203770,
+          "sha256": "0507ec42dc39986992d1e35da81b4cd9f19cd2ac6c1e424ce3d1ce3b72d1a5da"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_instance.pcam_l0.arrow",
+          "bytes": 1239586,
+          "sha256": "de385f29dc7e8076a33882e71bd3c30d53f0a0dcecff9695e7dd7c42d52e1e9a"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_instance.pcam_l1.arrow",
+          "bytes": 909090,
+          "sha256": "50343484e5b7899206f94be57f3fa66735037be16fd521d1a607938e6316fcd1"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_instance.pcam_r0.arrow",
+          "bytes": 1417922,
+          "sha256": "f1c1feb77b8532f0f55d204b02168e91d1d350cdba578f1eda19b51a15e74edf"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_instance.pcam_r1.arrow",
+          "bytes": 669938,
+          "sha256": "f24c5af88701ef3d8755ccc87c90a9a39cc12c7c6725e3ea92b2b9a76b3271d4"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_semantic.pcam_b0.arrow",
+          "bytes": 960378,
+          "sha256": "7aab1b9d7a22f1f4336d0c7969f3b7fea4433e1fcdb9d9bc1d8a2cb92a0115f3"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_semantic.pcam_f0.arrow",
+          "bytes": 1054050,
+          "sha256": "4f7161164b0403c2840d6a9000bb2c92f5d52918ce79f1fc786947093b9971ea"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_semantic.pcam_l0.arrow",
+          "bytes": 662266,
+          "sha256": "812105e99a9ac50f1da7b9490911d49ceee811b70fe553cd1d8727fde9bc8832"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_semantic.pcam_l1.arrow",
+          "bytes": 497058,
+          "sha256": "deb32af491a9ff30260d88c01add23bbd8e6f1b7974e6a27b9229fd8d78ba7f1"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_semantic.pcam_r0.arrow",
+          "bytes": 778090,
+          "sha256": "d4fe13a1cc657329f7042e97ba418f2d0857c80e049c324a1a7225a794ccb516"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/camera_semantic.pcam_r1.arrow",
+          "bytes": 340450,
+          "sha256": "2e8ac6379b4888837989f62f2f09c7fbce1232858cce3d1ea2a3c75a7d3eb5c7"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/custom.driving_meta.arrow",
+          "bytes": 6935554,
+          "sha256": "650daa673b598e371ac66a37afec7938a6fae25629b1e29e66e8c92b732b5e26"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/ego_state_se3.arrow",
+          "bytes": 103394,
+          "sha256": "78fb33f19c6dca9504087a20b6acf851dd536519a8e4b969817a21f79d984889"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/sync.arrow",
+          "bytes": 206434,
+          "sha256": "e4bef1ce812f3ba5811b97ba6e63b93789e76d21cb7864426351a034cdca2cfa"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_0_route0_08_01_22_00_04/traffic_light_detections.arrow",
+          "bytes": 50674,
+          "sha256": "ef9c78d5a8f6e4938bc3e34f3f79cb3a72047ace74644db359521edc8f3bd4b6"
+        }
+      ],
+      "valid_scenes": 142,
+      "bytes": 52386226
+    },
+    {
+      "scenario": "HardBreakRoute",
+      "town": "Town12",
+      "log": "Town12_Rep0_1254_0_route0_08_02_00_20_44",
+      "view": "normal_view",
+      "split": "train",
+      "files": [
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/box_detections_se3.arrow",
+          "bytes": 612146,
+          "sha256": "63c1e0ebe6d1f5b4473b24c51797341b66c6004dce20405137b71ce0857856bf"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera.pcam_b0.arrow",
+          "bytes": 2392850,
+          "sha256": "044a6ada18670f4b74fb127b5710ac34041b780ce480e607774c04474f32d78e"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera.pcam_f0.arrow",
+          "bytes": 2462818,
+          "sha256": "44acebac0d3543f62b094d3075ec3c2007331b208c8b4dadad040522f5a641ab"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera.pcam_l0.arrow",
+          "bytes": 1622618,
+          "sha256": "2df895c9e21edfad2e7c6a7c3f17b21e51b733bec5aad83de48318376bb9f85a"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera.pcam_l1.arrow",
+          "bytes": 1399002,
+          "sha256": "e9dc17b9a0fbdc90755917b799bd26b43adb4fbfb4659cb7f9e30840b2da7a25"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera.pcam_r0.arrow",
+          "bytes": 1391890,
+          "sha256": "b2cf00dc75b97e6645787b781fabd93a28e2cd4751c5ea88e529721d5f471361"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera.pcam_r1.arrow",
+          "bytes": 1274106,
+          "sha256": "ebab94478308bca289c9bb5ea49cf907be591a1faee5cf7700b6372f2eeabf91"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_depth.pcam_b0.arrow",
+          "bytes": 1307026,
+          "sha256": "cf6ce951af99d1db16f7034e40197af9751fdfa2fe9b3b956b5c0d995ec5fba8"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_depth.pcam_f0.arrow",
+          "bytes": 1933938,
+          "sha256": "d37a077aef27b0ecdb23a77319476e31e1bc4af759af71868d734b30a3e204af"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_depth.pcam_l0.arrow",
+          "bytes": 1453530,
+          "sha256": "0682b1a7dc602a45d1549d87ba0487d2aae92b362350c2e81b9ebe771c01fe26"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_depth.pcam_l1.arrow",
+          "bytes": 1483906,
+          "sha256": "e025d9e6d0997678d3e070a6e188d6238c81bcefc9ed8017f8323912b9284cf4"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_depth.pcam_r0.arrow",
+          "bytes": 2095538,
+          "sha256": "6967b9bb3d9aa19c369bfb75b14ed9a6c0a8a262462a7f5efe810a81f18e7320"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_depth.pcam_r1.arrow",
+          "bytes": 1836914,
+          "sha256": "7b9aedfab76e6f6e165b1243da45ca667ae3fd18761b19f39bc3a12a501b067b"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_instance.pcam_b0.arrow",
+          "bytes": 1706330,
+          "sha256": "01da632a0f3c0c75f7bcc2983bbb29552e5e863a9b55dfe9f8bc4d46f11dda26"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_instance.pcam_f0.arrow",
+          "bytes": 2083874,
+          "sha256": "0ece36d75eba3deab0fd627dbe9116af71d301e4b3467d705ef6f1e4fee19910"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_instance.pcam_l0.arrow",
+          "bytes": 1857242,
+          "sha256": "ac43335db7dc046904c56288f8e732ab8f6d9e0f0711f59e899d89c4f25ba673"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_instance.pcam_l1.arrow",
+          "bytes": 1600218,
+          "sha256": "f8c4efbab29ad308b1eb1b6b106ae8befca5f8b2c8de282b4b1375a02bed0b5b"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_instance.pcam_r0.arrow",
+          "bytes": 532186,
+          "sha256": "f6d5cf87fea24da15604bf83a4e2124caa8e64a7d5a67573fc1afacd5760de60"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_instance.pcam_r1.arrow",
+          "bytes": 523138,
+          "sha256": "ac38efc63f8fa6c00910e3a1607bc2bd6c01f0fd0298bdeac97b3b3853828c15"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_semantic.pcam_b0.arrow",
+          "bytes": 765770,
+          "sha256": "f079131882ea663e048c38afbc869badfdd7b51d5830d8f30692c93986475ea9"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_semantic.pcam_f0.arrow",
+          "bytes": 896290,
+          "sha256": "8bbba134c7f76e60f30c71be6a81e7cec6b29e1008d3524432998786427eadf5"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_semantic.pcam_l0.arrow",
+          "bytes": 569922,
+          "sha256": "9dae0f84f1106fccab69fb29c6412c497cc82b87b012432a4611c9d120409e2c"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_semantic.pcam_l1.arrow",
+          "bytes": 695002,
+          "sha256": "4d0c41eb5e911cf6fc06441dca7f333ac524b8cd67133cebb558b31a80a66553"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_semantic.pcam_r0.arrow",
+          "bytes": 294202,
+          "sha256": "8f4bdf7e7819ee131f37bc3774cf060e1e74bb6bc30e5a97bf6ec95ced046db1"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/camera_semantic.pcam_r1.arrow",
+          "bytes": 224042,
+          "sha256": "da226e049edd2d8812a6b0e57515c1235377cd9149fa556ade085dd5fa378024"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/custom.driving_meta.arrow",
+          "bytes": 2511194,
+          "sha256": "021a4cc40e97823beb32542cf8ec664c9b51830b05909d9ad95612f9199b9712"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/ego_state_se3.arrow",
+          "bytes": 76738,
+          "sha256": "897ede114f91f8acbe4e2e45b739d858b2713d5273ed4f66a768ba7d52a0caf1"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/sync.arrow",
+          "bytes": 154098,
+          "sha256": "ae1679469c0a7a2e00231514fed9163267bf033c6ce21c7aabf3824912655b43"
+        },
+        {
+          "path": "logs/normal_view/HardBreakRoute/Town12_Rep0_1254_0_route0_08_02_00_20_44/traffic_light_detections.arrow",
+          "bytes": 10162,
+          "sha256": "892874425e673b2bff651d193b4272b4ba66f59a414a73096f873c30283acd68"
+        }
+      ],
+      "valid_scenes": 102,
+      "bytes": 35766690
+    },
+    {
+      "scenario": "EnterActorFlow",
+      "town": "Town12",
+      "log": "Town12_Rep0_1388_0_route0_08_02_06_59_10",
+      "view": "normal_view",
+      "split": "train",
+      "files": [
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/box_detections_se3.arrow",
+          "bytes": 633570,
+          "sha256": "feb2e93a28e03fcce367732bbd672dcfbaed330d517d1fcdef787edfa155ed7d"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera.pcam_b0.arrow",
+          "bytes": 1188362,
+          "sha256": "afb866208bf022b0c5ac92c5a18d0fb55fdded9e13edc10f124384c71a003bee"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera.pcam_f0.arrow",
+          "bytes": 836570,
+          "sha256": "99c98f8125016f13e45cd1d062e7cd0c7bbe29f326aafd2beb95cc970935ec83"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera.pcam_l0.arrow",
+          "bytes": 769658,
+          "sha256": "cbf0ab44548dc748e15686c5dcf3fe0adb12c2f3afb8e9a7d2cc89c2590b7cd6"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera.pcam_l1.arrow",
+          "bytes": 981658,
+          "sha256": "a7955ca876ed7889679f9bacfb4f2111607136bfdfd1edb36942d05a3fda095e"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera.pcam_r0.arrow",
+          "bytes": 661850,
+          "sha256": "bb2c12bd4cb819a2b87f9872200b6f7819434927080a690c79a7a21c3d6aa625"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera.pcam_r1.arrow",
+          "bytes": 683634,
+          "sha256": "28fd409954485623118ef1d2bba042d362a0e59b20b399d15bfffbe105c06d73"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_depth.pcam_b0.arrow",
+          "bytes": 887146,
+          "sha256": "bee5512422df8df8728f7a1b3a1f7e32670e5d9b6687016230a58a309bafd7d0"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_depth.pcam_f0.arrow",
+          "bytes": 738362,
+          "sha256": "b68b1b15df58a2b7dfc567dfd6ecdcc81391f0fd0a1b07a67421c61dfb86b304"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_depth.pcam_l0.arrow",
+          "bytes": 763314,
+          "sha256": "19942e594249184bf9c137109117e7d97a9f59156176c67ea4ce9b13adabed14"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_depth.pcam_l1.arrow",
+          "bytes": 783778,
+          "sha256": "d7508143f8c6e6353f468a99518dbdc97f29263a45c195eba6989349fef7707e"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_depth.pcam_r0.arrow",
+          "bytes": 2532546,
+          "sha256": "0cce6f34bf511bb363c0fcd52ecaaa6b43e162fa80baee513b0c2f50cca0d0d0"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_depth.pcam_r1.arrow",
+          "bytes": 2486114,
+          "sha256": "a26ebe6ff670aa227fc74f433213cb88e4240d642d7a6bc85c5ee7e336b7b5d1"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_instance.pcam_b0.arrow",
+          "bytes": 913882,
+          "sha256": "306e0dd958cadb121377295db1d4f8478b897ed99de2f3b202436a14af3d9aa4"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_instance.pcam_f0.arrow",
+          "bytes": 807890,
+          "sha256": "f6fca8cb4faf392d4da9fa3f54c8441261c88f46a2d4893cd626e6679719c1fa"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_instance.pcam_l0.arrow",
+          "bytes": 545914,
+          "sha256": "7c783de541cdd293367a4b4b1fadd224933d564684b8f5301c4c7618807154a9"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_instance.pcam_l1.arrow",
+          "bytes": 594914,
+          "sha256": "e309e04619745fb89901296b8d053a1fec96d20aaf85fc19557ff03bc86eca09"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_instance.pcam_r0.arrow",
+          "bytes": 982994,
+          "sha256": "090fbf7b4fe3ae824b65dc87ad2f344eef037e2023f4d16988425109338fd0a5"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_instance.pcam_r1.arrow",
+          "bytes": 871730,
+          "sha256": "5b34a5b59c11cc4e2441149fe667643b819335f28915b998ca8f8b66f6b160c0"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_semantic.pcam_b0.arrow",
+          "bytes": 502466,
+          "sha256": "b07bf9c5ff7b62b1b8340516e526a2ea7e84af832492816b4f01e2aeb63aaea5"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_semantic.pcam_f0.arrow",
+          "bytes": 481754,
+          "sha256": "dc75644786440bfaac4c3776d479958ec81d026b18b8d76c3a34c4baf2d9c229"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_semantic.pcam_l0.arrow",
+          "bytes": 259586,
+          "sha256": "2dcb95b3db808244e2087a78cc9b20e38e0bad60eaa9cb8dd8d555c09a32f1c4"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_semantic.pcam_l1.arrow",
+          "bytes": 290002,
+          "sha256": "3d86838b5fc11e43e1f365e642f2988a9a3db49739b13351cbb550f3976b36a8"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_semantic.pcam_r0.arrow",
+          "bytes": 349474,
+          "sha256": "db3e73b3c46f0d19ce588abb692217e2c2c540beeedb00f93d4266927e981b07"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/camera_semantic.pcam_r1.arrow",
+          "bytes": 306674,
+          "sha256": "d7e468bff985ab17a874599d5dea358417fcfa6c478bb64ce87357cdb4aca80e"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/custom.driving_meta.arrow",
+          "bytes": 1920082,
+          "sha256": "25138f3b70550c981145ab7c9ca9a8a009e3d95d936e0637b9a5084045767636"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/ego_state_se3.arrow",
+          "bytes": 53074,
+          "sha256": "18eef2c9f17eb0d42a6188018bfa07b0dce2a23e5edf4dadda318eb25f92182f"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/sync.arrow",
+          "bytes": 107586,
+          "sha256": "dafdeab1753365783e9224d092d867736d63d6ac3ab3db7a3a5ef8d792d0aaaf"
+        },
+        {
+          "path": "logs/normal_view/EnterActorFlow/Town12_Rep0_1388_0_route0_08_02_06_59_10/traffic_light_detections.arrow",
+          "bytes": 7378,
+          "sha256": "e7b70fb022bde12744a88dfc9382d8bbcc17471957a9ae6d2db7bc173d92492f"
+        }
+      ],
+      "valid_scenes": 68,
+      "bytes": 22941962
+    },
+    {
+      "scenario": "SignalizedJunctionRightTurn",
+      "town": "Town01",
+      "log": "Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13",
+      "view": "normal_view",
+      "split": "validation",
+      "files": [
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/box_detections_se3.arrow",
+          "bytes": 1800218,
+          "sha256": "a8246523a697ace91f8c65e1b4fced4c34e56810ef53ec6d861c2b24e6c0b3a7"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera.pcam_b0.arrow",
+          "bytes": 2231314,
+          "sha256": "0656d2eea342dd92fbfe098ae8f84dd977f1eaa4961fc65ee020b3f759884696"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera.pcam_f0.arrow",
+          "bytes": 2263290,
+          "sha256": "fa7f966f27ffd5adf61148c4bf7bbbd28fae55658ba0ac38934e0fd0aa244a85"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera.pcam_l0.arrow",
+          "bytes": 2396826,
+          "sha256": "669521729582a1de06031e9965cde477fcc6f1e259ed0e8cde2e8131e8476dd1"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera.pcam_l1.arrow",
+          "bytes": 2370266,
+          "sha256": "234d3310322dcf4a098b96988066185bfca603e3eb88170503a499f8c92d9159"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera.pcam_r0.arrow",
+          "bytes": 2062738,
+          "sha256": "595c144537064a2a54e131c2aab6eb9fe7d9815725b4f860b6578ce06a17a109"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera.pcam_r1.arrow",
+          "bytes": 2091234,
+          "sha256": "b2f5ce73ab1d93b72f61135784f4d6bb7e8b0ff6846cca76ef611bcf36c08899"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_depth.pcam_b0.arrow",
+          "bytes": 1237082,
+          "sha256": "13178e9dd31be5467bb51f03cbbde6d6380bb1509f97f11d199797ef126f62f9"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_depth.pcam_f0.arrow",
+          "bytes": 2917298,
+          "sha256": "de301ded1af853229bf61efa121eff57100d8d6d75da3f29db03fe29d0fbe1a8"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_depth.pcam_l0.arrow",
+          "bytes": 3355290,
+          "sha256": "a0656ad00473e42b4759c4805a056029d28dbe41b5a52d508b68140a44811f91"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_depth.pcam_l1.arrow",
+          "bytes": 2051826,
+          "sha256": "e4edd9b84761a0971931111f5d2cfa9480692a7a4ebfa5a4c7a4589e26981e39"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_depth.pcam_r0.arrow",
+          "bytes": 1102266,
+          "sha256": "edcf609455f8d79dfc2edd74e418ddee22c7b45bcc5a9f995da949ab37373357"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_depth.pcam_r1.arrow",
+          "bytes": 1132450,
+          "sha256": "de45f8bc45b0ed6fff3559fbd198cf67f57f52ff704ce71f98c44744d82b1eec"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_instance.pcam_b0.arrow",
+          "bytes": 2033434,
+          "sha256": "c7180f3115bad01457e9790030640b65cbbdb7f28b39278db8cd9053f4140ea4"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_instance.pcam_f0.arrow",
+          "bytes": 1037082,
+          "sha256": "71a3d549cfde55f8bc090db5f532904ff57835707a0ce16d9aa2955d3cbc2e9f"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_instance.pcam_l0.arrow",
+          "bytes": 949450,
+          "sha256": "8f12a378d1d5f6e389d08029e7b6ab0a1963fe34098be0fd604943edd9c37d8c"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_instance.pcam_l1.arrow",
+          "bytes": 1987938,
+          "sha256": "d508b434cd87b68f2a7eb18c7f921debee1df8d75c2bc4d7be6a48882e7bbd62"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_instance.pcam_r0.arrow",
+          "bytes": 1990762,
+          "sha256": "8bdddd5c9c248ce264680a14eb2e4402302652c798ab14f4e5c703a2858717e3"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_instance.pcam_r1.arrow",
+          "bytes": 2200322,
+          "sha256": "c12a380fae04adac0fee7283d54b318aae3397876ec7a123ed125fd1bbb0cad6"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_semantic.pcam_b0.arrow",
+          "bytes": 904498,
+          "sha256": "b90cc30e4234ec1e0e4065d6556ea4d295ab5eb4a23e8540a48b96a38566bb92"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_semantic.pcam_f0.arrow",
+          "bytes": 573170,
+          "sha256": "d01aa1089828a32cd9c5614a9179b3dfbd05fb499b4eb7ac1469cd7aa2652354"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_semantic.pcam_l0.arrow",
+          "bytes": 483394,
+          "sha256": "77f9d00a28a0dc3654096fbd98c61f6d17ba6a5dd5d15d215b25a8561d3d5af3"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_semantic.pcam_l1.arrow",
+          "bytes": 835890,
+          "sha256": "068e67dadd45c88f2e80aa090e143971694b12980ca05001dcffc1280dec9b63"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_semantic.pcam_r0.arrow",
+          "bytes": 1009474,
+          "sha256": "59e86d01396600aa5586966225c3d9b2df55db12c598b6cb55363d8f644b3af7"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/camera_semantic.pcam_r1.arrow",
+          "bytes": 1100426,
+          "sha256": "12f691cee55b06cc6933d48358291d425f854ee974e1c6e2ce19167038da80ab"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/custom.driving_meta.arrow",
+          "bytes": 3893586,
+          "sha256": "3252142d4ead10b501a95e9e4426662d21697dff6b78448d60ff257862d5b65a"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/ego_state_se3.arrow",
+          "bytes": 93466,
+          "sha256": "b7f2dd716cfbbee25bf492d27f52d9703a99d680b7ae2dfa51da98921858ac86"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/sync.arrow",
+          "bytes": 187018,
+          "sha256": "bb01751e81ac84088150b4ce48f4dd16fa6edd0b612a47eb1474f64bf71a51c8"
+        },
+        {
+          "path": "logs/normal_view/SignalizedJunctionRightTurn/Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13/traffic_light_detections.arrow",
+          "bytes": 64762,
+          "sha256": "aaac7a7fa2a254e7941a61e5fb1291129dd20a65a4c6b6772583b726ba152c71"
+        }
+      ],
+      "valid_scenes": 127,
+      "bytes": 46356770
+    },
+    {
+      "scenario": "ConstructionObstacle",
+      "town": "Town03",
+      "log": "Town03_Rep0_route_001978_route0_08_02_06_58_07",
+      "view": "normal_view",
+      "split": "validation",
+      "files": [
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/box_detections_se3.arrow",
+          "bytes": 1754434,
+          "sha256": "7d94c2d7145067bf95ddf2e29c5f551cf169477bdff71f084820cddaf1ea837d"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera.pcam_b0.arrow",
+          "bytes": 995546,
+          "sha256": "28bfd9c82d60b157f058cb74ae9edd71b0fd4a4a15946358326bbec995c0c9b1"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera.pcam_f0.arrow",
+          "bytes": 894538,
+          "sha256": "578ae523cea6d1f92285dfed332ca2ae0005ce354ef0c75f904b3ca233db350b"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera.pcam_l0.arrow",
+          "bytes": 1000354,
+          "sha256": "27fb580badebfe8e93175bc9d8d8d9c2779d5e76deff5d9bef12b995b7e068c0"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera.pcam_l1.arrow",
+          "bytes": 1037018,
+          "sha256": "f3e7047fd6da497fb76777703aaae4a998d8ffccf825cdf33158d131a61e90f9"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera.pcam_r0.arrow",
+          "bytes": 1268602,
+          "sha256": "cae1119dce06fcd9c5ae75f0d9813009d4cdccce969bd991a01651f9c6410138"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera.pcam_r1.arrow",
+          "bytes": 1251226,
+          "sha256": "6e395f458c8c80b436160da432476eb1d5aceb8fc6b78f3b602cf96d5bba90ab"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_depth.pcam_b0.arrow",
+          "bytes": 818898,
+          "sha256": "30f64932091f7a01b4574da4d9a9660aa19d85f12a22277ba0e91f55556ac16a"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_depth.pcam_f0.arrow",
+          "bytes": 728818,
+          "sha256": "42d688493ff0bf02f8db9df383e2eff308f10826064256afaf95ae39fcc83681"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_depth.pcam_l0.arrow",
+          "bytes": 1165690,
+          "sha256": "37d066c5672f516e2dd9e0cd208616491c62e25ddfcf4ce80fd5bcd309514805"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_depth.pcam_l1.arrow",
+          "bytes": 1169442,
+          "sha256": "0a65acce60a83ea4e48b6fb9d5102fc897d23d611389f41b801c08ac8dfb44f2"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_depth.pcam_r0.arrow",
+          "bytes": 2554226,
+          "sha256": "2a56528e9e0339ff05ac9b3377c6ee889a1198f467b46fd7241605b7a8b07147"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_depth.pcam_r1.arrow",
+          "bytes": 2186986,
+          "sha256": "114553ae7ca7924e43b43c6b24da3fff6a00885717770f9cee9195ff3c196756"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_instance.pcam_b0.arrow",
+          "bytes": 1559474,
+          "sha256": "44e943494f13b1196a58285f02eafa898ed9614a7f2957a51ed729bc5ee98f4d"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_instance.pcam_f0.arrow",
+          "bytes": 1453010,
+          "sha256": "04bc76339eed8e002ee2832aea05f017e604bc46916d44e6c30e619e98335a18"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_instance.pcam_l0.arrow",
+          "bytes": 933786,
+          "sha256": "2d7d25a0784b6f9e03390f9258be88e7eb8ac3b6d08ec36078433a7d59b4ad7f"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_instance.pcam_l1.arrow",
+          "bytes": 970266,
+          "sha256": "971854c94405c10e9ab8738204b644636c956b79fd61e0a54ba96791c350c0d4"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_instance.pcam_r0.arrow",
+          "bytes": 2019562,
+          "sha256": "6d16abc15dd73fe3bc8b30b62a75fd1310a19ac4e428dbdbcc27a44f881564de"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_instance.pcam_r1.arrow",
+          "bytes": 1913730,
+          "sha256": "818e3981c0b33be4a6299859cdf4ae568aa8c38cf3af657c6accff1343b3741c"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_semantic.pcam_b0.arrow",
+          "bytes": 780674,
+          "sha256": "12812727037a601cba65faec3e95b48d2b6225a1399a7c03c6d3a5723fc01bdc"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_semantic.pcam_f0.arrow",
+          "bytes": 747882,
+          "sha256": "37b1f3ae18a6e0c6206bc213dd85dd9d927643f1b45ec8f0196b096310fe46ea"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_semantic.pcam_l0.arrow",
+          "bytes": 545930,
+          "sha256": "a8ee3f9483bff5bcb7496a777272a61e646168d75c2e0551e76d70d8f687be37"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_semantic.pcam_l1.arrow",
+          "bytes": 563778,
+          "sha256": "a5c8d5caa958d6f32f8bab27b013f0d8c03eddf0aa0fc7358a3820ddbfbe5c5b"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_semantic.pcam_r0.arrow",
+          "bytes": 847434,
+          "sha256": "96ac90886ad4f037dde23a6852634991720714c8684bd11343a261c1e9b67744"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/camera_semantic.pcam_r1.arrow",
+          "bytes": 865242,
+          "sha256": "fcc27f010e9f043249380dd6306c4d133297ee6a20f26a57ef07e40e734ca5f5"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/custom.driving_meta.arrow",
+          "bytes": 3294106,
+          "sha256": "b4a25f3b1365515fdfaad7180f0ce050e6345fe8c03bcff4e5406c3887517d54"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/ego_state_se3.arrow",
+          "bytes": 74834,
+          "sha256": "78764f2c0e2d19e83c01de9c93f7419035c6abe6b0c5e2be55f9238598a1efb3"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/sync.arrow",
+          "bytes": 150434,
+          "sha256": "f662966a0abceabc5841cd1f580c2be895d878c1cba1bcc84075dd4125ee2334"
+        },
+        {
+          "path": "logs/normal_view/ConstructionObstacle/Town03_Rep0_route_001978_route0_08_02_06_58_07/traffic_light_detections.arrow",
+          "bytes": 14602,
+          "sha256": "c47cdf1e7450ffe47acb24c061f705d909693863bf718df38e9c5197576825a3"
+        }
+      ],
+      "valid_scenes": 100,
+      "bytes": 33560522
+    },
+    {
+      "scenario": "PedestrianCrossing",
+      "town": "Town12",
+      "log": "Town12_Rep0_1664_1_route0_08_02_11_56_42",
+      "view": "normal_view",
+      "split": "validation",
+      "files": [
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/box_detections_se3.arrow",
+          "bytes": 3635354,
+          "sha256": "d200d48c48b554e8e2f268e4e7e4758749106e92cec30172bc54ddc683f0883f"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera.pcam_b0.arrow",
+          "bytes": 2321506,
+          "sha256": "72350d5055b38dcdb157960b6e36cfc749f40dc1dc187c75c1648e6ea78fac48"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera.pcam_f0.arrow",
+          "bytes": 2079242,
+          "sha256": "79cf46b23e36a7e02de38aa36a301a2c9cee94d9578da29b7e43ea1f1c39b649"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera.pcam_l0.arrow",
+          "bytes": 2339722,
+          "sha256": "d63bb3149707d72175ae300c538c269a54decd33bf0cdf39639c86e8124dd9bf"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera.pcam_l1.arrow",
+          "bytes": 2620130,
+          "sha256": "32fcf4097a4f71cd879046fc41c21c2d8b56eb4e6647622077d011d8779b1526"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera.pcam_r0.arrow",
+          "bytes": 2368114,
+          "sha256": "fe5789a466e16437ddc9df122b2f1e703b6425cfe847800b495033c185fe1d9d"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera.pcam_r1.arrow",
+          "bytes": 2402474,
+          "sha256": "5ec90b267367d1fe5143cbb13d65579045ae3440ac9873e14d9e4ce515415e0e"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_depth.pcam_b0.arrow",
+          "bytes": 2044194,
+          "sha256": "ba19a23a96cd789a2582fe06c686bb0ee2401da9f3b9eac1b993b26b3e80c78b"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_depth.pcam_f0.arrow",
+          "bytes": 2031866,
+          "sha256": "9f3f9915916de10000bd6f64891abe6f569206ad1ec1bb50e081b1fb2472a049"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_depth.pcam_l0.arrow",
+          "bytes": 2206474,
+          "sha256": "ecf1ccb19b853ecd48e871942b123d921af46e764ee2a2b2c21374c48a81cac9"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_depth.pcam_l1.arrow",
+          "bytes": 2717802,
+          "sha256": "4f5a0200643229438f8f8a4ae7dd9119caa47416fe945f512c106137dfdab637"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_depth.pcam_r0.arrow",
+          "bytes": 3288682,
+          "sha256": "2969b468f94afdba9e16e9ef1dadd478863a1b06be90a8f038182f0c6dcd94fc"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_depth.pcam_r1.arrow",
+          "bytes": 2575258,
+          "sha256": "21fd8d281f751deb68738eb290861d11c1b38738fc49f052edc1272ebea3283a"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_instance.pcam_b0.arrow",
+          "bytes": 2059002,
+          "sha256": "92df3c8c6684161743afc5419c888b5563d71ce7b6e801515ee7c716f65b63e9"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_instance.pcam_f0.arrow",
+          "bytes": 2214514,
+          "sha256": "8fc04790883d30895f0bf31a3d6a6ea5d34ae97212b6b91796efdada705110af"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_instance.pcam_l0.arrow",
+          "bytes": 1248874,
+          "sha256": "00528fb9fab31d37e167af0517a353e1011b5a035a306a95b03ee3c8938bd71d"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_instance.pcam_l1.arrow",
+          "bytes": 906578,
+          "sha256": "2b0c71384f133291ba1903c4d8de499dad16a502c1fbe79c4191c916ae6273c5"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_instance.pcam_r0.arrow",
+          "bytes": 1454226,
+          "sha256": "a67a218d9d8c7c8e5c2f31eb96d00b702d10ccc11384e50131fc8efc52d25af9"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_instance.pcam_r1.arrow",
+          "bytes": 667210,
+          "sha256": "1bc3d001d499d993b1ec14ec9193add589920c8dd447ed9ce561a06b348d8ff3"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_semantic.pcam_b0.arrow",
+          "bytes": 955466,
+          "sha256": "7cd26ed7513888f758293287abd1c3f21ec1d7095ba45e66281ae0f34d85b494"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_semantic.pcam_f0.arrow",
+          "bytes": 1061866,
+          "sha256": "9c45114e65a741edc8acee92dcdbe9b98829fcfa60bfa3a84510c165de5b405f"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_semantic.pcam_l0.arrow",
+          "bytes": 665594,
+          "sha256": "c297e5d9ec26082346d537277691cd082f1c8b5a32d3949255fb55120037c50d"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_semantic.pcam_l1.arrow",
+          "bytes": 499042,
+          "sha256": "fab47d095827bda952431358981ffddf5bda5f65fdab9f03cc579cd78b4c8df6"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_semantic.pcam_r0.arrow",
+          "bytes": 799730,
+          "sha256": "79adab7fcf0e65ac38b446de72d6553ac2bd35d760fc02453d445f8ff3fcb4a4"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/camera_semantic.pcam_r1.arrow",
+          "bytes": 338938,
+          "sha256": "61fb8af806738332dfc8bde8801f0c4843681a36657e0b06ca75f1f98f1f6e02"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/custom.driving_meta.arrow",
+          "bytes": 6747234,
+          "sha256": "17d9d125da96f189d844d7fcf13ae6dfb6a1d0b4f3ef1223ff1c486f03a60ddd"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/ego_state_se3.arrow",
+          "bytes": 103394,
+          "sha256": "352d671471049d82903d342b29f065e9a2024a36337d588d799e4dec6a9220e2"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/sync.arrow",
+          "bytes": 206434,
+          "sha256": "5f792d6aebac3b0f61643e75aed8a3041735bcb87aed7248813306b9bcb7ea28"
+        },
+        {
+          "path": "logs/normal_view/PedestrianCrossing/Town12_Rep0_1664_1_route0_08_02_11_56_42/traffic_light_detections.arrow",
+          "bytes": 50370,
+          "sha256": "84c362b582c44051710ce0e27956dc8c314bc313050df9e9cccc585a37e08fc1"
+        }
+      ],
+      "valid_scenes": 142,
+      "bytes": 52609290
+    },
+    {
+      "scenario": "SignalizedJunctionLeftTurn",
+      "town": "Town01",
+      "log": "Town01_Rep0_route_002516_route0_08_02_07_01_23",
+      "view": "perturbated_view",
+      "split": "train",
+      "files": [
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_b0.arrow",
+          "bytes": 643626,
+          "sha256": "dda5231a3897d1174aff0b4f192eeb75290734fc819c1109f60273bff0754909"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_f0.arrow",
+          "bytes": 642522,
+          "sha256": "82981f10c5ec9f455bb2b9c7db8d7295200c7e22a119498bf3b4e30909637e1f"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_l0.arrow",
+          "bytes": 664226,
+          "sha256": "1b82f80276bf22d89b69c78e9f102808f66c65d0b37b5648a5e5cfea1c65195e"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_l1.arrow",
+          "bytes": 683386,
+          "sha256": "490fe2293615e482e581d611db7a88fe333a035a2ac36878fbc3751590a05821"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_r0.arrow",
+          "bytes": 870258,
+          "sha256": "766fb7e2dd484bb554f60edd8e74416566d1b35e22b4648b89a222da31cd86f1"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera.pcam_r1.arrow",
+          "bytes": 984570,
+          "sha256": "88455a36924bed26d94086b0e437a69845eb161d65f6cef0ac8375d974cf1640"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_b0.arrow",
+          "bytes": 687162,
+          "sha256": "00555ebb9b3db5715b9791b213098d2a820bc8b4f80e40cff6608af86a77d8e1"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_f0.arrow",
+          "bytes": 782474,
+          "sha256": "dd0db64ddd02b6f446c551b2caa696998d7f8d59f14be40ba1ced3e0b77038f3"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_l0.arrow",
+          "bytes": 1058090,
+          "sha256": "d3336668ad235410582aa0bfcc0ae1b5e65eaccacc040c6f9cb8e355b659e9a4"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_l1.arrow",
+          "bytes": 982858,
+          "sha256": "62a294c088ae4a50f963a10463efcc2c253c147ec2c813cdf9a31ec4835e70f1"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_r0.arrow",
+          "bytes": 975090,
+          "sha256": "2d37e762514b6e37d3a7ef1a8b987aadc970a5ea422c05e462a156b6b56a568f"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_depth.pcam_r1.arrow",
+          "bytes": 955402,
+          "sha256": "869e47b8f30feda3b276e694c3eb350e90b3f04c8edb94fc60bdcc99554750f4"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_b0.arrow",
+          "bytes": 924042,
+          "sha256": "5e3862140ff06b359e3b1d9c8efdfc0c15e9abbf661d1802c3b346182c4fcc3c"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_f0.arrow",
+          "bytes": 1022186,
+          "sha256": "91f2af07ea43956ea1267f0e71efa174caeacb4b7e18dc1fef0f86db007002f9"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_l0.arrow",
+          "bytes": 716154,
+          "sha256": "67918c57fbe92bde42cefb7d67a070eaa1643fcf2a74c9451556ce9b6ce33b7e"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_l1.arrow",
+          "bytes": 618154,
+          "sha256": "103878ff45dd8b9529e1f385bde2c10cfde4824105e89a2782aeaede702b2a36"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_r0.arrow",
+          "bytes": 1476674,
+          "sha256": "af01d2a879fad2c05a7d0ebcbd8e76f4b9bf446fcd7cab08be7227114f163103"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_instance.pcam_r1.arrow",
+          "bytes": 1364282,
+          "sha256": "5ab0a652351ebced4648504f7ceb1477615dea36b3fa32ed95c23971c7ed2065"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_b0.arrow",
+          "bytes": 448850,
+          "sha256": "67cc5e06cdde57719be4f1ea1424869b8ef10dcf45cfc382cd480ec533d0f22b"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_f0.arrow",
+          "bytes": 487650,
+          "sha256": "a697bf1c36b9504c4a57fb59bebc1dab8c1ca1cd475cdc7633d5eab74500e496"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_l0.arrow",
+          "bytes": 341370,
+          "sha256": "42eed3aa6ca0938420e5b66fe6671534f142127083678bf80ce32293e34f0e78"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_l1.arrow",
+          "bytes": 303674,
+          "sha256": "91f3359ac0183a7039b424efa760d53cae1d1eab24d50276de401e5115776a0a"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_r0.arrow",
+          "bytes": 783674,
+          "sha256": "a9498e057e969de5ae7edae72b1cb47b353baea6bb6b2e8e9535346b621b6503"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/camera_semantic.pcam_r1.arrow",
+          "bytes": 706418,
+          "sha256": "75d227799215637ca6ef15bf7278f78c88f3f312b4f781965ef2b47f50a41813"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/ego_state_se3.arrow",
+          "bytes": 11186,
+          "sha256": "5588598a2fbe59f2542fb559cf2c9a7e4d876a06870267f06640ad5c6980fd78"
+        },
+        {
+          "path": "logs/perturbated_view/SignalizedJunctionLeftTurn/Town01_Rep0_route_002516_route0_08_02_07_01_23/sync.arrow",
+          "bytes": 22258,
+          "sha256": "a9761e9626e483b3b22e422890f7db6d6142ae6beb108e3111f33f64d499b0b4"
+        }
+      ],
+      "valid_scenes": 61,
+      "bytes": 19156236
+    }
+  ],
+  "normal_scene_totals": {
+    "train": 473,
+    "validation": 369
+  }
+}

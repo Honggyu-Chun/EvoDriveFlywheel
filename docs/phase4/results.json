@@ -1,0 +1,5751 @@
+{
+  "validation": {
+    "before": {
+      "spatial_route": [
+        [
+          2.5,
+          0.0015869140625
+        ],
+        [
+          3.5,
+          0.0013427734375
+        ],
+        [
+          4.5,
+          0.0010986328125
+        ],
+        [
+          5.5,
+          0.0008544921875
+        ],
+        [
+          6.5,
+          0.000244140625
+        ],
+        [
+          7.5,
+          -0.0001220703125
+        ],
+        [
+          8.5,
+          -0.0001220703125
+        ],
+        [
+          9.5,
+          -0.0001220703125
+        ],
+        [
+          10.5,
+          -0.00048828125
+        ],
+        [
+          11.5,
+          -0.0009765625
+        ]
+      ],
+      "spatial_gt": [
+        [
+          2.499999993189118,
+          -0.00018453837567176528
+        ],
+        [
+          3.4999999907353567,
+          -0.00025459208898222864
+        ],
+        [
+          4.499999988661415,
+          -0.0003189961606004577
+        ],
+        [
+          5.499999986726133,
+          -0.00038121001275441644
+        ],
+        [
+          6.499999985053267,
+          -0.00043905231265268304
+        ],
+        [
+          7.499999983443116,
+          -0.0004958000211019505
+        ],
+        [
+          8.499999981884294,
+          -0.0005516359034508087
+        ],
+        [
+          9.499999980503006,
+          -0.0006041961333724797
+        ],
+        [
+          10.49999997913287,
+          -0.0006565437274854917
+        ],
+        [
+          11.499999977901627,
+          -0.0007061671531634358
+        ]
+      ],
+      "waypoints": [
+        [
+          -0.00146484375,
+          0.000274658203125
+        ],
+        [
+          0.0087890625,
+          0.00030517578125
+        ],
+        [
+          0.3076171875,
+          0.000396728515625
+        ],
+        [
+          0.9208984375,
+          0.00079345703125
+        ],
+        [
+          1.9365234375,
+          0.0001678466796875
+        ],
+        [
+          3.3505859375,
+          -0.0001678466796875
+        ],
+        [
+          5.0927734375,
+          0.0004730224609375
+        ],
+        [
+          6.9833984375,
+          0.0018463134765625
+        ]
+      ],
+      "waypoint_gt": [
+        [
+          1.6369341071855633e-05,
+          4.539119493884245e-05
+        ],
+        [
+          0.013767522324939547,
+          3.3641075490158665e-07
+        ],
+        [
+          0.3063210239222167,
+          6.105825080265134e-05
+        ],
+        [
+          0.9302800398267027,
+          0.0001516407915894205
+        ],
+        [
+          1.9895148677792736,
+          0.00041228191633443934
+        ],
+        [
+          3.391877732666422,
+          0.0004018897901058027
+        ],
+        [
+          4.970515749311887,
+          0.0009806748800776643
+        ],
+        [
+          6.657117454013073,
+          -6.378328220713048e-05
+        ]
+      ],
+      "target_speed_distribution": [
+        0.73713219165802,
+        0.2628326117992401,
+        1.6309904822264798e-05,
+        6.000077974022133e-06,
+        3.5272644254291663e-06,
+        2.1393939277913887e-06,
+        2.5806016310525592e-06,
+        4.672865998145426e-06
+      ],
+      "target_speed_mps": 1.051743507385254,
+      "desired_speed_mps": 1.013061285018921,
+      "brake": false,
+      "scenes": 32,
+      "checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "mean_losses": {
+        "loss_semantic": 0.021421195298898965,
+        "loss_depth": 1.2737443167716265,
+        "loss_bev_semantic": 0.0580741303274408,
+        "loss_center_net_heatmap": 0.20187071210239083,
+        "loss_center_net_wh": 0.050594339438248426,
+        "loss_center_net_offset": 0.10852937551680952,
+        "loss_center_net_yaw_class": 0.016416558804348558,
+        "loss_center_net_yaw_res": 0.0014825083667346917,
+        "loss_center_net_velocity": 3.766892317304155,
+        "loss_spatio_temporal_waypoints": 0.12574721267810673,
+        "loss_target_speed": 0.28205203183809857,
+        "loss_spatial_route": 0.06663508878227731,
+        "weighted_total": 0.09328349577615644
+      }
+    },
+    "after": {
+      "spatial_route": [
+        [
+          2.5,
+          0.0020751953125
+        ],
+        [
+          3.5,
+          0.001708984375
+        ],
+        [
+          4.5,
+          0.00146484375
+        ],
+        [
+          5.5,
+          0.0013427734375
+        ],
+        [
+          6.5,
+          0.0009765625
+        ],
+        [
+          7.5,
+          0.0006103515625
+        ],
+        [
+          8.5,
+          0.00048828125
+        ],
+        [
+          9.5,
+          0.0003662109375
+        ],
+        [
+          10.5,
+          0.0001220703125
+        ],
+        [
+          11.5,
+          -0.0003662109375
+        ]
+      ],
+      "spatial_gt": [
+        [
+          2.499999993189118,
+          -0.00018453837567176528
+        ],
+        [
+          3.4999999907353567,
+          -0.00025459208898222864
+        ],
+        [
+          4.499999988661415,
+          -0.0003189961606004577
+        ],
+        [
+          5.499999986726133,
+          -0.00038121001275441644
+        ],
+        [
+          6.499999985053267,
+          -0.00043905231265268304
+        ],
+        [
+          7.499999983443116,
+          -0.0004958000211019505
+        ],
+        [
+          8.499999981884294,
+          -0.0005516359034508087
+        ],
+        [
+          9.499999980503006,
+          -0.0006041961333724797
+        ],
+        [
+          10.49999997913287,
+          -0.0006565437274854917
+        ],
+        [
+          11.499999977901627,
+          -0.0007061671531634358
+        ]
+      ],
+      "waypoints": [
+        [
+          0.00048828125,
+          0.00030517578125
+        ],
+        [
+          0.01123046875,
+          0.000732421875
+        ],
+        [
+          0.31396484375,
+          0.00091552734375
+        ],
+        [
+          0.93896484375,
+          0.001129150390625
+        ],
+        [
+          1.97021484375,
+          -0.0004730224609375
+        ],
+        [
+          3.39990234375,
+          -0.0017547607421875
+        ],
+        [
+          5.14208984375,
+          -0.0007781982421875
+        ],
+        [
+          7.01708984375,
+          0.0005340576171875
+        ]
+      ],
+      "waypoint_gt": [
+        [
+          1.6369341071855633e-05,
+          4.539119493884245e-05
+        ],
+        [
+          0.013767522324939547,
+          3.3641075490158665e-07
+        ],
+        [
+          0.3063210239222167,
+          6.105825080265134e-05
+        ],
+        [
+          0.9302800398267027,
+          0.0001516407915894205
+        ],
+        [
+          1.9895148677792736,
+          0.00041228191633443934
+        ],
+        [
+          3.391877732666422,
+          0.0004018897901058027
+        ],
+        [
+          4.970515749311887,
+          0.0009806748800776643
+        ],
+        [
+          6.657117454013073,
+          -6.378328220713048e-05
+        ]
+      ],
+      "target_speed_distribution": [
+        0.7279449105262756,
+        0.2720131576061249,
+        1.942830022017006e-05,
+        6.714240043947939e-06,
+        4.335039193392731e-06,
+        2.979426199090085e-06,
+        3.593873998397612e-06,
+        4.912242729915306e-06
+      ],
+      "target_speed_mps": 1.0885452032089233,
+      "desired_speed_mps": 1.013061285018921,
+      "brake": false,
+      "scenes": 32,
+      "checkpoint_sha256": "1d154ba8322db64b99192c71ff3489d1bc5cfbda74aad8e5e97086578a84b582",
+      "mean_losses": {
+        "loss_semantic": 0.02260679769096896,
+        "loss_depth": 1.367381939664483,
+        "loss_bev_semantic": 0.059001411485951394,
+        "loss_center_net_heatmap": 0.23899537499528378,
+        "loss_center_net_wh": 0.05503666738513857,
+        "loss_center_net_offset": 0.11901936656795442,
+        "loss_center_net_yaw_class": 0.029717391570367457,
+        "loss_center_net_yaw_res": 0.001214894194390581,
+        "loss_center_net_velocity": 3.767110284534283,
+        "loss_spatio_temporal_waypoints": 0.1577393271654728,
+        "loss_target_speed": 0.2842425483363833,
+        "loss_spatial_route": 0.1480426471116516,
+        "weighted_total": 0.11156289846939749
+      }
+    }
+  },
+  "dataset_labels": {
+    "Town01_Rep0_route_002516_route0_08_02_07_01_23": {
+      "valid_scenes": 61,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            19.0,
+            255.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            5.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            12.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            9.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.6787397861480713
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.917266845703125
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            6.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -0.053450897336006165,
+            0.0
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            5.930367946624756
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            -1.0,
+            371.31500244140625
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            6.0,
+            6.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.1738034059723421,
+            11.921366181233989
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.07284212112426758,
+            -0.0008602142333984375
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.04719819524414576,
+            11.499902616791418
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -91.40218021630015,
+            0.31011265865253185
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.11042926107826173,
+            7.146910845581095
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -13.232225140809009,
+            21.103336421615296
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": 0.3763212122331267,
+        "desired_speed_mps": 11.11111068725586,
+        "brake": false,
+        "two_hot_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.7142858505249023,
+          0.28571414947509766,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Town01_Rep0_short_route_route0_08_02_08_08_54": {
+      "valid_scenes": 12,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            255.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            5.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            14.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            4.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.782914400100708
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.9186859130859375
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            6.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -0.17523613572120667,
+            0.004691513255238533
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            8.231080055236816
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            -3.1369011402130127,
+            256.2330322265625
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            7.0,
+            7.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.005916427655396252,
+            12.296629956969854
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.001117706298828125,
+            0.0
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.005361026591139694,
+            11.49999862681402
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -11.049153848847,
+            0.04074970635039343
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.030297461529308616,
+            15.950842318257035
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.030297461529308616,
+            15.950842318257035
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": 6.294761991567178,
+        "desired_speed_mps": 6.172436237335205,
+        "brake": false,
+        "two_hot_speed": [
+          0.0,
+          0.45689094066619873,
+          0.5431090593338013,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Town03_Rep0_route_001977_route0_08_01_19_14_50": {
+      "valid_scenes": 88,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            255.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            6.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            16.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            6.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.6787397861480713
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.9949798583984375
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            11.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -0.22187462449073792,
+            0.2507759928703308
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            18.634719848632812
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            -2.830655813217163,
+            381.12713623046875
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            17.0,
+            17.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.14800406940917132,
+            33.26298065041508
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            0.08699703216552734,
+            0.6282000541687012
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.11653439770049577,
+            11.27952381765365
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -74.61449490888205,
+            63.01661048943762
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            51.56759245815314,
+            86.69904491021374
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            112.58454566481943,
+            159.51341275959146
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": 15.878987588830988,
+        "desired_speed_mps": 18.534242630004883,
+        "brake": false,
+        "two_hot_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6595910787582397,
+          0.34040892124176025
+        ]
+      }
+    },
+    "Town12_Rep0_1664_0_route0_08_01_22_00_04": {
+      "valid_scenes": 142,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            255.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            5.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            12.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            10.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.6828393936157227
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.9942092895507812
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            9.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -0.0013713613152503967,
+            0.003870986169204116
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            5.758026599884033
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            -1.5716875791549683,
+            379.2833251953125
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            16.0,
+            16.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -7.629351370073451e-05,
+            2.660882910044994e-07
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            0.0,
+            1.71661376953125e-05
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.010503892751675155,
+            11.499995187990024
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -38.177398783424934,
+            0.062420497936492514
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.011563878111280311,
+            19.085822007533917
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            6.390205768910341,
+            25.466450406641766
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": -8.198836728259753e-06,
+        "desired_speed_mps": 0.0,
+        "brake": true,
+        "two_hot_speed": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Town12_Rep0_1254_0_route0_08_02_00_20_44": {
+      "valid_scenes": 102,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            255.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            5.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            18.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            4.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.6787397861480713
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.9007720947265625
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            6.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -0.00039807159919291735,
+            0.017235778272151947
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -0.00016805042105261236,
+            8.109034538269043
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            -3.1409668922424316,
+            284.0667724609375
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            6.0,
+            6.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.002024592854277696,
+            9.807522362614721
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.0004996061325073242,
+            0.0034645795822143555
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.0006332136689941127,
+            11.499999913267677
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -55.04098426232368,
+            0.08730463855052939
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.0763527154996293,
+            58.9590766284799
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.0763527154996293,
+            58.9590766284799
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": 6.032445196291255,
+        "desired_speed_mps": 6.098538398742676,
+        "brake": false,
+        "two_hot_speed": [
+          0.0,
+          0.47536540031433105,
+          0.524634599685669,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Town12_Rep0_1388_0_route0_08_02_06_59_10": {
+      "valid_scenes": 68,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            255.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            5.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            19.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            4.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.4508416652679443
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.9408607482910156
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.2561629116535187
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            14.985841751098633
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            273.28045654296875
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            8.0,
+            8.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.0155989541398599,
+            28.25836500337824
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            0.01101064682006836,
+            0.114249587059021
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -0.01770724528857366,
+            11.49595021432214
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -13.09491749635547,
+            0.24090526518046707
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            8.297099107144284,
+            63.473594390083406
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            24.390011107827664,
+            125.11532066003865
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": 13.500408778529488,
+        "desired_speed_mps": 14.076594352722168,
+        "brake": false,
+        "two_hot_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9110870957374573,
+          0.08891293406486511,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Town01_Rep0_Town01_Scenario9_13_route0_08_02_01_08_13": {
+      "valid_scenes": 127,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            80.0,
+            255.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            5.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            19.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            4.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.782914400100708
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.9698524475097656
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            9.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -0.240589901804924,
+            0.0
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            19.795753479003906
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            -1.811386227607727,
+            224.34197998046875
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            6.0,
+            6.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -1.456438486543072e-05,
+            9.254924007550861e-05
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            -1.1920928955078125e-07,
+            1.1920928955078125e-07
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.4369245133923647,
+            7.943308336321716
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -4.630884879551254,
+            0.5872211037872621
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            6.701039280336672,
+            8.258438538783171
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            13.604095391865009,
+            36.42487465080458
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": -0.00011934260090081612,
+        "desired_speed_mps": 0.0,
+        "brake": true,
+        "two_hot_speed": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Town03_Rep0_route_001978_route0_08_02_06_58_07": {
+      "valid_scenes": 100,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            254.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            6.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            19.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            6.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.782914400100708
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.8881988525390625
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            11.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -0.11335435509681702,
+            0.2303965836763382
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            16.39281463623047
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            -2.636141061782837,
+            302.1232604980469
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            16.0,
+            16.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.5137104549153597,
+            24.225064139172716
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            0.19140315055847168,
+            0.4674813747406006
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.34523540841474704,
+            10.679795427878
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -72.25966623284266,
+            40.927823665877106
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            66.75216533373394,
+            88.72648663846532
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            146.99155279891886,
+            148.02444404150054
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": 7.481669818612608,
+        "desired_speed_mps": 18.036334991455078,
+        "brake": false,
+        "two_hot_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8836495876312256,
+          0.11635041236877441
+        ]
+      }
+    },
+    "Town12_Rep0_1664_1_route0_08_02_11_56_42": {
+      "valid_scenes": 142,
+      "fields": {
+        "rgb": {
+          "shape": [
+            3,
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            255.0
+          ]
+        },
+        "semantic": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            5.0
+          ]
+        },
+        "depth": {
+          "shape": [
+            384,
+            2304
+          ],
+          "dtype": "uint8",
+          "range": [
+            12.0,
+            255.0
+          ]
+        },
+        "bev_semantic": {
+          "shape": [
+            320,
+            384
+          ],
+          "dtype": "uint8",
+          "range": [
+            0.0,
+            10.0
+          ]
+        },
+        "center_net_heatmap": {
+          "shape": [
+            7,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_wh": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            2.6828393936157227
+          ]
+        },
+        "center_net_offset": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            0.9913215637207031
+          ]
+        },
+        "center_net_yaw_class": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            9.0
+          ]
+        },
+        "center_net_yaw_res": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            -1.3317064258444589e-05,
+            0.006456180475652218
+          ]
+        },
+        "center_net_velocity": {
+          "shape": [
+            1,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            6.199211597442627
+          ]
+        },
+        "center_net_brake": {
+          "shape": [
+            80,
+            96
+          ],
+          "dtype": "int32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_pixel_weight": {
+          "shape": [
+            2,
+            80,
+            96
+          ],
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "center_net_bounding_boxes": {
+          "shape": [
+            90,
+            9
+          ],
+          "dtype": "float32",
+          "range": [
+            -3.136828660964966,
+            380.033447265625
+          ]
+        },
+        "center_net_avg_factor": {
+          "shape": [],
+          "dtype": "int64",
+          "range": [
+            15.0,
+            15.0
+          ]
+        },
+        "future_waypoints": {
+          "shape": [
+            8,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "future_yaws": {
+          "shape": [
+            8
+          ],
+          "dtype": "float64",
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "route": {
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.00836010825376444,
+            11.499885436319301
+          ]
+        },
+        "previous_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            -38.02235807740299,
+            -0.15245762067279525
+          ]
+        },
+        "target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            0.1185998939613778,
+            19.240243763359032
+          ]
+        },
+        "next_target_point": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "range": [
+            6.533010601319641,
+            25.584912897040148
+          ]
+        }
+      },
+      "cameras": [
+        "CameraID.PCAM_L1",
+        "CameraID.PCAM_L0",
+        "CameraID.PCAM_F0",
+        "CameraID.PCAM_R0",
+        "CameraID.PCAM_R1",
+        "CameraID.PCAM_B0"
+      ],
+      "future_ticks": 40,
+      "example": {
+        "ego_speed_mps": -2.1533540923688466e-05,
+        "desired_speed_mps": 0.0,
+        "brake": true,
+        "two_hot_speed": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "cache": {
+    "log": "Town01_Rep0_route_002516_route0_08_02_07_01_23",
+    "samples": 61,
+    "checked_samples": 60,
+    "encoded_bytes": 562747,
+    "fingerprint": {
+      "bev_pixels_per_meter": "4.0",
+      "bev_min_x_meter": "-32",
+      "bev_max_x_meter": "64",
+      "bev_min_y_meter": "-40",
+      "bev_max_y_meter": "40",
+      "max_lidar_points_per_bev_pixel": "5",
+      "lidar_max_height_meter": "10.0",
+      "lidar_min_height_meter": "-4.0",
+      "accumulate_lidar_sweeps": "True",
+      "past_lidar_tick_ages": "(0, 1, 2, 3, 4)",
+      "past_radar_tick_ages": "(0, 1, 2, 3, 4)",
+      "remove_lidar_ground_points": "True",
+      "merge_radar_into_lidar": "True",
+      "duplicate_radar_near_ego": "True",
+      "duplicate_radar_radius_meter": "32",
+      "duplicate_radar_repeat_count": "5",
+      "bev_downsample_factor": "4",
+      "pedestrian_bev_extent_scale": "2.5",
+      "pedestrian_bev_min_half_extent_meter": "0.4",
+      "lane_marker_width_meter": "0.25",
+      "max_num_boxes": "90",
+      "num_box_classes": "7",
+      "num_yaw_bins": "12",
+      "detected_static_prop_type_ids": "['static.prop.constructioncone', 'static.prop.trafficwarning', 'static.prop.warningconstruction', 'static.prop.warningaccident']",
+      "open_door_extra_width_meter": "1.2",
+      "min_box_center_z_meter": "-4",
+      "max_box_center_z_meter": "4",
+      "num_radar_queries": "20",
+      "final_image_width": "2304",
+      "final_image_height": "384",
+      "input_cameras": "['PCAM_L1', 'PCAM_L0', 'PCAM_F0', 'PCAM_R0', 'PCAM_R1', 'PCAM_B0']",
+      "use_radars": "False"
+    },
+    "build_s": 2.9901163019239902,
+    "median_sample_ms": {
+      "live": 48.9430280867964,
+      "cached": 22.060025483369827
+    },
+    "paired_scenes": 61,
+    "perturbated_fields": {
+      "rgb": {
+        "shape": [
+          3,
+          384,
+          2304
+        ],
+        "dtype": "uint8",
+        "range": [
+          24.0,
+          255.0
+        ]
+      },
+      "semantic": {
+        "shape": [
+          384,
+          2304
+        ],
+        "dtype": "uint8",
+        "range": [
+          0.0,
+          5.0
+        ]
+      },
+      "depth": {
+        "shape": [
+          384,
+          2304
+        ],
+        "dtype": "uint8",
+        "range": [
+          13.0,
+          255.0
+        ]
+      },
+      "bev_semantic": {
+        "shape": [
+          320,
+          384
+        ],
+        "dtype": "uint8",
+        "range": [
+          0.0,
+          9.0
+        ]
+      },
+      "center_net_heatmap": {
+        "shape": [
+          7,
+          80,
+          96
+        ],
+        "dtype": "float32",
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      "center_net_wh": {
+        "shape": [
+          2,
+          80,
+          96
+        ],
+        "dtype": "float32",
+        "range": [
+          0.0,
+          2.6787397861480713
+        ]
+      },
+      "center_net_offset": {
+        "shape": [
+          2,
+          80,
+          96
+        ],
+        "dtype": "float32",
+        "range": [
+          0.0,
+          0.9944667816162109
+        ]
+      },
+      "center_net_yaw_class": {
+        "shape": [
+          80,
+          96
+        ],
+        "dtype": "int32",
+        "range": [
+          0.0,
+          6.0
+        ]
+      },
+      "center_net_yaw_res": {
+        "shape": [
+          1,
+          80,
+          96
+        ],
+        "dtype": "float32",
+        "range": [
+          -0.17029042541980743,
+          0.0
+        ]
+      },
+      "center_net_velocity": {
+        "shape": [
+          1,
+          80,
+          96
+        ],
+        "dtype": "float32",
+        "range": [
+          0.0,
+          5.930367946624756
+        ]
+      },
+      "center_net_brake": {
+        "shape": [
+          80,
+          96
+        ],
+        "dtype": "int32",
+        "range": [
+          0.0,
+          0.0
+        ]
+      },
+      "center_net_pixel_weight": {
+        "shape": [
+          2,
+          80,
+          96
+        ],
+        "dtype": "float32",
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      "center_net_bounding_boxes": {
+        "shape": [
+          90,
+          9
+        ],
+        "dtype": "float32",
+        "range": [
+          -1.0,
+          362.6537780761719
+        ]
+      },
+      "center_net_avg_factor": {
+        "shape": [],
+        "dtype": "int64",
+        "range": [
+          6.0,
+          6.0
+        ]
+      },
+      "future_waypoints": {
+        "shape": [
+          8,
+          2
+        ],
+        "dtype": "float64",
+        "range": [
+          -1.7589746304912273,
+          11.796745626819268
+        ]
+      },
+      "future_yaws": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "range": [
+          -0.1896816560487693,
+          -0.11769974915790016
+        ]
+      },
+      "route": {
+        "shape": [
+          10,
+          2
+        ],
+        "dtype": "float64",
+        "range": [
+          -1.5841009691804946,
+          11.392914451554224
+        ]
+      },
+      "previous_target_point": {
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "range": [
+          -90.76593124856147,
+          10.766468558363828
+        ]
+      },
+      "target_point": {
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "range": [
+          -1.1394557970621784,
+          7.062230187050151
+        ]
+      },
+      "next_target_point": {
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "range": [
+          -15.79874222299721,
+          19.393842549231234
+        ]
+      }
+    },
+    "loader_comparison": {
+      "live": 24.15310490400068,
+      "cached": 50.601214343057805
+    }
+  },
+  "training": {
+    "smoke": {
+      "world_size": 1,
+      "rank": 0,
+      "gpu": "NVIDIA RTX A5000",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "nccl": [
+        2,
+        27,
+        3
+      ],
+      "bf16": true,
+      "global_batch": 1,
+      "local_batch": 1,
+      "sampler": "RandomSampler",
+      "global_grad_norm_first_step": 8.849717140197754,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 2.8277924060821533,
+          "grad_equal_across_ranks": null,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": 0.26074162125587463,
+          "after": 0.26073157787323,
+          "coordinate": 2734,
+          "max_abs_delta": 1.004338264465332e-05,
+          "weights_equal_across_ranks": null
+        },
+        "planning_decoder": {
+          "grad_norm": 0.004408958368003368,
+          "grad_equal_across_ranks": null,
+          "parameter": "planning_decoder.query",
+          "before": 0.488607794046402,
+          "after": 0.48859772086143494,
+          "coordinate": 3836,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": null
+        }
+      },
+      "peak_allocated_mib": 1339.82568359375,
+      "peak_reserved_mib": 1446.0,
+      "peak_rss_mib": 4480.04296875,
+      "optimizer_steps": 1,
+      "checkpoint_sha256": "3d3db73ba77534dffe25e08e5a8c0a56c20ce3b7ad5852e807aafcab2701f6c5",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "checkpoint": "model_0000.pth",
+      "changed_parameters": 555,
+      "warmup_steps_excluded": 0,
+      "per_rank": [
+        {
+          "rank": 0,
+          "peak_allocated_mib": 1339.82568359375,
+          "peak_reserved_mib": 1446.0,
+          "peak_rss_mib": 4480.04296875,
+          "p50_ms": {
+            "loader_wait_ms": 163.27961720526218,
+            "sample_loading_ms": 149.03569221496582,
+            "forward_ms": 76.82252502441406,
+            "loss_ms": 130.74021911621094,
+            "backward_ms": 446.8889465332031,
+            "optimizer_ms": 71.08502197265625,
+            "iteration_ms": 2112.8177139908075
+          }
+        }
+      ],
+      "steady_samples_per_s": 0.4733015978511201,
+      "loss": {
+        "first": 0.18359331786632538,
+        "last": 0.18359331786632538,
+        "first_8_mean": 0.18359331786632538,
+        "last_8_mean": 0.18359331786632538,
+        "per_task_first": {
+          "loss_semantic": 0.009469233453273773,
+          "loss_depth": 2.202805519104004,
+          "loss_bev_semantic": 0.02716529741883278,
+          "loss_center_net_heatmap": 1.0299831628799438,
+          "loss_center_net_wh": 0.03329168260097504,
+          "loss_center_net_offset": 0.06654929369688034,
+          "loss_center_net_yaw_class": 2.9744226637262727e-08,
+          "loss_center_net_yaw_res": 1.0704258784244303e-05,
+          "loss_center_net_velocity": 3.8585269451141357,
+          "loss_spatio_temporal_waypoints": 0.10884769260883331,
+          "loss_target_speed": 0.5595059990882874,
+          "loss_spatial_route": 0.0010898290202021599
+        },
+        "per_task_last": {
+          "loss_semantic": 0.009469233453273773,
+          "loss_depth": 2.202805519104004,
+          "loss_bev_semantic": 0.02716529741883278,
+          "loss_center_net_heatmap": 1.0299831628799438,
+          "loss_center_net_wh": 0.03329168260097504,
+          "loss_center_net_offset": 0.06654929369688034,
+          "loss_center_net_yaw_class": 2.9744226637262727e-08,
+          "loss_center_net_yaw_res": 1.0704258784244303e-05,
+          "loss_center_net_velocity": 3.8585269451141357,
+          "loss_spatio_temporal_waypoints": 0.10884769260883331,
+          "loss_target_speed": 0.5595059990882874,
+          "loss_spatial_route": 0.0010898290202021599
+        }
+      },
+      "slurm_gpu_utilization_samples_pct": {
+        "0": {
+          "n": 46,
+          "median": 12.5,
+          "peak": 46
+        }
+      }
+    },
+    "tiny": {
+      "world_size": 1,
+      "rank": 0,
+      "gpu": "NVIDIA RTX A5000",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "nccl": [
+        2,
+        27,
+        3
+      ],
+      "bf16": true,
+      "global_batch": 1,
+      "local_batch": 1,
+      "sampler": "RandomSampler",
+      "global_grad_norm_first_step": 7.293614864349365,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 1.5086790323257446,
+          "grad_equal_across_ranks": null,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": -0.5035743713378906,
+          "after": -0.5035642981529236,
+          "coordinate": 5357,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": null
+        },
+        "planning_decoder": {
+          "grad_norm": 0.0014816654147580266,
+          "grad_equal_across_ranks": null,
+          "parameter": "planning_decoder.query",
+          "before": 0.46184879541397095,
+          "after": 0.4618387222290039,
+          "coordinate": 3581,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": null
+        }
+      },
+      "peak_allocated_mib": 2352.2197265625,
+      "peak_reserved_mib": 2422.0,
+      "peak_rss_mib": 4223.4375,
+      "optimizer_steps": 64,
+      "checkpoint_sha256": "f9b98dd60b6620e87bc18dec3844766c7cbd747b3ba38b95d845c309bde33be0",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "checkpoint": "model_0001.pth",
+      "changed_parameters": 555,
+      "warmup_steps_excluded": 3,
+      "per_rank": [
+        {
+          "rank": 0,
+          "peak_allocated_mib": 2352.2197265625,
+          "peak_reserved_mib": 2422.0,
+          "peak_rss_mib": 4223.4375,
+          "p50_ms": {
+            "loader_wait_ms": 1.1788755655288696,
+            "sample_loading_ms": 54.785966873168945,
+            "forward_ms": 53.97840118408203,
+            "loss_ms": 3.1150081157684326,
+            "backward_ms": 77.63763427734375,
+            "optimizer_ms": 13.786111831665039,
+            "iteration_ms": 181.39194743707776
+          }
+        }
+      ],
+      "steady_samples_per_s": 3.073551581765129,
+      "loss": {
+        "first": 0.11266923695802689,
+        "last": 0.09145915508270264,
+        "first_8_mean": 0.10515329893678427,
+        "last_8_mean": 0.09131153021007776,
+        "per_task_first": {
+          "loss_semantic": 0.0075261336751282215,
+          "loss_depth": 2.616238594055176,
+          "loss_bev_semantic": 0.09262672811746597,
+          "loss_center_net_heatmap": 0.3420769274234772,
+          "loss_center_net_wh": 0.008393135853111744,
+          "loss_center_net_offset": 0.029746267944574356,
+          "loss_center_net_yaw_class": 5.937271652101117e-08,
+          "loss_center_net_yaw_res": 3.603441291488707e-05,
+          "loss_center_net_velocity": 4.024703502655029,
+          "loss_spatio_temporal_waypoints": 0.042963217943906784,
+          "loss_target_speed": 0.5983349084854126,
+          "loss_spatial_route": 0.004963948391377926
+        },
+        "per_task_last": {
+          "loss_semantic": 0.004605244845151901,
+          "loss_depth": 2.050415277481079,
+          "loss_bev_semantic": 0.016049103811383247,
+          "loss_center_net_heatmap": 0.0844082310795784,
+          "loss_center_net_wh": 0.03689449280500412,
+          "loss_center_net_offset": 0.04033441096544266,
+          "loss_center_net_yaw_class": 3.96332175967018e-08,
+          "loss_center_net_yaw_res": 1.082340986613417e-05,
+          "loss_center_net_velocity": 1.675289511680603,
+          "loss_spatio_temporal_waypoints": 0.04180290549993515,
+          "loss_target_speed": 0.6865830421447754,
+          "loss_spatial_route": 0.0038836647290736437
+        }
+      },
+      "slurm_gpu_utilization_samples_pct": {
+        "0": {
+          "n": 68,
+          "median": 8.0,
+          "peak": 43
+        }
+      }
+    },
+    "small": {
+      "world_size": 1,
+      "rank": 0,
+      "gpu": "NVIDIA RTX A5000",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "nccl": [
+        2,
+        27,
+        3
+      ],
+      "bf16": true,
+      "global_batch": 1,
+      "local_batch": 1,
+      "sampler": "RandomSampler",
+      "global_grad_norm_first_step": 7.519375324249268,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 0.6959559321403503,
+          "grad_equal_across_ranks": null,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": 0.5345981121063232,
+          "after": 0.5345880389213562,
+          "coordinate": 6345,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": null
+        },
+        "planning_decoder": {
+          "grad_norm": 0.0002327040274394676,
+          "grad_equal_across_ranks": null,
+          "parameter": "planning_decoder.query",
+          "before": 0.4473676383495331,
+          "after": 0.4473575949668884,
+          "coordinate": 516,
+          "max_abs_delta": 1.004338264465332e-05,
+          "weights_equal_across_ranks": null
+        }
+      },
+      "peak_allocated_mib": 2352.2197265625,
+      "peak_reserved_mib": 2422.0,
+      "peak_rss_mib": 4472.890625,
+      "optimizer_steps": 64,
+      "checkpoint_sha256": "1d154ba8322db64b99192c71ff3489d1bc5cfbda74aad8e5e97086578a84b582",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "checkpoint": "model_0000.pth",
+      "changed_parameters": 555,
+      "warmup_steps_excluded": 3,
+      "per_rank": [
+        {
+          "rank": 0,
+          "peak_allocated_mib": 2352.2197265625,
+          "peak_reserved_mib": 2422.0,
+          "peak_rss_mib": 4472.890625,
+          "p50_ms": {
+            "loader_wait_ms": 1.1582872830331326,
+            "sample_loading_ms": 60.87040901184082,
+            "forward_ms": 53.12025451660156,
+            "loss_ms": 2.885632038116455,
+            "backward_ms": 74.9952621459961,
+            "optimizer_ms": 13.757472038269043,
+            "iteration_ms": 173.57695335522294
+          }
+        }
+      ],
+      "steady_samples_per_s": 5.68710174151267,
+      "loss": {
+        "first": 0.027935892343521118,
+        "last": 0.04273629188537598,
+        "first_8_mean": 0.11911093071103096,
+        "last_8_mean": 0.1359705002978444,
+        "per_task_first": {
+          "loss_semantic": 0.009152578189969063,
+          "loss_depth": 2.2651169300079346,
+          "loss_bev_semantic": 0.014268208295106888,
+          "loss_center_net_heatmap": 0.13221825659275055,
+          "loss_center_net_wh": 0.025057513266801834,
+          "loss_center_net_offset": 0.08965161442756653,
+          "loss_center_net_yaw_class": 8.50545447406148e-08,
+          "loss_center_net_yaw_res": 4.802549665328115e-05,
+          "loss_center_net_velocity": 2.5725226402282715,
+          "loss_spatio_temporal_waypoints": 0.0010089874267578125,
+          "loss_target_speed": 4.136476854910143e-05,
+          "loss_spatial_route": 0.007889913395047188
+        },
+        "per_task_last": {
+          "loss_semantic": 0.01799197308719158,
+          "loss_depth": 1.0106946229934692,
+          "loss_bev_semantic": 0.07211101800203323,
+          "loss_center_net_heatmap": 0.15865768492221832,
+          "loss_center_net_wh": 0.05045787990093231,
+          "loss_center_net_offset": 0.11770227551460266,
+          "loss_center_net_yaw_class": 0.0026164609007537365,
+          "loss_center_net_yaw_res": 0.00026160074048675597,
+          "loss_center_net_velocity": 0.387580543756485,
+          "loss_spatio_temporal_waypoints": 0.002511074300855398,
+          "loss_target_speed": 1.07287787614041e-05,
+          "loss_spatial_route": 0.005032575689256191
+        }
+      },
+      "slurm_gpu_utilization_samples_pct": {
+        "0": {
+          "n": 61,
+          "median": 10.0,
+          "peak": 51
+        }
+      }
+    },
+    "ddp": {
+      "world_size": 3,
+      "rank": 0,
+      "gpu": "NVIDIA RTX A5000",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "nccl": [
+        2,
+        27,
+        3
+      ],
+      "bf16": true,
+      "global_batch": 3,
+      "local_batch": 1,
+      "sampler": "DistributedSampler",
+      "global_grad_norm_first_step": 7.256468296051025,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 2.1991946697235107,
+          "grad_equal_across_ranks": true,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": 0.6243566870689392,
+          "after": 0.6243466138839722,
+          "coordinate": 4295,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": true
+        },
+        "planning_decoder": {
+          "grad_norm": 0.00819864496588707,
+          "grad_equal_across_ranks": true,
+          "parameter": "planning_decoder.query",
+          "before": 0.4855163097381592,
+          "after": 0.48550623655319214,
+          "coordinate": 258,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": true
+        }
+      },
+      "peak_allocated_mib": 2578.4853515625,
+      "peak_reserved_mib": 2822.0,
+      "peak_rss_mib": 4467.671875,
+      "optimizer_steps": 36,
+      "checkpoint_sha256": "619e39a16a4b030a73c89c2b8fa3a5477fbc6c05b0e0dbd73eb031ba9ce464a0",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "checkpoint": "model_0000.pth",
+      "changed_parameters": 555,
+      "warmup_steps_excluded": 3,
+      "per_rank": [
+        {
+          "rank": 0,
+          "peak_allocated_mib": 2578.4853515625,
+          "peak_reserved_mib": 2822.0,
+          "peak_rss_mib": 4467.671875,
+          "p50_ms": {
+            "loader_wait_ms": 4.181120079010725,
+            "sample_loading_ms": 58.07971954345703,
+            "forward_ms": 54.85094451904297,
+            "loss_ms": 3.732480049133301,
+            "backward_ms": 248.27392578125,
+            "optimizer_ms": 19.086336135864258,
+            "iteration_ms": 348.33872225135565
+          }
+        },
+        {
+          "rank": 1,
+          "peak_allocated_mib": 2578.4853515625,
+          "peak_reserved_mib": 2822.0,
+          "peak_rss_mib": 3733.86328125,
+          "p50_ms": {
+            "loader_wait_ms": 13.875606935471296,
+            "sample_loading_ms": 60.569047927856445,
+            "forward_ms": 48.25503921508789,
+            "loss_ms": 3.004415988922119,
+            "backward_ms": 253.96429443359375,
+            "optimizer_ms": 9.70035171508789,
+            "iteration_ms": 345.7844811491668
+          }
+        },
+        {
+          "rank": 2,
+          "peak_allocated_mib": 2578.4853515625,
+          "peak_reserved_mib": 2822.0,
+          "peak_rss_mib": 3726.76953125,
+          "p50_ms": {
+            "loader_wait_ms": 14.068340882658958,
+            "sample_loading_ms": 60.84561347961426,
+            "forward_ms": 51.640254974365234,
+            "loss_ms": 3.0504961013793945,
+            "backward_ms": 248.3804168701172,
+            "optimizer_ms": 9.628671646118164,
+            "iteration_ms": 345.7106617279351
+          }
+        }
+      ],
+      "steady_samples_per_s": 8.542149943272284,
+      "loss": {
+        "first": 0.3451318144798279,
+        "last": 0.06550464779138565,
+        "first_8_mean": 0.2026432016864419,
+        "last_8_mean": 0.15549348387867212,
+        "per_task_first": {
+          "loss_semantic": 0.03942404314875603,
+          "loss_depth": 2.359959602355957,
+          "loss_bev_semantic": 0.12751083076000214,
+          "loss_center_net_heatmap": 1.879469633102417,
+          "loss_center_net_wh": 0.09387588500976562,
+          "loss_center_net_offset": 0.15376904606819153,
+          "loss_center_net_yaw_class": 9.767514939085231e-07,
+          "loss_center_net_yaw_res": 0.00029484741389751434,
+          "loss_center_net_velocity": 11.841144561767578,
+          "loss_spatio_temporal_waypoints": 0.6734148263931274,
+          "loss_target_speed": 0.45592713356018066,
+          "loss_spatial_route": 0.027610624209046364
+        },
+        "per_task_last": {
+          "loss_semantic": 0.009006625041365623,
+          "loss_depth": 2.3183374404907227,
+          "loss_bev_semantic": 0.012201800011098385,
+          "loss_center_net_heatmap": 0.5191166400909424,
+          "loss_center_net_wh": 0.03784165158867836,
+          "loss_center_net_offset": 0.06844020634889603,
+          "loss_center_net_yaw_class": 1.984237663066324e-08,
+          "loss_center_net_yaw_res": 1.5904583051451482e-05,
+          "loss_center_net_velocity": 1.597179889678955,
+          "loss_spatio_temporal_waypoints": 0.007846832275390625,
+          "loss_target_speed": 4.0531076592742465e-06,
+          "loss_spatial_route": 0.0005503975553438067
+        }
+      },
+      "slurm_gpu_utilization_samples_pct": {
+        "0": {
+          "n": 60,
+          "median": 70.0,
+          "peak": 100
+        },
+        "1": {
+          "n": 60,
+          "median": 9.0,
+          "peak": 100
+        },
+        "2": {
+          "n": 60,
+          "median": 10.0,
+          "peak": 100
+        }
+      }
+    },
+    "bench_single": {
+      "world_size": 1,
+      "rank": 0,
+      "gpu": "NVIDIA RTX A5000",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "nccl": [
+        2,
+        27,
+        3
+      ],
+      "bf16": true,
+      "global_batch": 1,
+      "local_batch": 1,
+      "sampler": "RandomSampler",
+      "global_grad_norm_first_step": 7.518898963928223,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 0.6931279301643372,
+          "grad_equal_across_ranks": null,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": 0.5345981121063232,
+          "after": 0.5345880389213562,
+          "coordinate": 6345,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": null
+        },
+        "planning_decoder": {
+          "grad_norm": 0.0002327040274394676,
+          "grad_equal_across_ranks": null,
+          "parameter": "planning_decoder.query",
+          "before": 0.4473676383495331,
+          "after": 0.4473575949668884,
+          "coordinate": 516,
+          "max_abs_delta": 1.004338264465332e-05,
+          "weights_equal_across_ranks": null
+        }
+      },
+      "peak_allocated_mib": 2350.84228515625,
+      "peak_reserved_mib": 2408.0,
+      "peak_rss_mib": 4224.72265625,
+      "fit_wall_s": 15.211845175828785,
+      "fit_cpu_s": 15.752825999999999,
+      "fit_cpu_pct": 103.55631297793393,
+      "optimizer_steps": 24,
+      "checkpoint_sha256": "dd0ff4cee2d49a01759b6b5fc1ef9a1eca5d4990640117b1eb0dc86a04b7bd86",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "checkpoint": "model_0000.pth",
+      "changed_parameters": 555,
+      "warmup_steps_excluded": 3,
+      "per_rank": [
+        {
+          "rank": 0,
+          "peak_allocated_mib": 2350.84228515625,
+          "peak_reserved_mib": 2408.0,
+          "peak_rss_mib": 4224.72265625,
+          "fit_wall_s": 15.211845175828785,
+          "fit_cpu_pct": 103.55631297793393,
+          "p50_ms": {
+            "loader_wait_ms": 0.8879243396222591,
+            "sample_loading_ms": 53.201913833618164,
+            "forward_ms": 48.117313385009766,
+            "loss_ms": 2.9521920680999756,
+            "backward_ms": 62.14656066894531,
+            "optimizer_ms": 11.646976470947266,
+            "iteration_ms": 151.69349312782288
+          }
+        }
+      ],
+      "steady_samples_per_s": 6.669405716532689,
+      "loss": {
+        "first": 0.027935892343521118,
+        "last": 0.1914920210838318,
+        "first_8_mean": 0.11889529041945934,
+        "last_8_mean": 0.17170959617942572,
+        "per_task_first": {
+          "loss_semantic": 0.009152578189969063,
+          "loss_depth": 2.2651169300079346,
+          "loss_bev_semantic": 0.014268208295106888,
+          "loss_center_net_heatmap": 0.13221825659275055,
+          "loss_center_net_wh": 0.025057513266801834,
+          "loss_center_net_offset": 0.08965161442756653,
+          "loss_center_net_yaw_class": 8.50545447406148e-08,
+          "loss_center_net_yaw_res": 4.802549665328115e-05,
+          "loss_center_net_velocity": 2.5725226402282715,
+          "loss_spatio_temporal_waypoints": 0.0010089874267578125,
+          "loss_target_speed": 4.136476854910143e-05,
+          "loss_spatial_route": 0.007889913395047188
+        },
+        "per_task_last": {
+          "loss_semantic": 0.2707023620605469,
+          "loss_depth": 2.337587356567383,
+          "loss_bev_semantic": 0.25861427187919617,
+          "loss_center_net_heatmap": 0.061374008655548096,
+          "loss_center_net_wh": 0.03087560273706913,
+          "loss_center_net_offset": 0.0942329540848732,
+          "loss_center_net_yaw_class": 3.3015878670994425e-06,
+          "loss_center_net_yaw_res": 0.00020196392142679542,
+          "loss_center_net_velocity": 5.949619770050049,
+          "loss_spatio_temporal_waypoints": 0.7306032776832581,
+          "loss_target_speed": 0.4410286843776703,
+          "loss_spatial_route": 0.02726246416568756
+        }
+      },
+      "slurm_gpu_utilization_samples_pct": {
+        "0": {
+          "n": 44,
+          "median": 0.0,
+          "peak": 42
+        }
+      }
+    },
+    "bench_ddp": {
+      "world_size": 3,
+      "rank": 0,
+      "gpu": "NVIDIA RTX A5000",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "nccl": [
+        2,
+        27,
+        3
+      ],
+      "bf16": true,
+      "global_batch": 3,
+      "local_batch": 1,
+      "sampler": "DistributedSampler",
+      "global_grad_norm_first_step": 7.255283355712891,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 2.193458080291748,
+          "grad_equal_across_ranks": true,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": 0.6243566870689392,
+          "after": 0.6243466138839722,
+          "coordinate": 4295,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": true
+        },
+        "planning_decoder": {
+          "grad_norm": 0.00819864496588707,
+          "grad_equal_across_ranks": true,
+          "parameter": "planning_decoder.query",
+          "before": 0.4855163097381592,
+          "after": 0.48550623655319214,
+          "coordinate": 258,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": true
+        }
+      },
+      "peak_allocated_mib": 2334.17529296875,
+      "peak_reserved_mib": 2822.0,
+      "peak_rss_mib": 4460.92578125,
+      "fit_wall_s": 23.324104726780206,
+      "fit_cpu_s": 22.817236,
+      "fit_cpu_pct": 97.82684594878265,
+      "optimizer_steps": 24,
+      "checkpoint_sha256": "6de262a6234f68e45a29d51257ac063cd35d047c14eb7a02dc21308c3340105e",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "checkpoint": "model_0000.pth",
+      "changed_parameters": 555,
+      "warmup_steps_excluded": 3,
+      "per_rank": [
+        {
+          "rank": 0,
+          "peak_allocated_mib": 2334.17529296875,
+          "peak_reserved_mib": 2822.0,
+          "peak_rss_mib": 4460.92578125,
+          "fit_wall_s": 23.324104726780206,
+          "fit_cpu_pct": 97.82684594878265,
+          "p50_ms": {
+            "loader_wait_ms": 3.5176100209355354,
+            "sample_loading_ms": 59.561967849731445,
+            "forward_ms": 54.46207809448242,
+            "loss_ms": 3.7355520725250244,
+            "backward_ms": 247.66464233398438,
+            "optimizer_ms": 22.512128829956055,
+            "iteration_ms": 352.1306458860636
+          }
+        },
+        {
+          "rank": 1,
+          "peak_allocated_mib": 2334.17529296875,
+          "peak_reserved_mib": 2822.0,
+          "peak_rss_mib": 3729.98828125,
+          "fit_wall_s": 19.583917648997158,
+          "fit_cpu_pct": 113.51398325114161,
+          "p50_ms": {
+            "loader_wait_ms": 17.183460760861635,
+            "sample_loading_ms": 63.347816467285156,
+            "forward_ms": 48.93641662597656,
+            "loss_ms": 3.3556160926818848,
+            "backward_ms": 253.47174072265625,
+            "optimizer_ms": 9.595904350280762,
+            "iteration_ms": 349.94456777349114
+          }
+        },
+        {
+          "rank": 2,
+          "peak_allocated_mib": 2334.17529296875,
+          "peak_reserved_mib": 2822.0,
+          "peak_rss_mib": 3731.4453125,
+          "fit_wall_s": 20.457551359198987,
+          "fit_cpu_pct": 108.96097293665936,
+          "p50_ms": {
+            "loader_wait_ms": 17.427633982151747,
+            "sample_loading_ms": 59.83161926269531,
+            "forward_ms": 47.389888763427734,
+            "loss_ms": 3.236959934234619,
+            "backward_ms": 254.4496612548828,
+            "optimizer_ms": 9.561087608337402,
+            "iteration_ms": 350.21472023800015
+          }
+        }
+      ],
+      "steady_samples_per_s": 8.60744295126585,
+      "loss": {
+        "first": 0.3451318144798279,
+        "last": 0.21047307550907135,
+        "first_8_mean": 0.20247079245746136,
+        "last_8_mean": 0.13522931141778827,
+        "per_task_first": {
+          "loss_semantic": 0.03942404314875603,
+          "loss_depth": 2.359959602355957,
+          "loss_bev_semantic": 0.12751083076000214,
+          "loss_center_net_heatmap": 1.879469633102417,
+          "loss_center_net_wh": 0.09387588500976562,
+          "loss_center_net_offset": 0.15376904606819153,
+          "loss_center_net_yaw_class": 9.767514939085231e-07,
+          "loss_center_net_yaw_res": 0.00029484741389751434,
+          "loss_center_net_velocity": 11.841144561767578,
+          "loss_spatio_temporal_waypoints": 0.6734148263931274,
+          "loss_target_speed": 0.45592713356018066,
+          "loss_spatial_route": 0.027610624209046364
+        },
+        "per_task_last": {
+          "loss_semantic": 0.029666917398571968,
+          "loss_depth": 1.6646053791046143,
+          "loss_bev_semantic": 0.09683771431446075,
+          "loss_center_net_heatmap": 0.7603136301040649,
+          "loss_center_net_wh": 0.11748817563056946,
+          "loss_center_net_offset": 0.24860502779483795,
+          "loss_center_net_yaw_class": 0.04021134600043297,
+          "loss_center_net_yaw_res": 0.0027844824362546206,
+          "loss_center_net_velocity": 4.471113204956055,
+          "loss_spatio_temporal_waypoints": 0.20787985622882843,
+          "loss_target_speed": 0.5095108151435852,
+          "loss_spatial_route": 0.09141846001148224
+        }
+      },
+      "slurm_gpu_utilization_samples_pct": {
+        "0": {
+          "n": 52,
+          "median": 72.5,
+          "peak": 100
+        },
+        "1": {
+          "n": 52,
+          "median": 0.0,
+          "peak": 100
+        },
+        "2": {
+          "n": 52,
+          "median": 0.0,
+          "peak": 100
+        }
+      }
+    }
+  },
+  "pc_identical_observations": {
+    "max_abs_output_delta": {
+      "route": 0.16015625,
+      "future_waypoints": 0.43359375,
+      "target_speed_distribution": 2.1435546875,
+      "target_speed_scalar": 0.0601348876953125,
+      "semantic": 8.0625,
+      "depth": 44.40625,
+      "bev_semantic": 10.091796875,
+      "box.center_heatmap_logit_pred": 6.25,
+      "box.center_heatmap_pred": 0.45785489678382874,
+      "box.wh_pred": 1.640625,
+      "box.offset_pred": 0.59912109375,
+      "box.yaw_class_pred": 12.93359375,
+      "box.yaw_res_pred": 0.24560546875,
+      "box.velocity_pred": 0.009521484375
+    },
+    "examples": [
+      {
+        "anchor": 40,
+        "before": {
+          "route": [
+            [
+              2.5,
+              -0.0004138946533203125
+            ],
+            [
+              3.5,
+              -2.09808349609375e-05
+            ],
+            [
+              4.5,
+              -0.00014400482177734375
+            ],
+            [
+              5.5,
+              -0.0005159378051757812
+            ],
+            [
+              6.5,
+              -0.0009965896606445312
+            ],
+            [
+              7.5,
+              -0.0016794204711914062
+            ],
+            [
+              8.5,
+              -0.0023546218872070312
+            ],
+            [
+              9.5,
+              -0.0033388137817382812
+            ],
+            [
+              10.5,
+              -0.005780220031738281
+            ],
+            [
+              11.5,
+              -0.01768207550048828
+            ]
+          ],
+          "future_waypoints": [
+            [
+              0.25,
+              0.00017261505126953125
+            ],
+            [
+              0.8046875,
+              0.0017747879028320312
+            ],
+            [
+              1.7734375,
+              0.003911018371582031
+            ],
+            [
+              3.1015625,
+              0.005093574523925781
+            ],
+            [
+              4.78125,
+              0.008175849914550781
+            ],
+            [
+              6.984375,
+              0.006718635559082031
+            ],
+            [
+              9.484375,
+              -0.03527355194091797
+            ],
+            [
+              12.046875,
+              -0.15343761444091797
+            ]
+          ],
+          "target_speed_distribution": [
+            -3.390625,
+            -4.96875,
+            -4.34375,
+            6.5,
+            5.53125,
+            -9.6875,
+            -11.625,
+            -8.875
+          ],
+          "target_speed_scalar": 11.06944751739502,
+          "probabilities": [
+            3.6710556742036715e-05,
+            7.575651125080185e-06,
+            1.4153180927678477e-05,
+            0.724827766418457,
+            0.275113582611084,
+            6.762276427707548e-08,
+            9.741982331945565e-09,
+            1.5239024264701584e-07
+          ],
+          "postprocessed_speed_mps": 11.06944751739502
+        },
+        "after": {
+          "route": [
+            [
+              2.5,
+              -0.0007476806640625
+            ],
+            [
+              3.5,
+              -0.0009279251098632812
+            ],
+            [
+              4.5,
+              -0.0013399124145507812
+            ],
+            [
+              5.5,
+              -0.0019388198852539062
+            ],
+            [
+              6.5,
+              -0.0026140213012695312
+            ],
+            [
+              7.5,
+              -0.0031518936157226562
+            ],
+            [
+              8.5,
+              -0.0035734176635742188
+            ],
+            [
+              9.5,
+              -0.004229545593261719
+            ],
+            [
+              10.5,
+              -0.005663871765136719
+            ],
+            [
+              11.5,
+              -0.011858940124511719
+            ]
+          ],
+          "future_waypoints": [
+            [
+              0.248046875,
+              0.0002727508544921875
+            ],
+            [
+              0.802734375,
+              0.0016918182373046875
+            ],
+            [
+              1.763671875,
+              0.0035915374755859375
+            ],
+            [
+              3.107421875,
+              0.0044689178466796875
+            ],
+            [
+              4.779296875,
+              0.0074138641357421875
+            ],
+            [
+              7.013671875,
+              0.010099411010742188
+            ],
+            [
+              9.544921875,
+              -0.03897285461425781
+            ],
+            [
+              12.154296875,
+              -0.2010822296142578
+            ]
+          ],
+          "target_speed_distribution": [
+            -2.859375,
+            -4.78125,
+            -5.1875,
+            6.4375,
+            5.5,
+            -9.8125,
+            -11.8125,
+            -9.125
+          ],
+          "target_speed_scalar": 11.093538284301758,
+          "probabilities": [
+            6.589716213056818e-05,
+            9.642884833738208e-06,
+            6.423545983125223e-06,
+            0.7185354232788086,
+            0.2813825011253357,
+            6.297423027490368e-08,
+            8.522635042140791e-09,
+            1.2523919679097162e-07
+          ],
+          "postprocessed_speed_mps": 11.093538284301758
+        },
+        "route_max_m": 0.0058231353759765625,
+        "waypoint_max_m": 0.11751369530199988,
+        "semantic_class_change_fraction": 0.002131709363311529,
+        "bev_class_change_fraction": 0.005069987382739782
+      },
+      {
+        "anchor": 41,
+        "before": {
+          "route": [
+            [
+              2.5,
+              -0.000518798828125
+            ],
+            [
+              3.5,
+              -8.7738037109375e-05
+            ],
+            [
+              4.5,
+              -0.0004673004150390625
+            ],
+            [
+              5.5,
+              -0.0010051727294921875
+            ],
+            [
+              6.5,
+              -0.00125885009765625
+            ],
+            [
+              7.5,
+              -0.0014438629150390625
+            ],
+            [
+              8.5,
+              -0.0017490386962890625
+            ],
+            [
+              9.5,
+              -0.0019512176513671875
+            ],
+            [
+              10.5,
+              -0.0025615692138671875
+            ],
+            [
+              11.5,
+              -0.0060100555419921875
+            ]
+          ],
+          "future_waypoints": [
+            [
+              0.6015625,
+              -0.0001316070556640625
+            ],
+            [
+              1.6328125,
+              0.0012569427490234375
+            ],
+            [
+              2.96875,
+              0.0032711029052734375
+            ],
+            [
+              4.703125,
+              0.0038700103759765625
+            ],
+            [
+              6.890625,
+              0.008264541625976562
+            ],
+            [
+              9.515625,
+              -0.028844833374023438
+            ],
+            [
+              12.203125,
+              -0.25247764587402344
+            ],
+            [
+              14.765625,
+              -1.0532588958740234
+            ]
+          ],
+          "target_speed_distribution": [
+            -3.171875,
+            -5.71875,
+            -5.59375,
+            6.84375,
+            5.875,
+            -9.375,
+            -12.125,
+            -9.6875
+          ],
+          "target_speed_scalar": 11.069562911987305,
+          "probabilities": [
+            3.239762008888647e-05,
+            2.537577984185191e-06,
+            2.875452310036053e-06,
+            0.7248427271842957,
+            0.27511927485466003,
+            6.554358122912163e-08,
+            4.190061186903904e-09,
+            4.7952710247045616e-08
+          ],
+          "postprocessed_speed_mps": 11.069562911987305
+        },
+        "after": {
+          "route": [
+            [
+              2.5,
+              -0.00072479248046875
+            ],
+            [
+              3.5,
+              -0.0004119873046875
+            ],
+            [
+              4.5,
+              -0.0010986328125
+            ],
+            [
+              5.5,
+              -0.001934051513671875
+            ],
+            [
+              6.5,
+              -0.0023365020751953125
+            ],
+            [
+              7.5,
+              -0.0026874542236328125
+            ],
+            [
+              8.5,
+              -0.0029153823852539062
+            ],
+            [
+              9.5,
+              -0.0032014846801757812
+            ],
+            [
+              10.5,
+              -0.0036497116088867188
+            ],
+            [
+              11.5,
+              -0.005198478698730469
+            ]
+          ],
+          "future_waypoints": [
+            [
+              0.60546875,
+              -0.00102996826171875
+            ],
+            [
+              1.62890625,
+              -0.0009427070617675781
+            ],
+            [
+              2.96484375,
+              0.0003161430358886719
+            ],
+            [
+              4.70703125,
+              0.0008463859558105469
+            ],
+            [
+              6.91015625,
+              0.006309032440185547
+            ],
+            [
+              9.53515625,
+              -0.025429248809814453
+            ],
+            [
+              12.22265625,
+              -0.22660112380981445
+            ],
+            [
+              14.78515625,
+              -1.0391011238098145
+            ]
+          ],
+          "target_speed_distribution": [
+            -2.21875,
+            -5.25,
+            -6.125,
+            6.59375,
+            5.625,
+            -10.25,
+            -12.75,
+            -9.5625
+          ],
+          "target_speed_scalar": 11.06871223449707,
+          "probabilities": [
+            0.00010789219959406182,
+            5.206368314247811e-06,
+            2.170337211282458e-06,
+            0.724786639213562,
+            0.27509796619415283,
+            3.5080233828921337e-08,
+            2.8795610340637268e-09,
+            6.976537747505063e-08
+          ],
+          "postprocessed_speed_mps": 11.06871223449707
+        },
+        "route_max_m": 0.0012502670288085938,
+        "waypoint_max_m": 0.032420119072915116,
+        "semantic_class_change_fraction": 0.002055980497971177,
+        "bev_class_change_fraction": 0.0048421225510537624
+      },
+      {
+        "anchor": 42,
+        "before": {
+          "route": [
+            [
+              2.5,
+              8.869171142578125e-05
+            ],
+            [
+              3.5,
+              0.00044918060302734375
+            ],
+            [
+              4.5,
+              6.198883056640625e-05
+            ],
+            [
+              5.5,
+              -0.00041675567626953125
+            ],
+            [
+              6.5,
+              -0.0007467269897460938
+            ],
+            [
+              7.5,
+              -0.0010271072387695312
+            ],
+            [
+              8.5,
+              -0.0012502670288085938
+            ],
+            [
+              9.5,
+              -0.0016183853149414062
+            ],
+            [
+              10.5,
+              -0.0029153823852539062
+            ],
+            [
+              11.5,
+              -0.026230812072753906
+            ]
+          ],
+          "future_waypoints": [
+            [
+              1.0390625,
+              -0.00022411346435546875
+            ],
+            [
+              2.4375,
+              0.0025224685668945312
+            ],
+            [
+              4.1640625,
+              0.004284858703613281
+            ],
+            [
+              6.3828125,
+              0.005146980285644531
+            ],
+            [
+              8.9765625,
+              -0.02207469940185547
+            ],
+            [
+              11.6015625,
+              -0.20078563690185547
+            ],
+            [
+              14.0390625,
+              -0.8648481369018555
+            ],
+            [
+              16.1015625,
+              -1.9429731369018555
+            ]
+          ],
+          "target_speed_distribution": [
+            -2.5,
+            -5.40625,
+            -5.46875,
+            6.65625,
+            5.65625,
+            -10.125,
+            -13.0,
+            -9.9375
+          ],
+          "target_speed_scalar": 11.044989585876465,
+          "probabilities": [
+            7.716248364886269e-05,
+            4.219275069772266e-06,
+            3.963642029702896e-06,
+            0.7309960722923279,
+            0.2689184546470642,
+            3.766264100590888e-08,
+            2.1247805737090175e-09,
+            4.542981457689166e-08
+          ],
+          "postprocessed_speed_mps": 11.044989585876465
+        },
+        "after": {
+          "route": [
+            [
+              2.5,
+              -0.000576019287109375
+            ],
+            [
+              3.5,
+              -0.0001811981201171875
+            ],
+            [
+              4.5,
+              -0.0007152557373046875
+            ],
+            [
+              5.5,
+              -0.0012912750244140625
+            ],
+            [
+              6.5,
+              -0.00164794921875
+            ],
+            [
+              7.5,
+              -0.002178192138671875
+            ],
+            [
+              8.5,
+              -0.0023698806762695312
+            ],
+            [
+              9.5,
+              -0.0027570724487304688
+            ],
+            [
+              10.5,
+              -0.0036001205444335938
+            ],
+            [
+              11.5,
+              -0.029845237731933594
+            ]
+          ],
+          "future_waypoints": [
+            [
+              1.0546875,
+              -0.00183868408203125
+            ],
+            [
+              2.453125,
+              -0.0003509521484375
+            ],
+            [
+              4.1953125,
+              0.0009002685546875
+            ],
+            [
+              6.4296875,
+              0.0031585693359375
+            ],
+            [
+              9.0234375,
+              -0.0263824462890625
+            ],
+            [
+              11.6328125,
+              -0.2089996337890625
+            ],
+            [
+              14.0546875,
+              -0.8691558837890625
+            ],
+            [
+              16.0703125,
+              -1.9394683837890625
+            ]
+          ],
+          "target_speed_distribution": [
+            -2.546875,
+            -5.0,
+            -5.5,
+            6.5625,
+            5.59375,
+            -10.1875,
+            -12.875,
+            -9.75
+          ],
+          "target_speed_scalar": 11.069000244140625,
+          "probabilities": [
+            8.018060179892927e-05,
+            6.897483217471745e-06,
+            4.183535111224046e-06,
+            0.7248040437698364,
+            0.2751045823097229,
+            3.8529027079903244e-08,
+            2.6219331150656444e-09,
+            5.967492455738466e-08
+          ],
+          "postprocessed_speed_mps": 11.069000244140625
+        },
+        "route_max_m": 0.0036144256591796875,
+        "waypoint_max_m": 0.04707252179609928,
+        "semantic_class_change_fraction": 0.002201786730438471,
+        "bev_class_change_fraction": 0.004882812965661287
+      },
+      {
+        "anchor": 45,
+        "before": {
+          "route": [
+            [
+              2.5,
+              0.00131988525390625
+            ],
+            [
+              3.5,
+              0.0014944076538085938
+            ],
+            [
+              4.5,
+              0.0017690658569335938
+            ],
+            [
+              5.5,
+              0.0019378662109375
+            ],
+            [
+              6.5,
+              -0.0002899169921875
+            ],
+            [
+              7.5,
+              -0.0245819091796875
+            ],
+            [
+              8.49609375,
+              -0.1212615966796875
+            ],
+            [
+              9.47265625,
+              -0.3429412841796875
+            ],
+            [
+              10.40625,
+              -0.7023162841796875
+            ],
+            [
+              11.30859375,
+              -1.1398162841796875
+            ]
+          ],
+          "future_waypoints": [
+            [
+              2.203125,
+              -0.00119781494140625
+            ],
+            [
+              4.84375,
+              -0.01914215087890625
+            ],
+            [
+              7.421875,
+              -0.17441558837890625
+            ],
+            [
+              9.2734375,
+              -0.43808746337890625
+            ],
+            [
+              10.296875,
+              -0.7134780883789062
+            ],
+            [
+              11.05859375,
+              -1.0767593383789062
+            ],
+            [
+              11.63671875,
+              -1.7251968383789062
+            ],
+            [
+              12.123046875,
+              -2.8189468383789062
+            ]
+          ],
+          "target_speed_distribution": [
+            -3.328125,
+            -6.21875,
+            -3.265625,
+            6.5,
+            5.59375,
+            -9.6875,
+            -13.0,
+            -9.375
+          ],
+          "target_speed_scalar": 11.118528366088867,
+          "probabilities": [
+            3.839597411570139e-05,
+            2.1325695342966355e-06,
+            4.087230627192184e-05,
+            0.7121740579605103,
+            0.28774434328079224,
+            6.644223304874686e-08,
+            2.4201582959904044e-09,
+            9.081576735070485e-08
+          ],
+          "postprocessed_speed_mps": 11.118528366088867
+        },
+        "after": {
+          "route": [
+            [
+              2.5,
+              0.000926971435546875
+            ],
+            [
+              3.5,
+              0.0013065338134765625
+            ],
+            [
+              4.5,
+              0.0016765594482421875
+            ],
+            [
+              5.5,
+              0.0020084381103515625
+            ],
+            [
+              6.5,
+              -0.0002040863037109375
+            ],
+            [
+              7.5,
+              -0.030843734741210938
+            ],
+            [
+              8.4921875,
+              -0.14266014099121094
+            ],
+            [
+              9.46875,
+              -0.36726951599121094
+            ],
+            [
+              10.40234375,
+              -0.7266445159912109
+            ],
+            [
+              11.3046875,
+              -1.160238265991211
+            ]
+          ],
+          "future_waypoints": [
+            [
+              2.21875,
+              -0.0022430419921875
+            ],
+            [
+              4.875,
+              -0.0156097412109375
+            ],
+            [
+              7.484375,
+              -0.1796722412109375
+            ],
+            [
+              9.484375,
+              -0.5156097412109375
+            ],
+            [
+              10.671875,
+              -0.8808441162109375
+            ],
+            [
+              11.4609375,
+              -1.2675628662109375
+            ],
+            [
+              12.0703125,
+              -1.9355316162109375
+            ],
+            [
+              12.556640625,
+              -3.0449066162109375
+            ]
+          ],
+          "target_speed_distribution": [
+            -4.0625,
+            -5.5,
+            -2.71875,
+            6.46875,
+            5.625,
+            -9.125,
+            -12.4375,
+            -9.0
+          ],
+          "target_speed_scalar": 11.169099807739258,
+          "probabilities": [
+            1.8660799469216727e-05,
+            4.432328296388732e-06,
+            7.153414480853826e-05,
+            0.6991879940032959,
+            0.3007170259952545,
+            1.181175335318585e-07,
+            4.302430856029105e-09,
+            1.3384472197230934e-07
+          ],
+          "postprocessed_speed_mps": 11.169099807739258
+        },
+        "route_max_m": 0.024639838719799304,
+        "waypoint_max_m": 0.4889390158669723,
+        "semantic_class_change_fraction": 0.0015812626807019114,
+        "bev_class_change_fraction": 0.005078125279396772
+      },
+      {
+        "anchor": 50,
+        "before": {
+          "route": [
+            [
+              2.5,
+              -0.298828125
+            ],
+            [
+              3.40625,
+              -0.728515625
+            ],
+            [
+              4.26171875,
+              -1.255859375
+            ],
+            [
+              5.05078125,
+              -1.876953125
+            ],
+            [
+              5.7734375,
+              -2.576171875
+            ],
+            [
+              6.421875,
+              -3.345703125
+            ],
+            [
+              6.99609375,
+              -4.173828125
+            ],
+            [
+              7.484375,
+              -5.052734375
+            ],
+            [
+              7.890625,
+              -5.970703125
+            ],
+            [
+              8.2421875,
+              -6.916015625
+            ]
+          ],
+          "future_waypoints": [
+            [
+              1.5546875,
+              -0.28515625
+            ],
+            [
+              3.421875,
+              -1.12890625
+            ],
+            [
+              5.3359375,
+              -2.62890625
+            ],
+            [
+              6.8984375,
+              -4.81640625
+            ],
+            [
+              8.125,
+              -7.31640625
+            ],
+            [
+              9.03125,
+              -9.91015625
+            ],
+            [
+              9.77734375,
+              -12.45703125
+            ],
+            [
+              10.4296875,
+              -14.81640625
+            ]
+          ],
+          "target_speed_distribution": [
+            -4.1875,
+            5.46875,
+            6.28125,
+            -3.78125,
+            -6.96875,
+            -9.8125,
+            -11.375,
+            -8.75
+          ],
+          "target_speed_scalar": 6.770542144775391,
+          "probabilities": [
+            1.9677343516377732e-05,
+            0.30734243988990784,
+            0.6926068663597107,
+            2.953918738057837e-05,
+            1.219228010995721e-06,
+            7.096758025681993e-08,
+            1.4875612741604982e-08,
+            2.053514833733061e-07
+          ],
+          "postprocessed_speed_mps": 6.770542144775391
+        },
+        "after": {
+          "route": [
+            [
+              2.484375,
+              -0.310546875
+            ],
+            [
+              3.3828125,
+              -0.75390625
+            ],
+            [
+              4.23046875,
+              -1.29296875
+            ],
+            [
+              5.0078125,
+              -1.9296875
+            ],
+            [
+              5.7109375,
+              -2.64453125
+            ],
+            [
+              6.34375,
+              -3.4296875
+            ],
+            [
+              6.8984375,
+              -4.26953125
+            ],
+            [
+              7.365234375,
+              -5.15625
+            ],
+            [
+              7.748046875,
+              -6.08203125
+            ],
+            [
+              8.08203125,
+              -7.03125
+            ]
+          ],
+          "future_waypoints": [
+            [
+              1.5625,
+              -0.296875
+            ],
+            [
+              3.40625,
+              -1.16015625
+            ],
+            [
+              5.28125,
+              -2.66015625
+            ],
+            [
+              6.7890625,
+              -4.80078125
+            ],
+            [
+              7.984375,
+              -7.23828125
+            ],
+            [
+              8.85546875,
+              -9.76953125
+            ],
+            [
+              9.55859375,
+              -12.20703125
+            ],
+            [
+              10.171875,
+              -14.39453125
+            ]
+          ],
+          "target_speed_distribution": [
+            -4.5625,
+            5.59375,
+            6.375,
+            -3.953125,
+            -7.15625,
+            -9.625,
+            -11.0625,
+            -8.375
+          ],
+          "target_speed_scalar": 6.743799686431885,
+          "probabilities": [
+            1.2194968803669326e-05,
+            0.31403928995132446,
+            0.6859248876571655,
+            2.242997652501799e-05,
+            9.114425552070315e-07,
+            7.719067696143611e-08,
+            1.8334391782559578e-08,
+            2.694219176646584e-07
+          ],
+          "postprocessed_speed_mps": 6.743799686431885
+        },
+        "route_max_m": 0.19730429695194965,
+        "waypoint_max_m": 0.49441460413427313,
+        "semantic_class_change_fraction": 0.0022481281775981188,
+        "bev_class_change_fraction": 0.008707682602107525
+      },
+      {
+        "anchor": 55,
+        "before": {
+          "route": [
+            [
+              2.5,
+              0.023681640625
+            ],
+            [
+              3.5,
+              -0.051513671875
+            ],
+            [
+              4.49609375,
+              -0.139892578125
+            ],
+            [
+              5.4921875,
+              -0.233642578125
+            ],
+            [
+              6.48828125,
+              -0.334228515625
+            ],
+            [
+              7.484375,
+              -0.437255859375
+            ],
+            [
+              8.48046875,
+              -0.541748046875
+            ],
+            [
+              9.4765625,
+              -0.645751953125
+            ],
+            [
+              10.47265625,
+              -0.750244140625
+            ],
+            [
+              11.46875,
+              -0.855224609375
+            ]
+          ],
+          "future_waypoints": [
+            [
+              2.75,
+              -0.10498046875
+            ],
+            [
+              5.46875,
+              -0.30810546875
+            ],
+            [
+              7.96875,
+              -0.53466796875
+            ],
+            [
+              9.921875,
+              -0.72705078125
+            ],
+            [
+              11.609375,
+              -0.88818359375
+            ],
+            [
+              13.25,
+              -1.04736328125
+            ],
+            [
+              14.828125,
+              -1.20556640625
+            ],
+            [
+              16.3828125,
+              -1.36376953125
+            ]
+          ],
+          "target_speed_distribution": [
+            -8.9375,
+            -8.9375,
+            -3.0,
+            6.6875,
+            5.90625,
+            -0.97265625,
+            -4.5625,
+            -6.9375
+          ],
+          "target_speed_scalar": 11.2227783203125,
+          "probabilities": [
+            1.1227360374732598e-07,
+            1.1227360374732598e-07,
+            4.255015301168896e-05,
+            0.685691773891449,
+            0.3139325976371765,
+            0.0003231211449019611,
+            8.918997082218993e-06,
+            8.295959901261085e-07
+          ],
+          "postprocessed_speed_mps": 11.2227783203125
+        },
+        "after": {
+          "route": [
+            [
+              2.5,
+              -0.0030975341796875
+            ],
+            [
+              3.5,
+              -0.0787811279296875
+            ],
+            [
+              4.49609375,
+              -0.1676483154296875
+            ],
+            [
+              5.4921875,
+              -0.2613983154296875
+            ],
+            [
+              6.48828125,
+              -0.3634490966796875
+            ],
+            [
+              7.48046875,
+              -0.4679412841796875
+            ],
+            [
+              8.4765625,
+              -0.5743865966796875
+            ],
+            [
+              9.47265625,
+              -0.6808319091796875
+            ],
+            [
+              10.46875,
+              -0.7882537841796875
+            ],
+            [
+              11.46484375,
+              -0.8961639404296875
+            ]
+          ],
+          "future_waypoints": [
+            [
+              2.78125,
+              -0.1220703125
+            ],
+            [
+              5.546875,
+              -0.328125
+            ],
+            [
+              8.109375,
+              -0.5634765625
+            ],
+            [
+              10.1015625,
+              -0.7607421875
+            ],
+            [
+              11.8359375,
+              -0.927734375
+            ],
+            [
+              13.515625,
+              -1.09375
+            ],
+            [
+              15.140625,
+              -1.2587890625
+            ],
+            [
+              16.7421875,
+              -1.423828125
+            ]
+          ],
+          "target_speed_distribution": [
+            -8.9375,
+            -9.0,
+            -3.28125,
+            6.5,
+            5.78125,
+            -0.609375,
+            -4.0625,
+            -6.59375
+          ],
+          "target_speed_scalar": 11.276859283447266,
+          "probabilities": [
+            1.3270863519210252e-07,
+            1.2466823307022423e-07,
+            3.796446981141344e-05,
+            0.6719241142272949,
+            0.32746967673301697,
+            0.0005492346244864166,
+            1.7381402358296327e-05,
+            1.3828557712258771e-06
+          ],
+          "postprocessed_speed_mps": 11.276859283447266
+        },
+        "route_max_m": 0.041125267370167945,
+        "waypoint_max_m": 0.3643589237389796,
+        "semantic_class_change_fraction": 0.002300121122971177,
+        "bev_class_change_fraction": 0.02916666865348816
+      },
+      {
+        "anchor": 58,
+        "before": {
+          "route": [
+            [
+              2.5,
+              -0.00049591064453125
+            ],
+            [
+              3.5,
+              -0.01136016845703125
+            ],
+            [
+              4.5,
+              -0.02411651611328125
+            ],
+            [
+              5.5,
+              -0.03717803955078125
+            ],
+            [
+              6.5,
+              -0.04987335205078125
+            ],
+            [
+              7.5,
+              -0.06293487548828125
+            ],
+            [
+              8.5,
+              -0.07617950439453125
+            ],
+            [
+              9.5,
+              -0.08954620361328125
+            ],
+            [
+              10.5,
+              -0.10297393798828125
+            ],
+            [
+              11.5,
+              -0.11609649658203125
+            ]
+          ],
+          "future_waypoints": [
+            [
+              2.0,
+              -0.0040283203125
+            ],
+            [
+              3.8359375,
+              -0.0167236328125
+            ],
+            [
+              5.484375,
+              -0.02813720703125
+            ],
+            [
+              7.125,
+              -0.04412841796875
+            ],
+            [
+              8.7890625,
+              -0.06024169921875
+            ],
+            [
+              10.4296875,
+              -0.08087158203125
+            ],
+            [
+              12.0390625,
+              -0.10003662109375
+            ],
+            [
+              13.6796875,
+              -0.12103271484375
+            ]
+          ],
+          "target_speed_distribution": [
+            0.0810546875,
+            -5.5625,
+            4.375,
+            2.78125,
+            -4.84375,
+            -9.3125,
+            -11.1875,
+            -9.75
+          ],
+          "target_speed_scalar": 8.244484901428223,
+          "probabilities": [
+            0.011217239312827587,
+            3.971196201746352e-05,
+            0.8217178583145142,
+            0.16694211959838867,
+            8.148365304805338e-05,
+            9.339358371107664e-07,
+            1.4322368713237665e-07,
+            6.029942483110062e-07
+          ],
+          "postprocessed_speed_mps": 8.244484901428223
+        },
+        "after": {
+          "route": [
+            [
+              2.5,
+              -0.0015716552734375
+            ],
+            [
+              3.5,
+              -0.0129852294921875
+            ],
+            [
+              4.5,
+              -0.0257415771484375
+            ],
+            [
+              5.5,
+              -0.0388641357421875
+            ],
+            [
+              6.5,
+              -0.0511322021484375
+            ],
+            [
+              7.5,
+              -0.0635223388671875
+            ],
+            [
+              8.5,
+              -0.0761566162109375
+            ],
+            [
+              9.5,
+              -0.0889739990234375
+            ],
+            [
+              10.5,
+              -0.1017303466796875
+            ],
+            [
+              11.5,
+              -0.1143035888671875
+            ]
+          ],
+          "future_waypoints": [
+            [
+              2.046875,
+              -0.00543212890625
+            ],
+            [
+              3.96875,
+              -0.017822265625
+            ],
+            [
+              5.703125,
+              -0.03021240234375
+            ],
+            [
+              7.3671875,
+              -0.0450439453125
+            ],
+            [
+              9.0234375,
+              -0.059814453125
+            ],
+            [
+              10.6875,
+              -0.078857421875
+            ],
+            [
+              12.3359375,
+              -0.0972900390625
+            ],
+            [
+              13.9921875,
+              -0.1165771484375
+            ]
+          ],
+          "target_speed_distribution": [
+            -2.0625,
+            -5.0,
+            5.53125,
+            3.828125,
+            -4.96875,
+            -8.75,
+            -10.25,
+            -9.375
+          ],
+          "target_speed_scalar": 8.304619789123535,
+          "probabilities": [
+            0.0004258060362190008,
+            2.2566895495401695e-05,
+            0.8455427289009094,
+            0.15398477017879486,
+            2.3283244445337914e-05,
+            5.307225023898354e-07,
+            1.1842019631558287e-07,
+            2.840752983956918e-07
+          ],
+          "postprocessed_speed_mps": 8.304619789123535
+        },
+        "route_max_m": 0.00179290771484375,
+        "waypoint_max_m": 0.31253176170111174,
+        "semantic_class_change_fraction": 0.002318205777555704,
+        "bev_class_change_fraction": 0.010400391183793545
+      },
+      {
+        "anchor": 59,
+        "before": {
+          "route": [
+            [
+              2.5,
+              0.000946044921875
+            ],
+            [
+              3.5,
+              -0.003875732421875
+            ],
+            [
+              4.5,
+              -0.010772705078125
+            ],
+            [
+              5.5,
+              -0.01800537109375
+            ],
+            [
+              6.5,
+              -0.024322509765625
+            ],
+            [
+              7.5,
+              -0.0311279296875
+            ],
+            [
+              8.5,
+              -0.03814697265625
+            ],
+            [
+              9.5,
+              -0.04547119140625
+            ],
+            [
+              10.5,
+              -0.052642822265625
+            ],
+            [
+              11.5,
+              -0.0595703125
+            ]
+          ],
+          "future_waypoints": [
+            [
+              1.6953125,
+              -0.000583648681640625
+            ],
+            [
+              3.2265625,
+              -0.004886627197265625
+            ],
+            [
+              4.796875,
+              -0.011203765869140625
+            ],
+            [
+              6.5703125,
+              -0.021335601806640625
+            ],
+            [
+              8.3984375,
+              -0.032016754150390625
+            ],
+            [
+              10.0,
+              -0.042392730712890625
+            ],
+            [
+              11.53125,
+              -0.051486968994140625
+            ],
+            [
+              13.1796875,
+              -0.06290054321289062
+            ]
+          ],
+          "target_speed_distribution": [
+            8.75,
+            -4.875,
+            -3.0,
+            -5.90625,
+            -7.75,
+            -10.875,
+            -11.625,
+            -7.0625
+          ],
+          "target_speed_scalar": 7.600327080581337e-05,
+          "probabilities": [
+            0.9999902248382568,
+            1.2098553270334378e-06,
+            7.889247171988245e-06,
+            4.3138723526681133e-07,
+            6.825536758015005e-08,
+            2.998931547537609e-09,
+            1.4165948414301965e-09,
+            1.3574201318533596e-07
+          ],
+          "postprocessed_speed_mps": 0.0
+        },
+        "after": {
+          "route": [
+            [
+              2.5,
+              0.000453948974609375
+            ],
+            [
+              3.5,
+              -0.005191802978515625
+            ],
+            [
+              4.5,
+              -0.012638092041015625
+            ],
+            [
+              5.5,
+              -0.020511627197265625
+            ],
+            [
+              6.5,
+              -0.027744293212890625
+            ],
+            [
+              7.5,
+              -0.035465240478515625
+            ],
+            [
+              8.5,
+              -0.043521881103515625
+            ],
+            [
+              9.5,
+              -0.051700592041015625
+            ],
+            [
+              10.5,
+              -0.059940338134765625
+            ],
+            [
+              11.5,
+              -0.06799697875976562
+            ]
+          ],
+          "future_waypoints": [
+            [
+              1.7109375,
+              -0.00107574462890625
+            ],
+            [
+              3.25,
+              -0.00571441650390625
+            ],
+            [
+              4.828125,
+              -0.01215362548828125
+            ],
+            [
+              6.6015625,
+              -0.02228546142578125
+            ],
+            [
+              8.4296875,
+              -0.03308868408203125
+            ],
+            [
+              10.0625,
+              -0.04456329345703125
+            ],
+            [
+              11.625,
+              -0.05487823486328125
+            ],
+            [
+              13.3046875,
+              -0.06787872314453125
+            ]
+          ],
+          "target_speed_distribution": [
+            8.625,
+            -4.53125,
+            -2.84375,
+            -6.09375,
+            -7.875,
+            -10.8125,
+            -11.5625,
+            -7.125
+          ],
+          "target_speed_scalar": 9.932416287483647e-05,
+          "probabilities": [
+            0.9999868869781494,
+            1.933336761794635e-06,
+            1.0451519301568624e-05,
+            4.0524943756281573e-07,
+            6.825514020647461e-08,
+            3.6173897211000394e-09,
+            1.7087339321264494e-09,
+            1.4449614127443056e-07
+          ],
+          "postprocessed_speed_mps": 0.0
+        },
+        "route_max_m": 0.008426666259765625,
+        "waypoint_max_m": 0.12509908982655224,
+        "semantic_class_change_fraction": 0.002582691377028823,
+        "bev_class_change_fraction": 0.015266927890479565
+      }
+    ]
+  },
+  "carla": {
+    "27529": {
+      "baseline": {
+        "status": "Completed",
+        "scores": {
+          "score_route": 100,
+          "score_penalty": 1.0,
+          "score_composed": 100.0
+        },
+        "infractions": {
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0,
+          "collisions_vehicle": 0,
+          "red_light": 0,
+          "stop_infraction": 0,
+          "outside_route_lanes": 0,
+          "min_speed_infractions": 19,
+          "yield_emergency_vehicle_infractions": 0,
+          "scenario_timeouts": 0,
+          "route_dev": 0,
+          "vehicle_blocked": 0,
+          "route_timeout": 0
+        },
+        "route_length_m": 69.967,
+        "ego_distance_m": 69.94902983740454,
+        "duration_game_s": 36.55,
+        "duration_wall_s": 125.133,
+        "peak_speed_mps": 8.010026419435391,
+        "planning_wall_hz": 5.849562684231189,
+        "forward_gpu_p50_ms": 20.19747257232666,
+        "forward_gpu_p95_ms": 21.181235313415527,
+        "aligned_frames": 730,
+        "first_moving_prediction": {
+          "speed_mps": 1.061001667581966,
+          "target_speed_mps": 2.000210762023926,
+          "route_m": [
+            [
+              2.5,
+              3.743171691894531e-05
+            ],
+            [
+              3.5,
+              0.0002892017364501953
+            ],
+            [
+              4.5,
+              0.0004012584686279297
+            ],
+            [
+              5.5,
+              0.00037300586700439453
+            ],
+            [
+              6.5,
+              6.020069122314453e-05
+            ],
+            [
+              7.5,
+              -7.617473602294922e-05
+            ],
+            [
+              8.5,
+              -0.00012028217315673828
+            ],
+            [
+              9.5,
+              7.426738739013672e-05
+            ],
+            [
+              10.5,
+              0.00010836124420166016
+            ],
+            [
+              11.5,
+              0.00011117756366729736
+            ]
+          ],
+          "waypoints_m": [
+            [
+              0.443359375,
+              -0.000598907470703125
+            ],
+            [
+              1.314453125,
+              -0.00148773193359375
+            ],
+            [
+              2.580078125,
+              -0.002323150634765625
+            ],
+            [
+              4.056640625,
+              -0.002719879150390625
+            ],
+            [
+              5.298828125,
+              -0.0028581619262695312
+            ],
+            [
+              6.455078125,
+              -0.0027856826782226562
+            ],
+            [
+              7.611328125,
+              -0.0026874542236328125
+            ],
+            [
+              8.775390625,
+              -0.002773761749267578
+            ]
+          ]
+        }
+      },
+      "fine_tuned": {
+        "status": "Completed",
+        "scores": {
+          "score_route": 100,
+          "score_penalty": 1.0,
+          "score_composed": 100.0
+        },
+        "infractions": {
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0,
+          "collisions_vehicle": 0,
+          "red_light": 0,
+          "stop_infraction": 0,
+          "outside_route_lanes": 0,
+          "min_speed_infractions": 19,
+          "yield_emergency_vehicle_infractions": 0,
+          "scenario_timeouts": 0,
+          "route_dev": 0,
+          "vehicle_blocked": 0,
+          "route_timeout": 0
+        },
+        "route_length_m": 69.967,
+        "ego_distance_m": 69.81223552714192,
+        "duration_game_s": 31.1,
+        "duration_wall_s": 106.116,
+        "peak_speed_mps": 8.20125962667251,
+        "planning_wall_hz": 5.897854767352462,
+        "forward_gpu_p50_ms": 18.800352096557617,
+        "forward_gpu_p95_ms": 20.144351959228516,
+        "aligned_frames": 621,
+        "first_moving_prediction": {
+          "speed_mps": 1.0911830654580643,
+          "target_speed_mps": 2.093858242034912,
+          "route_m": [
+            [
+              2.5,
+              0.00042724609375
+            ],
+            [
+              3.5,
+              0.0006580352783203125
+            ],
+            [
+              4.5,
+              0.0004749298095703125
+            ],
+            [
+              5.5,
+              0.00024127960205078125
+            ],
+            [
+              6.5,
+              -0.00014972686767578125
+            ],
+            [
+              7.5,
+              -0.00042247772216796875
+            ],
+            [
+              8.5,
+              -0.0005373954772949219
+            ],
+            [
+              9.5,
+              -0.0006804466247558594
+            ],
+            [
+              10.5,
+              -0.0007729530334472656
+            ],
+            [
+              11.5,
+              -0.0010285377502441406
+            ]
+          ],
+          "waypoints_m": [
+            [
+              0.466796875,
+              -0.0003948211669921875
+            ],
+            [
+              1.353515625,
+              -0.0013217926025390625
+            ],
+            [
+              2.642578125,
+              -0.0027103424072265625
+            ],
+            [
+              4.134765625,
+              -0.0039920806884765625
+            ],
+            [
+              5.408203125,
+              -0.0053577423095703125
+            ],
+            [
+              6.603515625,
+              -0.0067386627197265625
+            ],
+            [
+              7.806640625,
+              -0.008493423461914062
+            ],
+            [
+              9.033203125,
+              -0.010393142700195312
+            ]
+          ]
+        }
+      }
+    },
+    "25975": {
+      "baseline": {
+        "status": "Completed",
+        "scores": {
+          "score_route": 100,
+          "score_penalty": 1.0,
+          "score_composed": 100.0
+        },
+        "infractions": {
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0,
+          "collisions_vehicle": 0,
+          "red_light": 0,
+          "stop_infraction": 0,
+          "outside_route_lanes": 0,
+          "min_speed_infractions": 19,
+          "yield_emergency_vehicle_infractions": 0,
+          "scenario_timeouts": 0,
+          "route_dev": 0,
+          "vehicle_blocked": 0,
+          "route_timeout": 0
+        },
+        "route_length_m": 52.291,
+        "ego_distance_m": 52.62683924500085,
+        "duration_game_s": 51.75,
+        "duration_wall_s": 162.198,
+        "peak_speed_mps": 9.21274584295606,
+        "planning_wall_hz": 6.421984251142455,
+        "forward_gpu_p50_ms": 19.406368255615234,
+        "forward_gpu_p95_ms": 20.534049415588377,
+        "aligned_frames": 1034,
+        "first_moving_prediction": {
+          "speed_mps": 1.092255459437601,
+          "target_speed_mps": 2.1872990131378174,
+          "route_m": [
+            [
+              2.5,
+              -0.006805419921875
+            ],
+            [
+              3.5,
+              -0.034027099609375
+            ],
+            [
+              4.5,
+              -0.058929443359375
+            ],
+            [
+              5.5,
+              -0.086151123046875
+            ],
+            [
+              6.5,
+              -0.112518310546875
+            ],
+            [
+              7.5,
+              -0.136810302734375
+            ],
+            [
+              8.5,
+              -0.101654052734375
+            ],
+            [
+              9.48828125,
+              0.036041259765625
+            ],
+            [
+              10.44140625,
+              0.336822509765625
+            ],
+            [
+              11.3515625,
+              0.766510009765625
+            ]
+          ],
+          "waypoints_m": [
+            [
+              0.443359375,
+              -0.002227783203125
+            ],
+            [
+              1.306640625,
+              -0.010040283203125
+            ],
+            [
+              2.525390625,
+              -0.026519775390625
+            ],
+            [
+              3.619140625,
+              -0.043243408203125
+            ],
+            [
+              4.455078125,
+              -0.058685302734375
+            ],
+            [
+              5.044921875,
+              -0.069366455078125
+            ],
+            [
+              5.34375,
+              -0.074737548828125
+            ],
+            [
+              5.513671875,
+              -0.07696533203125
+            ]
+          ]
+        }
+      },
+      "fine_tuned": {
+        "status": "Completed",
+        "scores": {
+          "score_route": 100,
+          "score_penalty": 1.0,
+          "score_composed": 100.0
+        },
+        "infractions": {
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0,
+          "collisions_vehicle": 0,
+          "red_light": 0,
+          "stop_infraction": 0,
+          "outside_route_lanes": 0,
+          "min_speed_infractions": 19,
+          "yield_emergency_vehicle_infractions": 0,
+          "scenario_timeouts": 0,
+          "route_dev": 0,
+          "vehicle_blocked": 0,
+          "route_timeout": 0
+        },
+        "route_length_m": 52.291,
+        "ego_distance_m": 52.87010532875669,
+        "duration_game_s": 51.8,
+        "duration_wall_s": 159.192,
+        "peak_speed_mps": 9.070601685233253,
+        "planning_wall_hz": 6.552539540758545,
+        "forward_gpu_p50_ms": 19.067903518676758,
+        "forward_gpu_p95_ms": 20.192304420471192,
+        "aligned_frames": 1035,
+        "first_moving_prediction": {
+          "speed_mps": 1.150741841578706,
+          "target_speed_mps": 2.3407063484191895,
+          "route_m": [
+            [
+              2.5,
+              -0.00531005859375
+            ],
+            [
+              3.5,
+              -0.02935791015625
+            ],
+            [
+              4.5,
+              -0.05316162109375
+            ],
+            [
+              5.5,
+              -0.07940673828125
+            ],
+            [
+              6.5,
+              -0.10406494140625
+            ],
+            [
+              7.5,
+              -0.12664794921875
+            ],
+            [
+              8.49609375,
+              -0.08856201171875
+            ],
+            [
+              9.4765625,
+              0.06475830078125
+            ],
+            [
+              10.41796875,
+              0.39288330078125
+            ],
+            [
+              11.31640625,
+              0.84405517578125
+            ]
+          ],
+          "waypoints_m": [
+            [
+              0.466796875,
+              -0.002471923828125
+            ],
+            [
+              1.365234375,
+              -0.00958251953125
+            ],
+            [
+              2.583984375,
+              -0.02435302734375
+            ],
+            [
+              3.591796875,
+              -0.04010009765625
+            ],
+            [
+              4.412109375,
+              -0.0546875
+            ],
+            [
+              4.951171875,
+              -0.06494140625
+            ],
+            [
+              5.212890625,
+              -0.06884765625
+            ],
+            [
+              5.3623046875,
+              -0.070465087890625
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

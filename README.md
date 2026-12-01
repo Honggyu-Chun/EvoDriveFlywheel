@@ -16,8 +16,9 @@ Camera-only E2E 주행 모델을 CARLA에서 실행하고, 주행 실패를 분�
 | 연구 시뮬레이터 | **CARLA 0.9.16**, 공식 LEAD 평가 파이프라인 |
 | 향후 배포·경진대회 | MORAI 학교 전용 버전 |
 | 초기 전문가·제어기 | 공식 LEAD Expert와 Controller |
-| 시뮬레이션/취득 PC | Ubuntu 20.04.6 LTS, i7-13700 (16C/24T), RAM 약 32GB, RTX 4080 SUPER 16GB, NVIDIA driver 560.35.03 (`nvidia-smi` CUDA 12.6, 시스템 Toolkit 11.1/11.8, PyTorch Runtime 12.8) |
-| 학습 서버 | RTX A5000 24GB × 3, 공개 체크포인트 기반 반복 fine-tuning |
+| E2E PC | CARLA 시뮬레이션, 데이터 취득·추론·평가. i7-13700, RAM 약 32GB, RTX 4080 SUPER 16GB |
+| E2E 서버 | 공식 원본 관리, 전처리, Cache와 모델 학습. RTX A5000 24GB × 3, Slurm |
+| 공식 데이터 저장 위치 | E2E 서버 프로젝트의 `Lead_Data/` |
 | 실행 성능 목표 | CARLA 연구에서는 wall-clock 처리율과 real-time factor를 보고한다. 향후 MORAI 배포에서는 fresh planning 10 Hz 이상과 end-to-end 100 ms 이내를 검증한다. |
 | 검증 | mean/p95/p99 latency, deadline miss rate, VRAM, 재학습 가능 여부 |
 | 장기 모델 | Camera-only lightweight VLA; 초기 TFv6 자체는 VLA가 아님 |
@@ -38,7 +39,7 @@ flowchart TD
     H --> A
 ```
 
-시뮬레이션 PC는 MORAI 실행·데이터 취득·주행 평가 및 추론을 담당하는 것을 목표로 하며, 학습 서버는 데이터 처리 및 모델 업데이트를 담당한다. 상세 배치와 전송 방식은 미정이다. 모델/데이터/평가 이력과 실험 조건을 추적한다. 학습 풀, 개선 피드백 세트, 검증 세트 및 최종 테스트 세트를 분리한다. 모델 실패 궤적을 그대로 전문가 정답으로 사용하지 않으며 별도의 유효한 supervision을 확보한다.
+E2E PC에서 데이터 취득, CARLA 추론과 주행 평가를 진행한다. E2E 서버는 공식 데이터를 `Lead_Data/`에 보관하고 전처리, Cache, Slurm 학습을 담당한다. 학습된 체크포인트와 재현 파일을 PC로 옮길 때 가중치 SHA-256을 대조한다. 모델/데이터/평가 이력과 실험 조건을 추적한다. 학습 풀, 개선 피드백 세트, 검증 세트 및 최종 테스트 세트를 분리한다. 모델 실패 궤적을 분석하고 정답은 별도의 유효한 supervision에서 확보한다.
 
 ## 기존 `molit_e2e` 구현 참고
 
@@ -67,7 +68,7 @@ EvoDriveFlywheel의 초기 재현 기준은 LEAD `main` v1.5.1의 Vision-only Re
 | 1 | LEAD Environment Setup | 완료 |
 | 2 | TFv6 Baseline Verification | 완료 |
 | 3 | CARLA Environment & Closed-loop Baseline | 완료 |
-| 4 | Official Data & Training Verification | 예정 |
+| 4 | Official Data & Training Verification | 완료 |
 | 5 | Expert Data Generation | 예정 |
 | 6 | Baseline Evaluation & Failure Analysis | 예정 |
 | 7 | Failure-driven Data Flywheel | 예정 |
@@ -100,4 +101,4 @@ ScaleDrive, BridgeDrive, DRIFT, SimLingo는 후속 연구 참고 후보이며 �
 
 ## Current status
 
-**Phase 3 완료.** CARLA 0.9.16과 공식 추가 지도를 설치하고, TFv6 Vision-only seed 0이 공식 LEAD Controller로 Town04·Town07의 Bench2Drive 단일 경로를 각각 완주했다. 두 경로의 완료율과 Driving Score가 각각 100이었다. Town07의 Epic·Numba 2스레드 실행은 실제 새 계획 6.42 Hz 및 real-time factor 0.319×를 기록했다. 다음은 공개 공식 데이터와 소규모 학습 검증이다. [CARLA 폴더 구조](CARLA/README.md) · [Phase 3 실측](docs/13_CARLA_BASELINE_VERIFICATION.md)
+**Phase 4 완료.** 학습 서버가 공식 LEAD-123D 일부를 직접 다운로드했고, A5000 Single GPU와 3-GPU DDP에서 BF16 fine-tuning과 가중치 업데이트를 검증했다. 새 체크포인트의 SHA-256을 대조해 E2E PC로 옮긴 뒤 CARLA Town04·Town07의 공식 경로를 모두 100점으로 완주했다. 소규모 진단 validation의 weighted loss는 0.09328에서 0.11156으로 증가했다. [학습 환경과 데이터](docs/14_TRAINING_ENVIRONMENT_AND_DATASET.md) · [TFv6 학습 구조](docs/15_TFV6_TRAINING_PIPELINE.md) · [Fine-tuning과 CARLA 실측](docs/16_FINE_TUNING_BASELINE_VERIFICATION.md)

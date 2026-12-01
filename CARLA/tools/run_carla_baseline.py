@@ -250,6 +250,12 @@ def main():
         help="Enable the official demo, input and debug videos",
     )
     parser.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS)
+    parser.add_argument(
+        "--checkpoint-dir",
+        type=Path,
+        default=CHECKPOINT,
+        help="Directory containing config.yaml and one official model*.pth",
+    )
     args = parser.parse_args()
     route = LEAD / f"src/lead/routes/benchmark_routes/bench2drive/{args.route}.xml"
     if not route.is_file():
@@ -258,11 +264,13 @@ def main():
         parser.error(
             "Set CARLA_ROOT in the local LEAD .env to the installed CARLA/sim directory"
         )
-    if sorted(path.name for path in CHECKPOINT.glob("model*.pth")) != [
-        "model_0030.pth"
-    ]:
+    checkpoint = args.checkpoint_dir.resolve()
+    models = sorted(path.name for path in checkpoint.glob("model*.pth"))
+    if not (checkpoint / "config.yaml").is_file() or len(models) != 1:
+        parser.error("Checkpoint directory must contain config.yaml and one model*.pth")
+    if checkpoint == CHECKPOINT and models != ["model_0030.pth"]:
         parser.error(
-            "Expected exactly the Phase 2 seed 0 model_0030.pth in the checkpoint directory"
+            "The default checkpoint must use the official seed 0 model_0030.pth"
         )
     server = psutil.Process(args.server_pid) if args.server_pid else None
     if server and not server.name().startswith("CarlaUE4"):
@@ -292,7 +300,7 @@ def main():
         "-m",
         "lead",
         "--checkpoint",
-        str(CHECKPOINT),
+        str(checkpoint),
         "--routes",
         str(route),
         "--bench2drive",
