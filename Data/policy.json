@@ -1,6 +1,21 @@
 {
-  "quality_version": "phase5.2",
-  "taxonomy_version": "phase5.2",
+  "quality_version": "phase5.1-r1",
+  "taxonomy_version": "phase5.1-r1",
+  "motion_review": {
+    "basis": "Initial research triage thresholds, not safety acceptance limits",
+    "window_seconds": 0.5,
+    "warmup_seconds": 1,
+    "acceleration_mps2": 8,
+    "deceleration_mps2": -9,
+    "jerk_mps3": 25,
+    "lateral_acceleration_mps2": 8,
+    "tracked_clearance_m": 0.5,
+    "ttc_seconds": 1,
+    "headway_seconds": 0.4,
+    "stopped_seconds": 12,
+    "tracking_error_m": 3,
+    "scenario_seconds": 90
+  },
   "scenario_families": {
     "Accident": "Static Obstacle",
     "ConstructionObstacle": "Static Obstacle",

@@ -36,6 +36,9 @@ def main():
     parser.add_argument("--port", type=int, default=2000)
     parser.add_argument("--tm-port", type=int, default=8000)
     parser.add_argument("--perturb", action="store_true")
+    parser.add_argument(
+        "--rain", type=float, help="Override official precipitation from 0 to 100"
+    )
     args = parser.parse_args()
     candidate = ROUTES / args.route
     route = (candidate if candidate.exists() else ROUTES / "lead" / args.route).resolve(
@@ -55,7 +58,8 @@ def main():
         != route.read_bytes()
     ):
         raise ValueError("Collection route differs from the pinned official XML")
-    routes = ElementTree.parse(route).getroot().findall("route")
+    tree = ElementTree.parse(route)
+    routes = tree.getroot().findall("route")
     if len(routes) != 1 or routes[0].get("id") in {"27529", "25975"}:
         raise ValueError(
             "Expected one official collection route outside the evaluation split"
@@ -66,12 +70,29 @@ def main():
     run = ROOT / "CARLA/runs/phase5" / collection_id
     data.mkdir(parents=True)
     run.mkdir(parents=True)
+    executed_route = route
+    variation = None
+    if args.rain is not None:
+        weather_nodes = config.findall("./weathers/weather")
+        if not 0 <= args.rain <= 100 or not weather_nodes:
+            parser.error(
+                "--rain requires a value from 0 to 100 and an official weather segment"
+            )
+        variation = {"precipitation": args.rain}
+        for node in weather_nodes:
+            node.set("precipitation", str(args.rain))
+        executed_route = run / route.parent.name / route.name
+        executed_route.parent.mkdir()
+        tree.write(executed_route, encoding="utf-8", xml_declaration=True)
+        shutil.copyfile(route, data / "route-original.xml")
     spec = {
         "collection_id": collection_id,
         "episode_id": collection_id,
         "scenario_instance_id": f"{collection_id}:0",
         "route_path": relative_route,
         "route_sha256": sha256(route),
+        "executed_route_sha256": sha256(executed_route),
+        "variation": variation,
         "route_id": config.get("id"),
         "town": config.get("town"),
         "waypoints": [node.attrib for node in config.findall("./waypoints/position")],
@@ -95,7 +116,7 @@ def main():
         },
     }
     write_json(data / "scenario.json", spec)
-    shutil.copyfile(route, data / "route.xml")
+    shutil.copyfile(executed_route, data / "route.xml")
     private_env = run / "env"
     carla_root = ROOT / "CARLA/sim"
     private_env.write_text(
@@ -131,7 +152,7 @@ def main():
             "--worker",
             "--expert",
             "--routes",
-            str(route),
+            str(executed_route),
             "--port",
             str(args.port),
             "--traffic-manager-port",

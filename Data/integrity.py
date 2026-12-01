@@ -14,6 +14,7 @@ from py123d.api.map.arrow.arrow_map_api import get_lru_cached_map_api
 from py123d.common.utils.msgpack_utils import msgpack_decode_with_numpy
 from py123d.datatypes.vehicle_state.ego_state_metadata import imu_se3_to_center_se3
 from py123d.geometry import BoundingBoxSE2, BoundingBoxSE3, PoseSE3
+from scipy.spatial.transform import Rotation
 
 
 CAMERAS = ("pcam_l0", "pcam_f0", "pcam_r0", "pcam_r1", "pcam_b0", "pcam_l1")
@@ -38,10 +39,47 @@ def times(table, name):
     return table[f"{name}.timestamp_us"].to_numpy()
 
 
-def check_pose(rows):
-    return np.isfinite(rows).all() and np.allclose(
+def valid_pose_rows(rows):
+    return np.isfinite(rows).all(axis=1) & np.isclose(
         np.linalg.norm(rows[:, 3:], axis=1), 1, atol=1e-4
     )
+
+
+def check_pose(rows):
+    return valid_pose_rows(rows).all()
+
+
+def camera_calibration(table, camera, camera_poses, imu_poses):
+    metadata = msgpack_decode_with_numpy(table.schema.metadata[b"metadata"])
+    metadata = metadata.get("camera_metadata", metadata)
+    intrinsics = np.asarray(metadata["intrinsics"])
+    relative = np.asarray(metadata["camera_to_imu_se3"], dtype=float)
+    if (
+        metadata.get("camera_name") != f"CameraID.{camera.upper()}"
+        or (metadata["width"], metadata["height"]) != (384, 384)
+        or intrinsics.shape != (5,)
+        or not np.isfinite(intrinsics).all()
+        or min(intrinsics[:2]) <= 0
+        or relative.shape != (7,)
+        or not check_pose(relative[None, :])
+    ):
+        raise ValueError(f"Invalid camera intrinsics or extrinsics: {camera}")
+    imu = Rotation.from_quat(np.roll(imu_poses[:, 3:], -1, axis=1))
+    expected_pos = imu_poses[:, :3] + imu.apply(relative[:3])
+    expected_rot = imu * Rotation.from_quat(np.roll(relative[3:], -1))
+    valid = valid_pose_rows(camera_poses)
+    actual = camera_poses[valid]
+    observed_rot = (
+        Rotation.from_quat(np.roll(actual[:, 3:], -1, axis=1)) if len(actual) else None
+    )
+    if observed_rot is not None:
+        dislocated = (
+            ~np.isclose(expected_pos[valid], actual[:, :3], atol=1e-4, rtol=0).all(
+                axis=1
+            )
+        ) | ((expected_rot[valid].inv() * observed_rot).magnitude() > 1e-4)
+        valid[valid.copy()] = ~dislocated
+    return metadata, valid
 
 
 def inspect_gt(root, manifest, folder, anchors):
@@ -99,7 +137,8 @@ def inspect_gt(root, manifest, folder, anchors):
         ego_shape = BoundingBoxSE2(
             ego.pose_se2, ego_meta.length, ego_meta.width
         ).shapely_polygon
-        candidates = []
+        closest = {}
+        counts_by_class = collections.Counter()
         for row, actor, category in zip(array, ids, labels, strict=True):
             if actor == "ego_vehicle" or category not in actor_classes:
                 continue
@@ -108,13 +147,34 @@ def inspect_gt(root, manifest, folder, anchors):
                 or np.linalg.norm(row[:2] - ego.array[:2]) > 45
             ):
                 continue
-            candidates.append(
-                BoundingBoxSE3.from_array(
-                    row
-                ).bounding_box_se2.shapely_polygon.distance(ego_shape)
+            source = (
+                "map_static"
+                if category == CarlaBoxDetectionLabel.STATIC_PROP_CAR.value
+                or (actor.isdigit() and int(actor) >= 100_000_000)
+                else "tracked"
             )
-        if candidates:
-            clearance[int(timestamp)] = float(min(candidates))
+            if source == "tracked" and category in (
+                CarlaBoxDetectionLabel.CAR.value,
+                CarlaBoxDetectionLabel.WALKER.value,
+                CarlaBoxDetectionLabel.BICYCLE.value,
+            ):
+                counts_by_class[CarlaBoxDetectionLabel(category).name] += 1
+            footprint = BoundingBoxSE3.from_array(row).bounding_box_se2.shapely_polygon
+            distance = float(footprint.distance(ego_shape))
+            if source not in closest or distance < closest[source]["distance_m"]:
+                closest[source] = {
+                    "actor_id": actor,
+                    "distance_m": distance,
+                    "vertical_center_gap_m": float(abs(row[2] - ego.z)),
+                    "overlap_m2": float(footprint.intersection(ego_shape).area)
+                    if distance == 0
+                    else 0.0,
+                }
+        clearance[int(timestamp)] = {
+            **closest,
+            "road_user_counts": dict(counts_by_class),
+            "horizontal_bound_m": 45,
+        }
     return clearance, {
         "checked_boxes": total,
         "traffic_light_lanes_matched": len(measured_lanes),
@@ -140,8 +200,15 @@ def inspect(root, manifest, ticks, perturbated=False):
         raise ValueError(f"Missing required streams: {sorted(missing)}")
     anchor_time = None
     errors = collections.defaultdict(list)
+    warnings = collections.defaultdict(list)
     stats = collections.Counter()
     meta = {}
+    instance_pixels = collections.defaultdict(collections.Counter)
+    calibration = {}
+    states = read_arrow(folder / "ego_state_se3.arrow")
+    state_clock = times(states, "ego_state_se3")
+    all_imu = np.asarray(states["ego_state_se3.imu_se3"].to_pylist())
+    dynamics = np.asarray(states["ego_state_se3.dynamic_state_se3"].to_pylist())
     for name in sync.column_names:
         if name.startswith("sync."):
             continue
@@ -183,12 +250,20 @@ def inspect(root, manifest, ticks, perturbated=False):
         if anchor_time is not None and not np.array_equal(anchor_time, time):
             raise ValueError(f"Camera anchors disagree: {name}")
         anchor_time = time
-        if not check_pose(
-            np.asarray(table[f"{name}.camera_to_global_se3"].to_pylist())
+        camera_poses = np.asarray(table[f"{name}.camera_to_global_se3"].to_pylist())
+        kind, camera = name.split(".")
+        match = np.searchsorted(state_clock, time)
+        if (match >= len(state_clock)).any() or not np.array_equal(
+            state_clock[match], time
         ):
-            raise ValueError(f"Invalid camera pose: {name}")
-        kind = name.split(".")[0]
-        index = CAMERAS.index(name.split(".")[1]) + 1
+            raise ValueError(f"Missing calibrated IMU frame: {name}")
+        config, valid = camera_calibration(table, camera, camera_poses, all_imu[match])
+        if calibration.setdefault(camera, config) != config:
+            raise ValueError(f"Camera calibration differs between modalities: {camera}")
+        stats["calibrated_camera_frames"] += int(valid.sum())
+        for timestamp in time[~valid]:
+            errors[int(timestamp)].append(f"{name}: calibrated camera pose mismatch")
+        index = CAMERAS.index(camera) + 1
         tag = {
             "camera": "rgb",
             "camera_depth": "depth",
@@ -199,6 +274,7 @@ def inspect(root, manifest, ticks, perturbated=False):
             tag += "_perturbated"
         decoder = decode_jpeg if kind == "camera" else decode_png
         previous = None
+        previous_position = None
         for timestamp, entry in zip(time, table[f"{name}.data"], strict=True):
             timestamp = int(timestamp)
             row = ticks.get(timestamp)
@@ -218,26 +294,74 @@ def inspect(root, manifest, ticks, perturbated=False):
                     raise ValueError(f"Unexpected depth encoding {image.dtype}")
                 if kind == "camera_semantic" and int(image.max()) > 28:
                     raise ValueError(f"Unexpected semantic id {image.max()}")
+                if kind == "camera_instance":
+                    if image.dtype != np.uint16:
+                        raise ValueError(
+                            f"Unexpected instance ID encoding {image.dtype}"
+                        )
+                    if not perturbated:
+                        pixels = np.bincount(image.ravel(), minlength=65536)
+                        instance_pixels[timestamp].update(
+                            {int(i): int(pixels[i]) for i in np.flatnonzero(pixels)}
+                        )
                 stats["decoded_images"] += 1
+                position = np.asarray(row["ego"]["position"][:2]) if row else None
                 if kind == "camera" and not np.any(image):
                     stats["black_rgb_frames"] += 1
+                    if row and row["weather"]["sun_altitude_angle"] >= 0:
+                        warnings[timestamp].append(
+                            {"code": "daylight_black", "sensor": name}
+                        )
                 if kind == "camera" and payload == previous:
                     stats["identical_rgb_payloads"] += 1
+                    if (
+                        position is not None
+                        and previous_position is not None
+                        and np.linalg.norm(position - previous_position) > 0.35
+                    ):
+                        warnings[timestamp].append(
+                            {"code": "repeated_in_motion", "sensor": name}
+                        )
                 if kind == "camera_depth" and np.mean(image == 255) > 0.98:
                     stats["saturated_depth_images"] += 1
                 previous = payload
+                previous_position = position
             except (ValueError, TypeError, RuntimeError) as error:
                 errors[timestamp].append(f"{name}: {error}")
     clearance = {}
     if not perturbated:
         clearance, gt_stats = inspect_gt(root, manifest, folder, set(anchor_time))
         stats.update(gt_stats)
+        for timestamp, counts in instance_pixels.items():
+            for actor, attrs in (
+                meta.get(timestamp, {}).get("box_attributes", {}).items()
+            ):
+                visible = attrs.get("visible_pixels")
+                if (
+                    not isinstance(visible, (int, np.integer))
+                    or visible < 0
+                    or not actor.isdigit()
+                ):
+                    continue
+                stats["instance_actor_comparisons"] += 1
+                if visible != counts[int(actor) & 0xFFFF]:
+                    stats["instance_actor_mismatches"] += 1
+                    warnings[timestamp].append(
+                        {
+                            "code": "instance_visibility_mismatch",
+                            "actor_id": actor,
+                            "expected": int(visible),
+                            "actual": counts[int(actor) & 0xFFFF],
+                        }
+                    )
     return {
         "log": log.name,
         "anchors": list(map(int, anchor_time)),
         "clock": list(map(int, clock)),
         "errors": dict(errors),
+        "warnings": dict(warnings),
         "stats": dict(stats),
         "meta": meta,
-        "clearance_m": clearance,
+        "clearance": clearance,
+        "acceleration": dict(zip(map(int, state_clock), dynamics[:, 3:6], strict=True)),
     }

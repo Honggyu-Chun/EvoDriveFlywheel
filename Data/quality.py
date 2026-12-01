@@ -10,7 +10,9 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
+import numpy as np
 import pyarrow as pa
+from py123d.api.map.arrow.arrow_map_api import get_lru_cached_map_api
 
 import expert
 import integrity
@@ -26,6 +28,7 @@ from samples import (
     config_for,
     loader_for,
     scene_id,
+    validate_future,
     validate_sample,
 )
 
@@ -90,10 +93,39 @@ def check(root, checkpoint=None):
     result = result[0] if len(result) == 1 else None
     with (root / "events.jsonl").open(encoding="utf-8") as stream:
         events = [json.loads(line) for line in stream]
-    ticks = {
-        row["expert_step"] * 50_000: row for row in events if row["event"] == "tick"
-    }
+    ordered = [row for row in events if row["event"] == "tick"]
+    ticks = {row["expert_step"] * 50_000: row for row in ordered}
     episode_checks = []
+    elapsed = np.asarray([row["world_seconds"] for row in ordered], dtype=float)
+    stated = np.asarray([row["delta_seconds"] for row in ordered], dtype=float)
+    dt = np.diff(elapsed)
+    valid_time = bool(
+        len(ordered) > 2
+        and len(ordered) == len(ticks)
+        and (np.diff(list(ticks)) == 50_000).all()
+        and (np.diff([row["frame"] for row in ordered]) == 1).all()
+        and np.allclose(stated, 0.05, atol=0.0001, rtol=0)
+        and np.allclose(dt, 0.05, atol=0.0001, rtol=0)
+    )
+    episode_checks.append(
+        rule(
+            "integrity.timing",
+            "Episode",
+            "PASS" if valid_time else "FAIL",
+            "Contiguous 20 Hz world ticks with exact expert-step identity",
+            {
+                "world_tick_count": len(ordered),
+                "distinct_expert_ticks": len(ticks),
+                "world_delta_min_seconds": float(dt.min())
+                if len(dt) and np.isfinite(dt).all()
+                else None,
+                "world_delta_max_seconds": float(dt.max())
+                if len(dt) and np.isfinite(dt).all()
+                else None,
+            },
+            "events.jsonl",
+        )
+    )
     views = {}
     for view in (NORMAL, PERTURBATED) if spec["perturbated"] else (NORMAL,):
         try:
@@ -145,6 +177,27 @@ def check(root, checkpoint=None):
             manifest["result"],
         )
     )
+    intervals, physical = [], {}
+    if valid_time and len(normal.get("clock", [])) > 2:
+        motion, physical = expert.motion(
+            ticks,
+            normal["acceleration"],
+            normal["meta"],
+            normal["clearance"],
+            scenario_result,
+            policy["motion_review"],
+        )
+        intervals = motion["intervals"]
+        episode_checks.append(
+            rule(
+                "expert.motion",
+                "Episode",
+                "REVIEW" if intervals else "PASS",
+                policy["motion_review"],
+                motion,
+                "CARLA ticks + Arrow ego/object GT",
+            )
+        )
     scenes = []
     label_start = perf_counter()
     if normal:
@@ -164,6 +217,15 @@ def check(root, checkpoint=None):
             loader, indices = None, {}
         end = max(normal["clock"])
         log = normal["log"]
+        map_api = get_lru_cached_map_api(root / manifest["map"])
+        lane_cache = {}
+
+        def find_lane(tick):
+            frame = tick["frame"]
+            if frame not in lane_cache:
+                lane_cache[frame] = taxonomy.match_lane(map_api, tick)
+            return lane_cache[frame]
+
         for anchor in normal["anchors"]:
             for view in (NORMAL, PERTURBATED) if spec["perturbated"] else (NORMAL,):
                 view_data = views.get(view, {})
@@ -184,6 +246,7 @@ def check(root, checkpoint=None):
                         manifest["normal_log"],
                     )
                 ]
+                future_error = None
                 if anchor + 2_000_000 > end:
                     structural, sample_status, reason = (
                         True,
@@ -208,7 +271,11 @@ def check(root, checkpoint=None):
                         dataset = ExactDataset(
                             config, ExactScenes([(identity, loader, index, view)])
                         )
-                        validate_sample(dataset[0], config)
+                        sample = dataset[0]
+                        validate_sample(sample, config)
+                        future_error = validate_future(
+                            sample, config, ticks, normal["meta"], anchor
+                        )
                         sample_status, reason = "PASS", None
                     except (
                         ValueError,
@@ -227,16 +294,78 @@ def check(root, checkpoint=None):
                         "View",
                         sample_status,
                         "Official TFv6 feature and label sample",
-                        anchor,
+                        {
+                            "anchor_us": anchor,
+                            "future_position_max_error_m": future_error,
+                        },
                         "Official SceneLoader and TransfuserDataset",
                         reason,
                     )
                 )
+                warnings = view_data.get("warnings", {}).get(anchor, [])
+                if warnings:
+                    checks.append(
+                        rule(
+                            "integrity.image",
+                            "View",
+                            "REVIEW",
+                            "Image and recorded actor visibility are consistent",
+                            warnings,
+                            "Encoded camera images + box_attributes",
+                        )
+                    )
+                nearby = [
+                    entry
+                    for entry in intervals
+                    if entry["start_us"] - 125_000
+                    <= anchor
+                    <= entry["end_us"] + 125_000
+                ]
+                if nearby and not structural:
+                    checks.append(
+                        rule(
+                            "expert.motion_interval",
+                            "Anchor",
+                            "REVIEW",
+                            "Review-window measurements within proposed thresholds",
+                            nearby,
+                            "CARLA ticks + Arrow ego/object GT",
+                        )
+                    )
                 tag = taxonomy.classify(
-                    anchor, view, ticks, normal["meta"], scenario_result, policy
+                    anchor,
+                    view,
+                    ticks,
+                    normal["meta"],
+                    scenario_result,
+                    policy,
+                    find_lane,
                 )
                 if "physical" in tag:
-                    tag["physical"]["clearance_m"] = normal["clearance_m"].get(anchor)
+                    distance = normal["clearance"].get(anchor, {})
+                    tag["physical"].update(physical.get(anchor, {}))
+                    acceleration = tag["physical"].get("accel_mps2")
+                    if acceleration is not None:
+                        tag["physical"]["decel_mps2"] = max(0.0, -acceleration)
+                    tag["physical"]["heading_change_deg"] = tag["surrounding"][
+                        "evidence"
+                    ].get("heading_degrees_carla")
+                    tag["physical"]["clearance_m"] = distance.get("tracked", {}).get(
+                        "distance_m"
+                    )
+                    tag["physical"]["clearance_context"] = distance
+                    tag["environment"]["road_user_counts_45m"] = distance.get(
+                        "road_user_counts", {}
+                    )
+                    tag["environment"]["road_geometry"] = (
+                        "Junction"
+                        if tag["surrounding"]["evidence"].get("junction")
+                        else "Curve"
+                        if tag["surrounding"]["lateral"] == "Curve Following"
+                        else "Straight"
+                        if tag["surrounding"]["lateral"] == "Straight"
+                        else "Unknown"
+                    )
                 scenes.append(
                     {
                         "id": identity,
@@ -263,6 +392,8 @@ def check(root, checkpoint=None):
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "episode_status": worst(episode_checks),
         "episode_checks": episode_checks,
+        "review_intervals": intervals,
+        "behavior_events": taxonomy.events(scenario_result, ticks),
         "scenes": scenes,
         "counts": dict(collections.Counter(item["status"] for item in scenes)),
         "labels_wall_seconds": perf_counter() - label_start,

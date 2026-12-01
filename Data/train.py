@@ -248,6 +248,8 @@ def main():
     module.manifest_hash = args.manifest_sha256
     trainer = _build_trainer(config)
     trainer.fit(module)
+    if trainer.global_step < 1 or not module.first_update:
+        raise RuntimeError("Training did not perform an optimizer update")
     evidence = {
         "rank": trainer.global_rank,
         "world_size": trainer.world_size,

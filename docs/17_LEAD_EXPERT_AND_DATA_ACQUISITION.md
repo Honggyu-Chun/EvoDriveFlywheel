@@ -12,3 +12,7 @@ Phase 5는 CARLA 0.9.16에서 고정 LEAD의 PDM-Lite Expert를 실행한다. CL
 LiDAR 2대와 Radar 4대를 유지했다. 첫 실행은 normal view와 XML 날씨로 수행했고, normal·perturbated view는 이후 공식 동일 Anchor 보정 쌍으로 수집했다. 로컬 평가기의 설정으로 Traffic Manager, 데이터 공급자, NumPy, Python, Torch에 같은 seed를 전달한다. Town12·Town13 XML의 인식되지 않는 날씨 태그도 사양에 남겼다. 해당 XML은 인식된 단일 날씨를 쓰며 실제 월드에서 적용값을 확인했다. [공식 저장 계약](https://github.com/kesai-labs/lead/blob/3764f79698922896638638df8062f2e064034610/docs/data_access.md)
 
 실측에서 정적 장애물은 ScenarioRunner Actor ID와 Expert 회피 ID가 일치했고 실제 경로 복귀를 확인했다. Town12 보행자와 Town13 선행차 감속은 Trigger를 관측했다. 필요한 상호작용 증거의 상태는 검수 문서와 실측 표에 남겼다. [검수 기준](18_DATA_QUALITY_VALIDATION.md) · [대표 수집 실측](22_PHASE5_END_TO_END_VERIFICATION.md)
+
+## Phase 5.1 강수 조건
+
+공식 Town01 XML의 체크섬을 확인한 뒤 `Data/collect.py --rain 65`로 실행용 파생 XML을 만들었다. 원본 XML과 실행 XML을 별도로 봉인하고 CARLA 98틱에서 강수량 65를 확인했다. 실측과 대표 검수 시각은 [Phase 5.1 가이드](23_PHASE5_REFINEMENT_AND_RESEARCHER_GUIDE.md)에 있다.

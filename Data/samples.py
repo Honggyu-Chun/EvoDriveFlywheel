@@ -175,6 +175,26 @@ def validate_sample(sample, config):
     ):
         if getattr(sample, name) is None:
             raise ValueError(f"{name}: missing CenterNet target")
+    heatmap = sample.center_net_heatmap
+    shape = heatmap.shape[1:]
+    mask = sample.center_net_pixel_weight
+    if (
+        heatmap.ndim != 3
+        or not np.issubdtype(heatmap.dtype, np.floating)
+        or np.any((heatmap < 0) | (heatmap > 1))
+        or mask.shape != (2, *shape)
+        or not np.isin(mask, (0, 1)).all()
+        or not np.array_equal(mask[0], mask[1])
+        or np.any((mask[0] > 0) & (heatmap.max(axis=0) < 0.999))
+        or any(
+            getattr(sample, key).shape != (2, *shape)
+            for key in ("center_net_wh", "center_net_offset")
+        )
+        or sample.center_net_yaw_class.shape != shape
+        or sample.center_net_yaw_res.shape != (1, *shape)
+        or not np.issubdtype(sample.center_net_yaw_class.dtype, np.integer)
+    ):
+        raise ValueError("CenterNet targets disagree on valid object cells")
     if not np.isfinite(sample.speed):
         raise ValueError("Non-finite ego speed")
     target = sample.extras["target_speed"]
@@ -197,3 +217,26 @@ def validate_sample(sample, config):
         raise ValueError("Invalid two-hot speed distribution")
     if brake and float(label[0, 0]) != 1.0:
         raise ValueError("Invalid brake class")
+
+
+def validate_future(sample, config, ticks, metadata, anchor):
+    """Reconstruct TFv6's future target from independent CARLA world snapshots."""
+    pose = np.asarray(metadata[anchor]["localized_ego_state_se3"])
+    yaw = np.arctan2(pose[1, 0], pose[0, 0])
+    c, s = np.cos(yaw), np.sin(yaw)
+    origin = np.asarray(ticks[anchor]["ego"]["position"][:2])
+    offsets = config.policy.transfuser.future_ego_pose_iterations
+    points = np.asarray(
+        [ticks[anchor + 50_000 * i]["ego"]["position"][:2] for i in offsets]
+    )
+    expected = (points - origin) @ np.array([[c, -s], [s, c]])
+    lateral = sample.extras["perturbation_translation"]
+    angle = np.deg2rad(sample.extras["perturbation_rotation"])
+    c, s = np.cos(angle), np.sin(angle)
+    expected = (expected - [0, lateral]) @ np.array([[c, -s], [s, c]])
+    maximum = float(np.linalg.norm(expected - sample.future_waypoints, axis=1).max())
+    if not np.isfinite(maximum) or maximum > 0.03:
+        raise ValueError(
+            f"Temporal waypoint differs from CARLA snapshots by {maximum:.4f} m"
+        )
+    return maximum

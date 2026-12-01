@@ -28,6 +28,23 @@ def dumps(value):
     return json.dumps(value, sort_keys=True, allow_nan=False)
 
 
+def selection_digest(sources, included, excluded):
+    evidence = {
+        "sources": {key: value["quality_hash"] for key, value in sources.items()},
+        "included": [(row["id"], row["split"]) for row in included],
+        "excluded": [(row["id"], row["split"], row["reason"]) for row in excluded],
+    }
+    return hashlib.sha256(dumps(evidence).encode()).hexdigest()
+
+
+def sync_path(path):
+    descriptor = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
 class Repository:
     def __init__(self, root):
         self.root = root.resolve()
@@ -47,6 +64,10 @@ class Repository:
                 purpose TEXT NOT NULL, version TEXT NOT NULL, sha256 TEXT NOT NULL,
                 revision INTEGER NOT NULL, reviewer TEXT NOT NULL, reason TEXT NOT NULL,
                 PRIMARY KEY (purpose, version)
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS current_intent (
+                slot INTEGER PRIMARY KEY CHECK (slot = 1),
+                version TEXT NOT NULL, sha256 TEXT NOT NULL
             )""")
 
     @contextmanager
@@ -71,10 +92,13 @@ class Repository:
             if COLLECTION_ID.fullmatch(path.stem)
         )
 
-    def report(self, collection):
+    def report_path(self, collection):
         if not COLLECTION_ID.fullmatch(collection):
             raise ValueError("Invalid collection ID")
-        path = confined(self.root, "quality_reports", f"{collection}.json")
+        return confined(self.root, "quality_reports", f"{collection}.json")
+
+    def report(self, collection):
+        path = self.report_path(collection)
         if path.is_symlink():
             raise ValueError("Report must be a regular file")
         raw = path.read_bytes()
@@ -99,7 +123,16 @@ class Repository:
             )
         }
 
-    def restore(self, collection, revision, audit_revision, reviewer, purpose):
+    def restore(
+        self,
+        collection,
+        revision,
+        audit_revision,
+        reviewer,
+        purpose,
+        *,
+        expected_quality=None,
+    ):
         with self.session() as db:
             row = db.execute(
                 "SELECT * FROM audit WHERE collection = ? AND purpose = ? AND revision = ?",
@@ -107,6 +140,11 @@ class Repository:
             ).fetchone()
         if row is None:
             raise ValueError("Unknown review revision for this collection")
+        _, current_quality = self.report(collection)
+        if row["action"] == "approve" and row["quality_hash"] != current_quality:
+            raise ValueError(
+                "Approval was recorded under another quality report. Review again."
+            )
         return self.edit(
             collection,
             revision,
@@ -117,6 +155,9 @@ class Repository:
             reason=f"Restored revision {audit_revision}. {row['reason']}",
             payload=json.loads(row["payload"]),
             purpose=purpose,
+            expected_quality=expected_quality
+            if expected_quality is not None
+            else current_quality,
         )
 
     @staticmethod
@@ -143,6 +184,8 @@ class Repository:
         reason="",
         payload=None,
         purpose="research",
+        expected_quality=None,
+        selected_scene=None,
     ):
         if not reviewer.strip() or purpose not in ("research", "verification"):
             raise ValueError("A reviewer and purpose are required")
@@ -150,7 +193,33 @@ class Repository:
         with self.session(write=True) as db:
             self.assert_revision(db, revision)
             report, quality_hash = self.report(collection)
+            if expected_quality is not None and expected_quality != quality_hash:
+                raise ValueError(
+                    "Quality report changed during review. Refresh and retry."
+                )
             scenes = {item["id"]: item for item in report["scenes"]}
+            if selected_scene is not None:
+                actual = scenes.get(selected_scene.get("scene_id"))
+                if actual is None or selected_scene != {
+                    "collection_id": collection,
+                    "episode_id": report["episode_id"],
+                    "log": actual["log"],
+                    "anchor_us": actual["anchor_us"],
+                    "view": actual["view"],
+                    "scene_id": actual["id"],
+                }:
+                    raise ValueError(
+                        "The selected scene does not match the current report"
+                    )
+                if (
+                    kind in ("scene", "tags")
+                    and target != actual["id"]
+                    or kind == "anchor"
+                    and target != str(actual["anchor_us"])
+                ):
+                    raise ValueError(
+                        "The review target does not match the selected scene"
+                    )
             if action.startswith("approve"):
                 verify(confined(self.root, "raw", collection), report["source_hash"])
             if kind == "episode":
@@ -180,6 +249,12 @@ class Repository:
                     if report["episode_status"] not in ("PASS", "REVIEW"):
                         self.require_quality(report["episode_status"], reason)
                     self.require_quality(scenes[target]["status"], reason)
+                    decisions = self.actions(db, collection, purpose)
+                    decisions.pop(("scene", target), None)
+                    if self.exclusion(report, scenes[target], decisions):
+                        raise ValueError(
+                            "A parent exclusion blocks this scene approval"
+                        )
                 elif kind == "episode":
                     self.require_quality(report["episode_status"], reason)
                 else:
@@ -240,6 +315,7 @@ class Repository:
         for row in report["scenes"]:
             scene = decisions.get(("scene", row["id"]), {})
             reason = self.exclusion(report, row, decisions)
+            row["manual_exclusion"] = reason is not None
             if not reason and (
                 report["episode_status"] not in ("PASS", "REVIEW")
                 or row["status"] not in ("PASS", "REVIEW")
@@ -321,6 +397,40 @@ class Repository:
                     collection=collection, episode_id=report["episode_id"], split=split
                 )
                 if row["eligible"] and (requested is None or row["id"] in requested):
+                    tags = row["taxonomy"]
+                    item["snapshot"] = {
+                        "scenario": report["spec"]["route_path"].split("/")[-2],
+                        "lateral": row["reviewed_tags"].get("lateral")
+                        or tags.get("surrounding", {}).get("lateral"),
+                        "longitudinal": tags.get("surrounding", {}).get("longitudinal"),
+                        "scenario_family": tags.get("scenario_family"),
+                        "weather": tags.get("environment", {}).get("weather"),
+                        "lighting": tags.get("environment", {}).get("lighting"),
+                        "town": report["spec"]["town"],
+                        "camera_hz": report["spec"]
+                        .get("sensors", {})
+                        .get("camera_hz", 4),
+                        "environment": tags.get("environment", {}).get("road_geometry")
+                        or report["spec"]["town"],
+                        "interaction": row["reviewed_tags"].get("interaction")
+                        or [entry["label"] for entry in tags.get("interaction", [])],
+                        "episode_quality": report["episode_status"],
+                        "scene_quality": row["status"],
+                        "physical": {
+                            key: value
+                            for key, value in tags.get("physical", {}).items()
+                            if isinstance(value, (int, float))
+                        },
+                        "future": tags.get("future", {}).get(
+                            "trajectory_forward_right_m", []
+                        )[::4],
+                        "events": [
+                            event
+                            for event in report.get("behavior_events", [])
+                            if event["start_us"] <= row["anchor_us"] <= event["end_us"]
+                        ],
+                        "review_revision": row["review"]["revision"],
+                    }
                     included.append(item)
                 else:
                     excluded.append(
@@ -340,14 +450,36 @@ class Repository:
         return source, included, excluded
 
     def publish(
-        self, splits, revision, reviewer, reason, purpose="research", optional_ids=None
+        self,
+        splits,
+        revision,
+        reviewer,
+        reason,
+        purpose="research",
+        optional_ids=None,
+        expected_selection=None,
     ):
         with self.publication_lock():
             return self._publish(
-                splits, revision, reviewer, reason, purpose, optional_ids
+                splits,
+                revision,
+                reviewer,
+                reason,
+                purpose,
+                optional_ids,
+                expected_selection,
             )
 
-    def _publish(self, splits, revision, reviewer, reason, purpose, optional_ids):
+    def _publish(
+        self,
+        splits,
+        revision,
+        reviewer,
+        reason,
+        purpose,
+        optional_ids,
+        expected_selection,
+    ):
         if (
             purpose not in ("research", "verification")
             or not reviewer.strip()
@@ -361,6 +493,13 @@ class Repository:
             sources, included, excluded = self.selection(
                 db, splits, purpose, optional_ids
             )
+            if (
+                expected_selection is not None
+                and expected_selection != selection_digest(sources, included, excluded)
+            ):
+                raise ValueError(
+                    "Preview selection changed. Refresh the preview and retry."
+                )
             versions = confined(
                 self.root, "datasets" if purpose == "research" else "verification"
             )
@@ -375,6 +514,12 @@ class Repository:
                     default=0,
                 )
                 + 1
+            )
+            registered = db.execute(
+                "SELECT version FROM publications WHERE purpose=?", (purpose,)
+            )
+            next_id = max(
+                [next_id, *(int(row["version"][1:]) + 1 for row in registered)]
             )
             version = f"v{next_id:04d}"
             draft = versions / f".{version}.{uuid4().hex}"
@@ -392,9 +537,11 @@ class Repository:
                 if not destination.exists():
                     archived = archive / f".{digest}.{uuid4().hex}"
                     archived.write_bytes(raw_report)
+                    sync_path(archived)
                     archived.rename(destination)
                 elif sha256(destination) != digest:
                     raise ValueError("Archived quality report differs from its hash")
+            sync_path(archive)
             lists = {}
             for filename, rows in (
                 (
@@ -444,15 +591,131 @@ class Repository:
             )
             digest = sha256(draft / "manifest.json")
             write_json(draft / "manifest.sha256.json", {"sha256": digest})
+            for artifact in draft.iterdir():
+                sync_path(artifact)
+            sync_path(draft)
             final = versions / version
             draft.rename(final)
+            sync_path(versions)
+            sync_path(self.root)
             db.execute(
                 "INSERT INTO publications VALUES (?, ?, ?, ?, ?, ?)",
                 (purpose, version, digest, revision, reviewer, reason),
             )
+            if purpose == "research":
+                db.execute(
+                    "INSERT OR REPLACE INTO current_intent VALUES (1, ?, ?)",
+                    (version, digest),
+                )
+        pending = False
         if purpose == "research":
-            self._set_current(version, digest)
-        return {"version": version, "purpose": purpose, "sha256": digest, **summary}
+            try:
+                self._set_current(version, digest)
+            except (OSError, sqlite3.Error, ValueError):
+                pending = True
+        return {
+            "version": version,
+            "purpose": purpose,
+            "sha256": digest,
+            "current_pending": pending,
+            **summary,
+        }
+
+    def publication_health(self):
+        with self.publication_lock(), self.session() as db:
+            rows = [
+                dict(row)
+                for row in db.execute(
+                    "SELECT * FROM publications ORDER BY purpose, version DESC"
+                )
+            ]
+            pending_row = db.execute(
+                "SELECT version, sha256 FROM current_intent WHERE slot=1"
+            ).fetchone()
+            pending = dict(pending_row) if pending_row else None
+            issues = []
+            for purpose, directory in (
+                ("research", "datasets"),
+                ("verification", "verification"),
+            ):
+                base = confined(self.root, directory)
+                registered = {
+                    row["version"]: row for row in rows if row["purpose"] == purpose
+                }
+                for path in base.glob("*"):
+                    if (
+                        VERSION.fullmatch(path.name) and path.name not in registered
+                    ) or re.fullmatch(r"\.v[0-9]{4,}\.[a-f0-9]{32}", path.name):
+                        issues.append(
+                            {
+                                "kind": "unfinished_publication",
+                                "purpose": purpose,
+                                "version": path.name,
+                            }
+                        )
+                for version, row in registered.items():
+                    row["available"], row["training_ready"] = False, False
+                    try:
+                        path = confined(base, version, "manifest.json")
+                        if sha256(path) != row["sha256"]:
+                            raise ValueError("manifest checksum")
+                        manifest = read_json(path)
+                        for filename in (
+                            "train_scenes.jsonl",
+                            "validation_scenes.jsonl",
+                            "excluded_scenes.jsonl",
+                        ):
+                            if (
+                                sha256(confined(path.parent, filename))
+                                != manifest["lists"][filename]["sha256"]
+                            ):
+                                raise ValueError("scene list checksum")
+                        row["available"] = True
+                        row["training_ready"] = manifest["policy_sha256"] == sha256(
+                            POLICY
+                        ) and all(
+                            self.report(collection)[1] == source["quality_hash"]
+                            for collection, source in manifest["sources"].items()
+                        )
+                    except (OSError, KeyError, ValueError):
+                        issues.append(
+                            {
+                                "kind": "publication_unavailable"
+                                if not row["available"]
+                                else "quality_report_unavailable",
+                                "purpose": purpose,
+                                "version": version,
+                            }
+                        )
+            pointer = confined(self.root, "current.json")
+            current = None
+            if pointer.exists():
+                try:
+                    current = read_json(pointer)
+                    if not any(
+                        row["purpose"] == "research"
+                        and row["available"]
+                        and row["version"] == current["version"]
+                        and row["sha256"] == current["sha256"]
+                        for row in rows
+                    ):
+                        raise ValueError("unregistered current")
+                except (OSError, ValueError, KeyError, TypeError):
+                    issues.append({"kind": "current_unavailable"})
+                    current = None
+            if pending:
+                issues.append(
+                    {
+                        "kind": "current_pending",
+                        "purpose": "research",
+                        "version": pending["version"],
+                    }
+                )
+            elif not pointer.exists() and any(
+                row["purpose"] == "research" for row in rows
+            ):
+                issues.append({"kind": "current_unavailable"})
+            return {"versions": rows, "current": current, "issues": issues}
 
     def set_current(self, version, expected_hash):
         with self.publication_lock():
@@ -473,9 +736,34 @@ class Repository:
         path = confined(self.root, "datasets", version, "manifest.json")
         if sha256(path) != expected_hash:
             raise ValueError("Version hash mismatch")
+        manifest = read_json(path)
+        if manifest["policy_sha256"] != sha256(POLICY) or any(
+            self.report(collection)[1] != source["quality_hash"]
+            for collection, source in manifest["sources"].items()
+        ):
+            raise ValueError("Version requires review under the current quality policy")
+        for name in (
+            "train_scenes.jsonl",
+            "validation_scenes.jsonl",
+            "excluded_scenes.jsonl",
+        ):
+            if sha256(confined(path.parent, name)) != manifest["lists"][name]["sha256"]:
+                raise ValueError("Version scene list hash mismatch")
+        with self.session(write=True) as db:
+            db.execute(
+                "INSERT OR REPLACE INTO current_intent VALUES (1, ?, ?)",
+                (version, expected_hash),
+            )
         draft = self.root / f".current.{uuid4().hex}.json"
-        write_json(draft, {"version": version, "sha256": expected_hash})
-        os.replace(draft, confined(self.root, "current.json"))
+        try:
+            write_json(draft, {"version": version, "sha256": expected_hash})
+            sync_path(draft)
+            os.replace(draft, confined(self.root, "current.json"))
+            sync_path(self.root)
+        finally:
+            draft.unlink(missing_ok=True)
+        with self.session(write=True) as db:
+            db.execute("DELETE FROM current_intent WHERE slot=1")
 
 
 def main():
@@ -483,8 +771,12 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--verification", nargs="+", metavar="COLLECTION")
     parser.add_argument("--reason", default="")
+    parser.add_argument("--audit-publications", action="store_true")
     args = parser.parse_args()
     repo = Repository(args.root)
+    if args.audit_publications:
+        print(json.dumps(repo.publication_health(), ensure_ascii=False, indent=2))
+        return
     if not args.verification:
         print("\n".join(repo.reports()))
         return

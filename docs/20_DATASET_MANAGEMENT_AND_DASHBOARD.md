@@ -12,4 +12,8 @@
 | Scene explorer | 동일 Anchor의 6대 카메라, GT, 공식 입력·정답, 실제 궤적, 타임라인 및 View·Anchor·시간 범위 제외 |
 | Dataset versions | Split과 Scene 목록 검토, 포함 수량과 제외 사유 확인, 버전 발행 및 현재 연구용 버전 선택 |
 
-서버는 loopback에 바인딩한다. 기존 SSH 포트 포워딩과 작업공간의 권한이 제한된 접근 토큰을 사용한다. 테스트는 별도 데이터 루트와 verification namespace에서 실행했다. [실행 방법](../Data/README.md) · [실측 요약](22_PHASE5_END_TO_END_VERIFICATION.md)
+학습 서버는 loopback에 바인딩한다. 브라우저는 HTTPS 게이트웨이를 통해 접속하고 발급한 ID와 비밀번호로 로그인한다. 테스트는 별도 데이터 루트와 verification namespace에서 실행했다. [실행 방법](../Data/README.md) · [실측 요약](22_PHASE5_END_TO_END_VERIFICATION.md)
+
+## Phase 5.1 화면과 발행 상태
+
+메뉴, 도움말, 자동 판정과 입력 폼은 한국어로 제공한다. 재생과 편집은 동일한 화면 식별자 및 품질 보고서 해시를 사용한다. `Data/store.py Collected_Data --audit-publications`로 등록되지 않은 폴더, 손상 목록 및 current 포인터 갱신 대기를 확인한다. [연구자 사용법과 실제 화면](23_PHASE5_REFINEMENT_AND_RESEARCHER_GUIDE.md)

@@ -1,0 +1,374 @@
+{
+  "phase": "5.1",
+  "policy": "phase5.1-r1",
+  "date": "2026-12-01",
+  "production": {
+    "collections": 9,
+    "anchors": 1285,
+    "views": 1951,
+    "research_publications": 0,
+    "verified_camera_observations_total": 46824,
+    "instance_actor_pixel_comparisons": 9155,
+    "instance_actor_pixel_mismatches": 0,
+    "episode_counts": {
+      "PASS": 1,
+      "REVIEW": 6,
+      "FAIL": 1,
+      "NOT TESTED": 1
+    },
+    "old_view_counts": {
+      "PASS": 1863,
+      "NOT TESTED": 88
+    },
+    "view_counts": {
+      "PASS": 1232,
+      "REVIEW": 631,
+      "NOT TESTED": 88
+    }
+  },
+  "weather_variation": {
+    "id": "44707bbe7e3243b1a9f7465f77000de1",
+    "scope": "verification",
+    "original_precipitation": 40,
+    "executed_precipitation": 65,
+    "observed_precipitation": 65,
+    "observed_world_ticks": 98,
+    "view_counts": {
+      "PASS": 12,
+      "NOT TESTED": 8
+    }
+  },
+  "learning": {
+    "purpose": "verification",
+    "version": "v0001",
+    "slurm_job": 3388,
+    "gpu_type": "RTX A5000",
+    "gpus": 3,
+    "precision": "bf16-mixed",
+    "local_batch": 2,
+    "workers_per_rank": 2,
+    "optimizer_steps": 2,
+    "manifest_sha256": "e9cefbf5ae4c12615fe1e3f794f54e8d761bb3091b86a01ced649944d684bb02",
+    "train_views": 16,
+    "validation_views": 58,
+    "excluded_views": 31,
+    "recorded_samples": 12,
+    "recorded_samples_outside_train_split": 0,
+    "global_gradient_norm": 11.4501314163208,
+    "strict_reload": true,
+    "checkpoint_sha256": "f1f07116a2b0b6813a7ef792693fb59531abf57ee07370e92f535c6f778148dd"
+  },
+  "phase4_cpu_regression": {
+    "log_count": 9,
+    "eligible_official_scenes": 842
+  },
+  "carla_regression": [
+    {
+      "route": 27529,
+      "official_status": "Failed - Agent got blocked",
+      "completion_pct": 28.67,
+      "scenario_seconds": 65.1,
+      "wall_seconds": 196.224,
+      "blocking": true
+    },
+    {
+      "route": 25975,
+      "official_status": "Completed",
+      "completion_pct": 100,
+      "scenario_seconds": 51.8,
+      "wall_seconds": 138.148,
+      "blocking": false
+    }
+  ],
+  "collection_checks": [
+    {
+      "collection_id": "40203cdb2a9646b6b7700c992c17b296",
+      "town": "Town12",
+      "seed": 1,
+      "anchors": 213,
+      "original_episode_status": "REVIEW",
+      "episode_status": "REVIEW",
+      "original_view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 205
+      },
+      "view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 200,
+        "REVIEW": 5
+      },
+      "validated_normal_camera_observations": 5112,
+      "instance_actor_pixel_comparisons": 2222,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 7.899249546187034e-08,
+      "soft_review_intervals": 3,
+      "measured_scenario_behavior_events": {
+        "Lead Vehicle Braking": 1
+      },
+      "lateral_view_counts": {
+        "Straight": 193,
+        "Stationary": 20
+      }
+    },
+    {
+      "collection_id": "44707bbe7e3243b1a9f7465f77000de1",
+      "town": "Town01",
+      "seed": 0,
+      "anchors": 20,
+      "original_episode_status": null,
+      "episode_status": "REVIEW",
+      "original_view_counts": null,
+      "view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 12
+      },
+      "validated_normal_camera_observations": 480,
+      "instance_actor_pixel_comparisons": 100,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 3.252376010616459e-08,
+      "soft_review_intervals": 0,
+      "measured_scenario_behavior_events": {},
+      "lateral_view_counts": {
+        "Straight": 20
+      }
+    },
+    {
+      "collection_id": "5515e4f5ffb145cfab57721e7ffdb37b",
+      "town": "Town13",
+      "seed": 0,
+      "anchors": 63,
+      "original_episode_status": "NOT TESTED",
+      "episode_status": "NOT TESTED",
+      "original_view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 55
+      },
+      "view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 55
+      },
+      "validated_normal_camera_observations": 1512,
+      "instance_actor_pixel_comparisons": 469,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 4.22469428852185e-08,
+      "soft_review_intervals": 0,
+      "measured_scenario_behavior_events": {},
+      "lateral_view_counts": {
+        "Straight": 43,
+        "Curve Following": 4,
+        "Right Turn": 15,
+        "Unknown / Ambiguous": 1
+      }
+    },
+    {
+      "collection_id": "735667efe5064fa581f92eb5819e3e2b",
+      "town": "Town10HD",
+      "seed": 0,
+      "anchors": 67,
+      "original_episode_status": "REVIEW",
+      "episode_status": "REVIEW",
+      "original_view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 59
+      },
+      "view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 53,
+        "REVIEW": 6
+      },
+      "validated_normal_camera_observations": 1608,
+      "instance_actor_pixel_comparisons": 1268,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 8.236209094546714e-08,
+      "soft_review_intervals": 3,
+      "measured_scenario_behavior_events": {
+        "Obstacle Avoidance": 1
+      },
+      "lateral_view_counts": {
+        "Straight": 13,
+        "Curve Following": 48,
+        "Lane Change Left": 4,
+        "Unknown / Ambiguous": 2
+      }
+    },
+    {
+      "collection_id": "87c3df5c2c344de5b08683f76eae798d",
+      "town": "Town02",
+      "seed": 0,
+      "anchors": 649,
+      "original_episode_status": "FAIL",
+      "episode_status": "FAIL",
+      "original_view_counts": {
+        "NOT TESTED": 16,
+        "PASS": 1282
+      },
+      "view_counts": {
+        "NOT TESTED": 16,
+        "PASS": 682,
+        "REVIEW": 600
+      },
+      "validated_normal_camera_observations": 15576,
+      "instance_actor_pixel_comparisons": 1,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 5.9978432807682905e-09,
+      "soft_review_intervals": 4,
+      "measured_scenario_behavior_events": {},
+      "lateral_view_counts": {
+        "Straight": 166,
+        "Stationary": 1132
+      }
+    },
+    {
+      "collection_id": "9d330f90eb2c43728d99c90e69496c29",
+      "town": "Town12",
+      "seed": 0,
+      "anchors": 129,
+      "original_episode_status": "REVIEW",
+      "episode_status": "REVIEW",
+      "original_view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 121
+      },
+      "view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 113,
+        "REVIEW": 8
+      },
+      "validated_normal_camera_observations": 3096,
+      "instance_actor_pixel_comparisons": 3188,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 7.230955599015435e-08,
+      "soft_review_intervals": 4,
+      "measured_scenario_behavior_events": {
+        "Yield to Pedestrian": 1
+      },
+      "lateral_view_counts": {
+        "Straight": 86,
+        "Stationary": 24,
+        "Curve Following": 6,
+        "Left Turn": 12,
+        "Unknown / Ambiguous": 1
+      }
+    },
+    {
+      "collection_id": "b029675df66241e8be7e25fb0e649b2a",
+      "town": "Town04",
+      "seed": 0,
+      "anchors": 56,
+      "original_episode_status": "REVIEW",
+      "episode_status": "REVIEW",
+      "original_view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 48
+      },
+      "view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 41,
+        "REVIEW": 7
+      },
+      "validated_normal_camera_observations": 1344,
+      "instance_actor_pixel_comparisons": 476,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 1.13256998417757e-07,
+      "soft_review_intervals": 3,
+      "measured_scenario_behavior_events": {
+        "Left Turn": 1
+      },
+      "lateral_view_counts": {
+        "Straight": 31,
+        "Stationary": 11,
+        "Curve Following": 3,
+        "Left Turn": 11
+      }
+    },
+    {
+      "collection_id": "ef5137e30b5b4cc1862ff1917a83bfac",
+      "town": "Town01",
+      "seed": 1,
+      "anchors": 17,
+      "original_episode_status": "PASS",
+      "episode_status": "PASS",
+      "original_view_counts": {
+        "NOT TESTED": 16,
+        "PASS": 18
+      },
+      "view_counts": {
+        "NOT TESTED": 16,
+        "PASS": 18
+      },
+      "validated_normal_camera_observations": 408,
+      "instance_actor_pixel_comparisons": 85,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 1.672969429587291e-08,
+      "soft_review_intervals": 0,
+      "measured_scenario_behavior_events": {},
+      "lateral_view_counts": {
+        "Straight": 34
+      }
+    },
+    {
+      "collection_id": "f2c988067647416885e1d266c81e32bd",
+      "town": "Town01",
+      "seed": 0,
+      "anchors": 20,
+      "original_episode_status": "REVIEW",
+      "episode_status": "REVIEW",
+      "original_view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 12
+      },
+      "view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 12
+      },
+      "validated_normal_camera_observations": 480,
+      "instance_actor_pixel_comparisons": 100,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 3.252376010616459e-08,
+      "soft_review_intervals": 0,
+      "measured_scenario_behavior_events": {},
+      "lateral_view_counts": {
+        "Straight": 20
+      }
+    },
+    {
+      "collection_id": "fe9ee61552b142f6a9c31014b4b4bc29",
+      "town": "Town10HD",
+      "seed": 2,
+      "anchors": 71,
+      "original_episode_status": "REVIEW",
+      "episode_status": "REVIEW",
+      "original_view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 63
+      },
+      "view_counts": {
+        "NOT TESTED": 8,
+        "PASS": 58,
+        "REVIEW": 5
+      },
+      "validated_normal_camera_observations": 1704,
+      "instance_actor_pixel_comparisons": 1346,
+      "instance_actor_pixel_mismatches": 0,
+      "max_independent_future_position_error_m": 7.636202901666911e-08,
+      "soft_review_intervals": 4,
+      "measured_scenario_behavior_events": {
+        "Obstacle Avoidance": 1
+      },
+      "lateral_view_counts": {
+        "Straight": 18,
+        "Curve Following": 48,
+        "Lane Change Left": 4,
+        "Unknown / Ambiguous": 1
+      }
+    }
+  ],
+  "carla_control": {
+    "route": 27529,
+    "checkpoint_sha256": "4f5ed1b944edecbf6e09ef8c429f3ca0a3ac6a0a469d9ff5072a36afa5fa612c",
+    "official_status": "Completed",
+    "completion_pct": 100,
+    "scenario_seconds": 63.3,
+    "wall_seconds": 170.184
+  }
+}

@@ -1,9 +1,95 @@
 """Label observed ego motion and measured interactions over timestamp windows."""
 
 import numpy as np
+from py123d.datatypes.map_objects.map_layer_types import MapLayer
+from py123d.geometry import Point2D
+from shapely.geometry import Point
 
 
-def maneuver(rows, metadata, params):
+def events(scenario, ticks):
+    """Only emit scenario-level behaviors with both observed interaction and resolution."""
+    behavior = {
+        "ConstructionObstacle": "Obstacle Avoidance",
+        "ParkedObstacle": "Obstacle Avoidance",
+        "Accident": "Obstacle Avoidance",
+        "PedestrianCrossing": "Yield to Pedestrian",
+        "DynamicObjectCrossing": "Yield to Pedestrian",
+        "HardBreakRoute": "Lead Vehicle Braking",
+        "SignalizedJunctionRightTurn": "Right Turn",
+        "SignalizedJunctionLeftTurn": "Left Turn",
+        "NonSignalizedJunctionLeftTurn": "Left Turn",
+    }
+    by_name = {}
+    for row in scenario.get("events", []):
+        if row.get("name"):
+            by_name.setdefault(row["name"], {})[row["state"]] = row
+    result = []
+    for name, states in by_name.items():
+        observed, resolved = states.get("INTERACTION_OBSERVED"), states.get("RESOLVED")
+        label = behavior.get(states.get("DEFINED", {}).get("scenario"))
+        if observed and resolved and label:
+            result.append(
+                {
+                    "label": label,
+                    "name": name,
+                    "start_us": observed["time_us"],
+                    "end_us": resolved["time_us"],
+                    "actor_ids": observed.get("actor_ids", []),
+                    "evidence": "ScenarioRunner + CARLA ego/actor observation",
+                }
+            )
+    stop, settled = None, None
+    moving = False
+    for timestamp, row in sorted(ticks.items()):
+        speed = np.linalg.norm(row["ego"]["velocity"][:2])
+        if speed < 0.25 and moving:
+            if stop is None:
+                stop = timestamp
+            if timestamp - stop >= 500_000:
+                settled = stop
+        else:
+            stop = None
+        if speed > 1:
+            if settled is not None:
+                result.append(
+                    {
+                        "label": "Stop and Go",
+                        "start_us": settled,
+                        "end_us": timestamp,
+                        "actor_ids": [],
+                        "evidence": "Measured ego stop and restart",
+                    }
+                )
+            settled, moving = None, True
+    return sorted(result, key=lambda row: row["start_us"])
+
+
+def match_lane(map_api, row):
+    """Find the lane containing the ego center with a compatible heading and height."""
+    x, y, z = row["ego"]["position"]
+    yaw = np.deg2rad(-row["ego"]["yaw"])
+    heading = np.array([np.cos(yaw), np.sin(yaw)])
+    point = Point(x, -y)
+    lanes = map_api.get_layer_objects_in_radius(Point2D(x=x, y=-y), 15.0, MapLayer.LANE)
+    matches = []
+    for lane in lanes:
+        line = lane.centerline.linestring
+        distance = line.project(point)
+        midpoint = line.interpolate(distance)
+        if midpoint.has_z and abs(midpoint.z - z) > 3:
+            continue
+        if not lane.shapely_polygon.buffer(0.25).covers(point):
+            continue
+        before = line.interpolate(max(0, distance - 0.5))
+        after = line.interpolate(min(line.length, distance + 0.5))
+        delta = np.array([after.x - before.x, after.y - before.y])
+        norm = np.linalg.norm(delta)
+        if norm and delta @ heading / norm >= 0.65:
+            matches.append((line.distance(point), lane))
+    return min(matches, key=lambda item: item[0])[1] if matches else None
+
+
+def maneuver(rows, metadata, params, find_lane=None):
     if len(rows) < 3:
         return {
             "lateral": "Unknown / Ambiguous",
@@ -32,6 +118,31 @@ def maneuver(rows, metadata, params):
     delta = float(speeds[-1] - speeds[0])
     stop = params["stop_speed_mps"]
     speed_change = params["minimum_speed_change_mps"]
+    topology = None
+    lane_transition = (
+        not junction
+        and road_start == road_end
+        and lane_start
+        and lane_end
+        and lane_start != lane_end
+        and lane_start * lane_end > 0
+        and width > 0
+        and width * 0.65 <= moved <= width * 1.6
+        and abs(yaw) < params["turn_degrees"]
+        and lanes.count(lanes[-1]) >= 3
+    )
+    if lane_transition and find_lane:
+        start, end = find_lane(rows[0]), find_lane(rows[-1])
+        maintained = find_lane(rows[-3])
+        if start is not None and end is not None and maintained is not None:
+            adjacent = start.right_lane_id if side == "Right" else start.left_lane_id
+            topology = {
+                "start": start.object_id,
+                "end": end.object_id,
+                "side": side,
+                "adjacent": adjacent == end.object_id != start.object_id,
+                "maintained": end.object_id == maintained.object_id,
+            }
     if np.median(forward) < -stop:
         lateral, longitudinal = "Reverse", "Reverse"
     else:
@@ -39,19 +150,12 @@ def maneuver(rows, metadata, params):
             lateral = "Stationary"
         elif junction and turning and abs(yaw) >= params["turn_degrees"]:
             lateral = "Right Turn" if yaw > 0 else "Left Turn"
-        elif (
-            not junction
-            and road_start == road_end
-            and lane_start
-            and lane_end
-            and lane_start * lane_end > 0
-            and abs(lane_start - lane_end) == 1
-            and width > 0
-            and width * 0.65 <= moved <= width * 1.6
-            and abs(yaw) < params["turn_degrees"]
-            and lanes.count(lanes[-1]) >= 3
-        ):
-            lateral = f"Lane Change {side}"
+        elif lane_transition:
+            lateral = (
+                f"Lane Change {side}"
+                if topology and topology["adjacent"] and topology["maintained"]
+                else "Unknown / Ambiguous"
+            )
         elif turning and abs(yaw) >= params["curve_degrees"]:
             lateral = "Curve Following"
         elif (
@@ -82,6 +186,7 @@ def maneuver(rows, metadata, params):
             "speed_change_mps": delta,
             "lanes": [list(lanes[0]), list(lanes[-1])],
             "junction": junction,
+            "map_topology": topology,
         },
         "trajectory_forward_right_m": local.tolist(),
     }
@@ -95,7 +200,7 @@ def finite(value):
     )
 
 
-def classify(anchor, view, ticks, metadata, scenario, policy):
+def classify(anchor, view, ticks, metadata, scenario, policy, find_lane=None):
     params = policy["maneuver"]
     if anchor not in ticks or anchor not in metadata:
         return {"version": policy["taxonomy_version"], "status": "NOT TESTED"}
@@ -108,6 +213,7 @@ def classify(anchor, view, ticks, metadata, scenario, policy):
             [ticks[t] for t in selected],
             [metadata.get(t, {}) for t in selected],
             params,
+            find_lane,
         )
 
     surrounding = window(anchor - params["window_us"], anchor + params["window_us"])

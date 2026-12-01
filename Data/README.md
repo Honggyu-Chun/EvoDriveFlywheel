@@ -20,12 +20,13 @@ TFv6/.venv/bin/python Data/raw.py "Collected_Data/.incoming/$collection" Collect
 TFv6/.venv/bin/python Data/quality.py "Collected_Data/raw/$collection" "Collected_Data/quality_reports/$collection.json"
 ```
 
-대시보드의 기본 포트는 `8765`다. 기존 SSH 연결을 통해 포트 포워딩하고 서버의 `Collected_Data/reviews/access` 토큰으로 접속한다. 서버를 시작할 때는 해당 파일을 권한 `0600`으로 유지하고 `--reviewer`에 실제 검수자 식별자를 지정한다.
+대시보드는 학습 서버의 loopback 포트 `8765`에서 실행한다. 브라우저에서는 HTTPS 주소를 열고 발급한 ID와 비밀번호로 로그인한다. 비밀번호 해시와 세션 서명 키를 담은 파일은 접근 권한 `0600`으로 생성한다. `--reviewer`에 실제 검수자 식별자를 지정한다.
 
 ```bash
 source TFv6/tools/phase4_env.sh
+TFv6/.venv/bin/python Data/auth.py Collected_Data/reviews/login.json "$reviewer"
 TFv6/.venv/bin/python Data/dashboard.py --root Collected_Data \
-  --token-file Collected_Data/reviews/access --reviewer "$reviewer" --port 8765
+  --credentials Collected_Data/reviews/login.json --reviewer "$reviewer" --port 8765
 ```
 
 연구용 학습은 버전과 해시를 명시해 Slurm에 제출한다.

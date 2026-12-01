@@ -142,6 +142,7 @@ def install(path):
                     "position": xyz(trans.location),
                     "yaw": trans.rotation.yaw,
                     "velocity": xyz(ego.get_velocity()),
+                    "acceleration": xyz(ego.get_acceleration()),
                     "road_id": waypoint.road_id,
                     "lane_id": waypoint.lane_id,
                     "junction": waypoint.is_junction,

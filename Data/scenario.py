@@ -210,6 +210,13 @@ def inspect(spec, ticks, meta, result):
             "reason": "Observed startup weather disagrees with the official parser",
             "events": [],
         }
+    if (spec.get("variation") or {}).get("precipitation") is not None:
+        rain = float(spec["variation"]["precipitation"])
+        if any(abs(row["weather"]["precipitation"] - rain) > 0.05 for row in ticks):
+            return "FAIL", {
+                "reason": "Observed precipitation deviates from the controlled route override",
+                "events": [],
+            }
     configured = [ElementTree.fromstring(xml) for xml in spec["scenarios"]]
     events = []
     if not configured:
