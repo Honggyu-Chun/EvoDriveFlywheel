@@ -45,10 +45,14 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def build_config(args, names, out, weights=INITIAL):
+def build_config(
+    args, names, out, weights=INITIAL, *, data_root=DATA, config_file=None
+):
     config = load_lead_config(
-        loaded_config=yaml.safe_load(weights.with_name("config.yaml").read_text()),
-        dataset_expert_config=yaml.safe_load((DATA / "config.yaml").read_text()),
+        loaded_config=yaml.safe_load(
+            (config_file or weights.with_name("config.yaml")).read_text()
+        ),
+        dataset_expert_config=yaml.safe_load((data_root / "config.yaml").read_text()),
         raise_on_unknown_key=False,
     )
     config.apply_overrides(
@@ -87,7 +91,7 @@ def build_config(args, names, out, weights=INITIAL):
                 },
                 "num_assigned_cpu_cores": 1,
                 "data": {
-                    "py123d_data_root": str(DATA),
+                    "py123d_data_root": str(data_root),
                     "py123d_split": "normal_view",
                     "py123d_log_names": names,
                     "max_num_scenes": args.samples,
@@ -112,7 +116,7 @@ def build_config(args, names, out, weights=INITIAL):
     return config
 
 
-def load_identical_model(config, weights, trained=False):
+def load_identical_model(config, weights, trained=False, module_type=None):
     # Every tensor is restored strictly below. Skip the transient ImageNet
     # initialization used when constructing the stock model from scratch.
     create_model = timm.create_model
@@ -124,9 +128,11 @@ def load_identical_model(config, weights, trained=False):
             kwargs["pretrained"] = False
         return create_model(name, *args, **kwargs)
 
+    if trained and module_type is None:
+        module_type = MeasuredLEAD
     with patch.object(timm, "create_model", side_effect=constructor):
-        result = MeasuredLEAD(config) if trained else build_policy(config)
-    model = result._raw_model if trained else result
+        result = module_type(config) if module_type else build_policy(config)
+    model = result._raw_model if module_type else result
     state = torch.load(weights, map_location="cpu", weights_only=True)
     model.load_state_dict(state, strict=True)
     assert sum(p.numel() for p in model.parameters()) == 64_044_368

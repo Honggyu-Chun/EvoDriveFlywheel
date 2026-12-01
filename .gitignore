@@ -10,3 +10,5 @@
 /CARLA/runs/
 /CARLA/data/
 /CARLA/tools/**/__pycache__/
+/Collected_Data/
+/Data/**/__pycache__/

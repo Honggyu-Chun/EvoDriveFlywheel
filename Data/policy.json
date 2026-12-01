@@ -1,0 +1,23 @@
+{
+  "quality_version": "phase5.2",
+  "taxonomy_version": "phase5.2",
+  "scenario_families": {
+    "Accident": "Static Obstacle",
+    "ConstructionObstacle": "Static Obstacle",
+    "ParkedObstacle": "Static Obstacle",
+    "PedestrianCrossing": "Dynamic Obstacle",
+    "DynamicObjectCrossing": "Dynamic Obstacle",
+    "SignalizedJunctionRightTurn": "Intersection",
+    "SignalizedJunctionLeftTurn": "Intersection",
+    "NonSignalizedJunctionLeftTurn": "Intersection",
+    "HardBreakRoute": "Vehicle Interaction"
+  },
+  "maneuver": {
+    "window_us": 1000000,
+    "stop_speed_mps": 0.25,
+    "minimum_speed_change_mps": 0.5,
+    "turn_degrees": 20,
+    "curve_degrees": 5,
+    "minimum_turn_distance_m": 3.0
+  }
+}

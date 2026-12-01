@@ -1,0 +1,1084 @@
+{
+  "collections": [
+    {
+      "route": "HardBreakRoute/1902_0.xml",
+      "town": "Town12",
+      "seed": 1,
+      "collection_id": "40203cdb2a9646b6b7700c992c17b296",
+      "raw_manifest_sha256": "c51cbcb4e76ed1c81df60a2abacd9165f3f389cf296a7d07aea5f6b2b02455d3",
+      "raw_bytes": 305819238,
+      "episode_status": "REVIEW",
+      "camera_anchors": 213,
+      "view_counts": {
+        "normal_view": 213
+      },
+      "view_status_counts": {
+        "NOT TESTED": 8,
+        "PASS": 205
+      },
+      "lateral_counts": {
+        "Straight": 193,
+        "Stationary": 20
+      },
+      "structural_view_exclusions": 8,
+      "integrity": {
+        "checked_boxes": 32634,
+        "decoded_images": 5112,
+        "traffic_light_lanes_matched": 0
+      },
+      "scenario_status": "PASS",
+      "scenario_observation": {
+        "configured": [
+          "HardBreakRoute"
+        ],
+        "events": [
+          {
+            "frame": 30110,
+            "name": "HardBreakRoute_5",
+            "scenario": "HardBreakRoute",
+            "state": "DEFINED",
+            "time_us": 0
+          },
+          {
+            "blackboard": "ScenarioRouteNumber0",
+            "frame": 30498,
+            "name": "HardBreakRoute_5",
+            "state": "TRIGGERED",
+            "time_us": 19400000
+          },
+          {
+            "actor_ids": [
+              13481
+            ],
+            "approach_speed_mps": 8.021166761755472,
+            "frame": 30513,
+            "lead_speed_mps": 0.00022834243085018997,
+            "longitudinal_separation_m": 16.2251658009374,
+            "name": "HardBreakRoute_5",
+            "state": "INTERACTION_OBSERVED",
+            "time_us": 20150000
+          },
+          {
+            "frame": 30720,
+            "name": "HardBreakRoute_5",
+            "state": "RESOLVED",
+            "time_us": 30500000
+          },
+          {
+            "frame": 31171,
+            "state": "COMPLETED",
+            "time_us": 53050000
+          }
+        ],
+        "observed": [
+          "HardBreakRoute"
+        ],
+        "observed_weather": {
+          "cloudiness": 5.0,
+          "fog_density": 2.0,
+          "precipitation": 0.0,
+          "sun_altitude_angle": 45.0,
+          "wetness": 0.0
+        },
+        "reason": "HardBreakRoute_5: Affected same-lane lead decelerated to a stop, ego slowed with positive separation, and both resumed"
+      },
+      "expert": {
+        "accel_max_mps2": 12.517280532511137,
+        "accel_min_mps2": -26.98950360752864,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 666.4212105666574,
+        "official_status": "Completed",
+        "scores": {
+          "score_composed": 87.586,
+          "score_penalty": 0.87586,
+          "score_route": 100
+        },
+        "simulation_seconds": 53.1,
+        "speed_max_mps": 8.826707410901728,
+        "wall_seconds": 185.589,
+        "warnings": {
+          "min_speed_infractions": [
+            "Average speed is 58.62% of the surrounding traffic's one"
+          ]
+        }
+      },
+      "min_observed_footprint_clearance_m": 0.055655206631380176,
+      "validator_wall_seconds": 13.218215421773493,
+      "label_stage_wall_seconds": 8.821540718898177
+    },
+    {
+      "route": "HardBreakRoute/1645_0.xml",
+      "town": "Town13",
+      "seed": 0,
+      "collection_id": "5515e4f5ffb145cfab57721e7ffdb37b",
+      "raw_manifest_sha256": "b4ad3ab5cefeb29bb2614bc459c43e855c230227e6177ee6b250c6dc96c86353",
+      "raw_bytes": 335457294,
+      "episode_status": "NOT TESTED",
+      "camera_anchors": 63,
+      "view_counts": {
+        "normal_view": 63
+      },
+      "view_status_counts": {
+        "NOT TESTED": 8,
+        "PASS": 55
+      },
+      "lateral_counts": {
+        "Straight": 43,
+        "Curve Following": 4,
+        "Right Turn": 15,
+        "Unknown / Ambiguous": 1
+      },
+      "structural_view_exclusions": 8,
+      "integrity": {
+        "checked_boxes": 5745,
+        "decoded_images": 1512,
+        "traffic_light_lanes_matched": 0
+      },
+      "scenario_status": "NOT TESTED",
+      "scenario_observation": {
+        "configured": [
+          "HardBreakRoute"
+        ],
+        "events": [
+          {
+            "frame": 26636,
+            "name": "HardBreakRoute_5",
+            "scenario": "HardBreakRoute",
+            "state": "DEFINED",
+            "time_us": 0
+          },
+          {
+            "blackboard": "ScenarioRouteNumber0",
+            "frame": 26811,
+            "name": "HardBreakRoute_5",
+            "state": "TRIGGERED",
+            "time_us": 8750000
+          },
+          {
+            "frame": 26949,
+            "state": "COMPLETED",
+            "time_us": 15650000
+          }
+        ],
+        "observed": [
+          "HardBreakRoute"
+        ],
+        "observed_weather": {
+          "cloudiness": 5.0,
+          "fog_density": 2.0,
+          "precipitation": 0.0,
+          "sun_altitude_angle": 45.0,
+          "wetness": 0.0
+        },
+        "reason": "HardBreakRoute_5: No measured deceleration from an affected same-lane lead"
+      },
+      "expert": {
+        "accel_max_mps2": 15.89402548861461,
+        "accel_min_mps2": -11.167844073653743,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 242.21763313571643,
+        "official_status": "Perfect",
+        "scores": {
+          "score_composed": 100.0,
+          "score_penalty": 1.0,
+          "score_route": 100
+        },
+        "simulation_seconds": 15.7,
+        "speed_max_mps": 8.956766744825368,
+        "wall_seconds": 107.814,
+        "warnings": {}
+      },
+      "min_observed_footprint_clearance_m": 0.9143347837952583,
+      "validator_wall_seconds": 4.0766866179183125,
+      "label_stage_wall_seconds": 2.327365422155708
+    },
+    {
+      "route": "ConstructionObstacle/route_002014.xml",
+      "town": "Town10HD",
+      "seed": 0,
+      "collection_id": "735667efe5064fa581f92eb5819e3e2b",
+      "raw_manifest_sha256": "92709e1c787f7e57c633bb6b0c53c929c586adf40fde76e1118947063a3ef244",
+      "raw_bytes": 44435420,
+      "episode_status": "REVIEW",
+      "camera_anchors": 67,
+      "view_counts": {
+        "normal_view": 67
+      },
+      "view_status_counts": {
+        "NOT TESTED": 8,
+        "PASS": 59
+      },
+      "lateral_counts": {
+        "Straight": 13,
+        "Curve Following": 48,
+        "Lane Change Left": 4,
+        "Lane Change Right": 1,
+        "Unknown / Ambiguous": 1
+      },
+      "structural_view_exclusions": 8,
+      "integrity": {
+        "checked_boxes": 31383,
+        "decoded_images": 1608,
+        "traffic_light_lanes_matched": 31
+      },
+      "scenario_status": "PASS",
+      "scenario_observation": {
+        "configured": [
+          "ConstructionObstacle"
+        ],
+        "events": [
+          {
+            "frame": 25607,
+            "name": "ConstructionObstacle_0",
+            "scenario": "ConstructionObstacle",
+            "state": "DEFINED",
+            "time_us": 0
+          },
+          {
+            "actor_ids": [
+              482,
+              483,
+              484,
+              485,
+              486,
+              487,
+              488,
+              489,
+              490,
+              491
+            ],
+            "frame": 25607,
+            "name": "ConstructionObstacle_0",
+            "state": "SPAWNED",
+            "time_us": 0
+          },
+          {
+            "blackboard": "ScenarioRouteNumber0",
+            "frame": 25639,
+            "name": "ConstructionObstacle_0",
+            "state": "TRIGGERED",
+            "time_us": 1600000
+          },
+          {
+            "actor_ids": [
+              482,
+              483,
+              484,
+              485,
+              486,
+              487,
+              488,
+              489,
+              490,
+              491
+            ],
+            "frame": 25692,
+            "name": "ConstructionObstacle_0",
+            "state": "INTERACTION_OBSERVED",
+            "time_us": 4250000
+          },
+          {
+            "frame": 25786,
+            "name": "ConstructionObstacle_0",
+            "state": "RESOLVED",
+            "time_us": 8950000
+          },
+          {
+            "frame": 25939,
+            "state": "COMPLETED",
+            "time_us": 16600000
+          }
+        ],
+        "observed": [
+          "ConstructionObstacle"
+        ],
+        "observed_weather": {
+          "cloudiness": 20.0,
+          "fog_density": 2.0,
+          "precipitation": 0.0,
+          "sun_altitude_angle": 45.0,
+          "wetness": 0.0
+        },
+        "reason": "ConstructionObstacle_0: Scenario actor displaced original routing and ego returned to the route"
+      },
+      "expert": {
+        "accel_max_mps2": 13.472095613185555,
+        "accel_min_mps2": -26.73290346905958,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 669.805521557974,
+        "official_status": "Completed",
+        "scores": {
+          "score_composed": 98.32,
+          "score_penalty": 0.9832,
+          "score_route": 100
+        },
+        "simulation_seconds": 16.65,
+        "speed_max_mps": 9.262825924299289,
+        "wall_seconds": 62.098,
+        "warnings": {
+          "min_speed_infractions": [
+            "Average speed is 94.4% of the surrounding traffic's one"
+          ]
+        }
+      },
+      "min_observed_footprint_clearance_m": 0.0,
+      "validator_wall_seconds": 4.8334432961419225,
+      "label_stage_wall_seconds": 3.353701651096344
+    },
+    {
+      "route": "SignalizedJunctionRightTurn/route_002652.xml",
+      "town": "Town02",
+      "seed": 0,
+      "collection_id": "87c3df5c2c344de5b08683f76eae798d",
+      "raw_manifest_sha256": "b0768ec3ffc2cefa78ee0a699219f02df991d022ca4bb13d9a623ecd40e18dca",
+      "raw_bytes": 523097862,
+      "episode_status": "FAIL",
+      "camera_anchors": 649,
+      "view_counts": {
+        "normal_view": 649,
+        "perturbated_view": 649
+      },
+      "view_status_counts": {
+        "NOT TESTED": 16,
+        "PASS": 1282
+      },
+      "lateral_counts": {
+        "Straight": 166,
+        "Stationary": 1132
+      },
+      "structural_view_exclusions": 16,
+      "integrity": {
+        "checked_boxes": 106986,
+        "decoded_images": 15576,
+        "traffic_light_lanes_matched": 24
+      },
+      "scenario_status": "NOT TESTED",
+      "scenario_observation": {
+        "configured": [
+          "SignalizedJunctionRightTurn"
+        ],
+        "events": [
+          {
+            "frame": 22334,
+            "name": "SignalizedJunctionRightTurn_1",
+            "scenario": "SignalizedJunctionRightTurn",
+            "state": "DEFINED",
+            "time_us": 0
+          },
+          {
+            "blackboard": "ScenarioRouteNumber0",
+            "frame": 22334,
+            "name": "SignalizedJunctionRightTurn_1",
+            "state": "TRIGGERED",
+            "time_us": 0
+          }
+        ],
+        "observed": [
+          "SignalizedJunctionRightTurn"
+        ],
+        "observed_weather": {
+          "cloudiness": 10.0,
+          "fog_density": 10.0,
+          "precipitation": 0.0,
+          "sun_altitude_angle": 30.0,
+          "wetness": 0.0
+        },
+        "reason": "SignalizedJunctionRightTurn_1: No junction entry in measured ego topology"
+      },
+      "expert": {
+        "accel_max_mps2": 8.492980495834255,
+        "accel_min_mps2": -18.897983754608394,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 419.7110155966512,
+        "official_status": "Failed",
+        "scores": {
+          "score_composed": 3.44,
+          "score_penalty": 1.0,
+          "score_route": 3.44
+        },
+        "simulation_seconds": 162.1,
+        "speed_max_mps": 1.36991227203145,
+        "wall_seconds": 389.556,
+        "warnings": {}
+      },
+      "min_observed_footprint_clearance_m": 20.931506678440822,
+      "validator_wall_seconds": 76.12651123898104,
+      "label_stage_wall_seconds": 52.33991108695045
+    },
+    {
+      "route": "PedestrianCrossing/3251_0.xml",
+      "town": "Town12",
+      "seed": 0,
+      "collection_id": "9d330f90eb2c43728d99c90e69496c29",
+      "raw_manifest_sha256": "83ebcc7ea387b1e6f42126b711e99416222a0a335a34e858bc6df475c918e546",
+      "raw_bytes": 282007790,
+      "episode_status": "REVIEW",
+      "camera_anchors": 129,
+      "view_counts": {
+        "normal_view": 129
+      },
+      "view_status_counts": {
+        "NOT TESTED": 8,
+        "PASS": 121
+      },
+      "lateral_counts": {
+        "Straight": 86,
+        "Stationary": 24,
+        "Curve Following": 6,
+        "Left Turn": 12,
+        "Unknown / Ambiguous": 1
+      },
+      "structural_view_exclusions": 8,
+      "integrity": {
+        "checked_boxes": 19778,
+        "decoded_images": 3096,
+        "traffic_light_lanes_matched": 4
+      },
+      "scenario_status": "PASS",
+      "scenario_observation": {
+        "configured": [
+          "PedestrianCrossing"
+        ],
+        "events": [
+          {
+            "frame": 25968,
+            "name": "PedestrianCrossing_3",
+            "scenario": "PedestrianCrossing",
+            "state": "DEFINED",
+            "time_us": 0
+          },
+          {
+            "actor_ids": [
+              4212,
+              4214,
+              4216
+            ],
+            "frame": 25968,
+            "name": "PedestrianCrossing_3",
+            "state": "SPAWNED",
+            "time_us": 0
+          },
+          {
+            "blackboard": "ScenarioRouteNumber0",
+            "frame": 26054,
+            "name": "PedestrianCrossing_3",
+            "state": "TRIGGERED",
+            "time_us": 4300000
+          },
+          {
+            "actor_ids": [
+              4212
+            ],
+            "crossing_xy_m": [
+              -70.42367275113277,
+              3498.9987021651123
+            ],
+            "frame": 26098,
+            "name": "PedestrianCrossing_3",
+            "state": "INTERACTION_OBSERVED",
+            "target_speed_mps": 0.0,
+            "time_us": 6500000
+          },
+          {
+            "frame": 26500,
+            "name": "PedestrianCrossing_3",
+            "state": "RESOLVED",
+            "time_us": 26600000
+          },
+          {
+            "frame": 26613,
+            "state": "COMPLETED",
+            "time_us": 32250000
+          }
+        ],
+        "observed": [
+          "PedestrianCrossing"
+        ],
+        "observed_weather": {
+          "cloudiness": 5.0,
+          "fog_density": 2.0,
+          "precipitation": 0.0,
+          "sun_altitude_angle": 45.0,
+          "wetness": 0.0
+        },
+        "reason": "PedestrianCrossing_3: Measured ground-level paths intersect, Expert slowed for the same actor, and Ego progressed past the intersection"
+      },
+      "expert": {
+        "accel_max_mps2": 13.234311656831732,
+        "accel_min_mps2": -26.998799580161723,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 656.0700781327121,
+        "official_status": "Completed",
+        "scores": {
+          "score_composed": 80.803,
+          "score_penalty": 0.80803,
+          "score_route": 100
+        },
+        "simulation_seconds": 32.3,
+        "speed_max_mps": 8.632384134515451,
+        "wall_seconds": 196.337,
+        "warnings": {
+          "min_speed_infractions": [
+            "Average speed is 36.01% of the surrounding traffic's one"
+          ]
+        }
+      },
+      "min_observed_footprint_clearance_m": 0.5955188039110045,
+      "validator_wall_seconds": 8.104939994867891,
+      "label_stage_wall_seconds": 4.917089408729225
+    },
+    {
+      "route": "NonSignalizedJunctionLeftTurn/route_000931.xml",
+      "town": "Town04",
+      "seed": 0,
+      "collection_id": "b029675df66241e8be7e25fb0e649b2a",
+      "raw_manifest_sha256": "46b992a427e8c2dcb39c7987f88d224ee125fac6940f78eee61d844f66634e97",
+      "raw_bytes": 38299838,
+      "episode_status": "REVIEW",
+      "camera_anchors": 56,
+      "view_counts": {
+        "normal_view": 56
+      },
+      "view_status_counts": {
+        "NOT TESTED": 8,
+        "PASS": 48
+      },
+      "lateral_counts": {
+        "Straight": 31,
+        "Stationary": 11,
+        "Curve Following": 3,
+        "Left Turn": 11
+      },
+      "structural_view_exclusions": 8,
+      "integrity": {
+        "checked_boxes": 10707,
+        "decoded_images": 1344,
+        "traffic_light_lanes_matched": 40
+      },
+      "scenario_status": "PASS",
+      "scenario_observation": {
+        "configured": [
+          "NonSignalizedJunctionLeftTurn"
+        ],
+        "events": [
+          {
+            "frame": 27464,
+            "name": "NonSignalizedJunctionLeftTurn_1",
+            "scenario": "NonSignalizedJunctionLeftTurn",
+            "state": "DEFINED",
+            "time_us": 0
+          },
+          {
+            "blackboard": "ScenarioRouteNumber0",
+            "frame": 27464,
+            "name": "NonSignalizedJunctionLeftTurn_1",
+            "state": "TRIGGERED",
+            "time_us": 0
+          },
+          {
+            "frame": 27644,
+            "name": "NonSignalizedJunctionLeftTurn_1",
+            "state": "INTERACTION_OBSERVED",
+            "time_us": 9000000
+          },
+          {
+            "frame": 27683,
+            "name": "NonSignalizedJunctionLeftTurn_1",
+            "state": "RESOLVED",
+            "time_us": 10950000
+          },
+          {
+            "frame": 27741,
+            "state": "COMPLETED",
+            "time_us": 13850000
+          }
+        ],
+        "observed": [
+          "NonSignalizedJunctionLeftTurn"
+        ],
+        "observed_weather": {
+          "cloudiness": 10.0,
+          "fog_density": 40.0,
+          "precipitation": 0.0,
+          "sun_altitude_angle": 60.0,
+          "wetness": 30.0
+        },
+        "reason": "NonSignalizedJunctionLeftTurn_1: Observed junction entry and exit with signed heading change"
+      },
+      "expert": {
+        "accel_max_mps2": 11.606655440341296,
+        "accel_min_mps2": -23.965193050838945,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 519.8684712904187,
+        "official_status": "Completed",
+        "scores": {
+          "score_composed": 90.574,
+          "score_penalty": 0.90574,
+          "score_route": 100
+        },
+        "simulation_seconds": 13.9,
+        "speed_max_mps": 11.063104544826093,
+        "wall_seconds": 39.055,
+        "warnings": {
+          "min_speed_infractions": [
+            "Average speed is 68.58% of the surrounding traffic's one"
+          ]
+        }
+      },
+      "min_observed_footprint_clearance_m": 0.0,
+      "validator_wall_seconds": 3.4093956481665373,
+      "label_stage_wall_seconds": 2.283467770088464
+    },
+    {
+      "route": "noScenarios/short_route.xml",
+      "town": "Town01",
+      "seed": 1,
+      "collection_id": "ef5137e30b5b4cc1862ff1917a83bfac",
+      "raw_manifest_sha256": "1a9eed9abd4c31e09f0d3c0eef2de1fc7de11db7f7e013dd17bdf2d87288cac8",
+      "raw_bytes": 16223010,
+      "episode_status": "PASS",
+      "camera_anchors": 17,
+      "view_counts": {
+        "normal_view": 17,
+        "perturbated_view": 17
+      },
+      "view_status_counts": {
+        "NOT TESTED": 16,
+        "PASS": 18
+      },
+      "lateral_counts": {
+        "Straight": 34
+      },
+      "structural_view_exclusions": 16,
+      "integrity": {
+        "checked_boxes": 1017,
+        "decoded_images": 408,
+        "traffic_light_lanes_matched": 0
+      },
+      "scenario_status": "PASS",
+      "scenario_observation": {
+        "configured": [],
+        "events": [
+          {
+            "displacement_m": 23.40336419458779,
+            "frame": 27055,
+            "state": "COMPLETED",
+            "time_us": 4250000
+          }
+        ],
+        "observed": [],
+        "observed_weather": {
+          "cloudiness": 60.0,
+          "fog_density": 5.0,
+          "precipitation": 40.0,
+          "sun_altitude_angle": 20.0,
+          "wetness": 80.0
+        }
+      },
+      "expert": {
+        "accel_max_mps2": 10.919181478129723,
+        "accel_min_mps2": -2.5813770415443216,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 217.62413754214975,
+        "official_status": "Perfect",
+        "scores": {
+          "score_composed": 100.0,
+          "score_penalty": 1.0,
+          "score_route": 100
+        },
+        "simulation_seconds": 4.3,
+        "speed_max_mps": 7.73490033695804,
+        "wall_seconds": 12.017,
+        "warnings": {}
+      },
+      "min_observed_footprint_clearance_m": 0.0,
+      "validator_wall_seconds": 1.619980821851641,
+      "label_stage_wall_seconds": 0.9349894872866571
+    },
+    {
+      "route": "noScenarios/short_route.xml",
+      "town": "Town01",
+      "seed": 0,
+      "collection_id": "f2c988067647416885e1d266c81e32bd",
+      "raw_manifest_sha256": "1bd12f46b6802d0cc499c5bd2b05724fa90a1b8a29dbf3bc1ca9c0038b787118",
+      "raw_bytes": 12529582,
+      "episode_status": "REVIEW",
+      "camera_anchors": 20,
+      "view_counts": {
+        "normal_view": 20
+      },
+      "view_status_counts": {
+        "NOT TESTED": 8,
+        "PASS": 12
+      },
+      "lateral_counts": {
+        "Straight": 20
+      },
+      "structural_view_exclusions": 8,
+      "integrity": {
+        "checked_boxes": 1149,
+        "decoded_images": 480,
+        "traffic_light_lanes_matched": 0
+      },
+      "scenario_status": "PASS",
+      "scenario_observation": {
+        "configured": [],
+        "events": [
+          {
+            "displacement_m": 23.4719677151113,
+            "frame": 22312,
+            "state": "COMPLETED",
+            "time_us": 4850000
+          }
+        ],
+        "observed": [],
+        "observed_weather": {
+          "cloudiness": 60.0,
+          "fog_density": 5.0,
+          "precipitation": 40.0,
+          "sun_altitude_angle": 20.0,
+          "wetness": 80.0
+        }
+      },
+      "expert": {
+        "accel_max_mps2": 10.405693554019866,
+        "accel_min_mps2": -23.499959879455066,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 423.2239117835591,
+        "official_status": "Completed",
+        "scores": {
+          "score_composed": 98.107,
+          "score_penalty": 0.98107,
+          "score_route": 100
+        },
+        "simulation_seconds": 4.9,
+        "speed_max_mps": 7.416255687964991,
+        "wall_seconds": 11.013,
+        "warnings": {
+          "min_speed_infractions": [
+            "Average speed is 93.69% of the surrounding traffic's one"
+          ]
+        }
+      },
+      "min_observed_footprint_clearance_m": 0.0,
+      "validator_wall_seconds": 1.115569852758199,
+      "label_stage_wall_seconds": 0.6872498197481036
+    },
+    {
+      "route": "ConstructionObstacle/route_002014.xml",
+      "town": "Town10HD",
+      "seed": 2,
+      "collection_id": "fe9ee61552b142f6a9c31014b4b4bc29",
+      "raw_manifest_sha256": "4fb70fd2b196c1e6d8ef95c6211a8b95f8d481d16413127abb8ea44c7982aa15",
+      "raw_bytes": 47024767,
+      "episode_status": "REVIEW",
+      "camera_anchors": 71,
+      "view_counts": {
+        "normal_view": 71
+      },
+      "view_status_counts": {
+        "NOT TESTED": 8,
+        "PASS": 63
+      },
+      "lateral_counts": {
+        "Straight": 18,
+        "Curve Following": 48,
+        "Lane Change Left": 4,
+        "Unknown / Ambiguous": 1
+      },
+      "structural_view_exclusions": 8,
+      "integrity": {
+        "checked_boxes": 34021,
+        "decoded_images": 1704,
+        "traffic_light_lanes_matched": 31
+      },
+      "scenario_status": "PASS",
+      "scenario_observation": {
+        "configured": [
+          "ConstructionObstacle"
+        ],
+        "events": [
+          {
+            "frame": 27087,
+            "name": "ConstructionObstacle_0",
+            "scenario": "ConstructionObstacle",
+            "state": "DEFINED",
+            "time_us": 0
+          },
+          {
+            "actor_ids": [
+              9369,
+              9370,
+              9371,
+              9372,
+              9373,
+              9374,
+              9375,
+              9376,
+              9377,
+              9378
+            ],
+            "frame": 27087,
+            "name": "ConstructionObstacle_0",
+            "state": "SPAWNED",
+            "time_us": 0
+          },
+          {
+            "blackboard": "ScenarioRouteNumber0",
+            "frame": 27119,
+            "name": "ConstructionObstacle_0",
+            "state": "TRIGGERED",
+            "time_us": 1600000
+          },
+          {
+            "actor_ids": [
+              9369,
+              9370,
+              9371,
+              9372,
+              9373,
+              9374,
+              9375,
+              9376,
+              9377,
+              9378
+            ],
+            "frame": 27196,
+            "name": "ConstructionObstacle_0",
+            "state": "INTERACTION_OBSERVED",
+            "time_us": 5450000
+          },
+          {
+            "frame": 27291,
+            "name": "ConstructionObstacle_0",
+            "state": "RESOLVED",
+            "time_us": 10200000
+          },
+          {
+            "frame": 27442,
+            "state": "COMPLETED",
+            "time_us": 17750000
+          }
+        ],
+        "observed": [
+          "ConstructionObstacle"
+        ],
+        "observed_weather": {
+          "cloudiness": 20.0,
+          "fog_density": 2.0,
+          "precipitation": 0.0,
+          "sun_altitude_angle": 45.0,
+          "wetness": 0.0
+        },
+        "reason": "ConstructionObstacle_0: Scenario actor displaced original routing and ego returned to the route"
+      },
+      "expert": {
+        "accel_max_mps2": 16.390812549429796,
+        "accel_min_mps2": -26.85843033250397,
+        "hard_failures": {},
+        "jerk_abs_max_mps3": 671.4355580163686,
+        "official_status": "Completed",
+        "scores": {
+          "score_composed": 96.004,
+          "score_penalty": 0.96004,
+          "score_route": 100
+        },
+        "simulation_seconds": 17.8,
+        "speed_max_mps": 9.329372885805995,
+        "wall_seconds": 69.115,
+        "warnings": {
+          "min_speed_infractions": [
+            "Average speed is 86.68% of the surrounding traffic's one"
+          ]
+        }
+      },
+      "min_observed_footprint_clearance_m": 0.0,
+      "validator_wall_seconds": 5.350646033883095,
+      "label_stage_wall_seconds": 3.7373117320239544
+    }
+  ],
+  "training": [
+    {
+      "slurm_job": 3383,
+      "approved_batch_views": {
+        "normal_view": 4
+      },
+      "unique_scene_views": 4,
+      "version": "v0001",
+      "manifest_sha256": "73a184bc7f203182ceb793af64d70862a48c184831319a313695ef6ae6cd0a57",
+      "world_size": 1,
+      "steps": 2,
+      "global_grad_norm": 6.747766494750977,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 1.5571587085723877,
+          "grad_equal_across_ranks": null,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": 0.6243566870689392,
+          "after": 0.6243466138839722,
+          "coordinate": 4295,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": null
+        },
+        "planning_decoder": {
+          "grad_norm": 0.012173537164926529,
+          "grad_equal_across_ranks": null,
+          "parameter": "planning_decoder.query",
+          "before": 0.44925957918167114,
+          "after": 0.4492495059967041,
+          "coordinate": 3224,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": null
+        }
+      },
+      "local_batch": 2,
+      "workers_per_rank": 2,
+      "checkpoint_sha256": "4f5ed1b944edecbf6e09ef8c429f3ca0a3ac6a0a469d9ff5072a36afa5fa612c",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "strict_reload": true
+    },
+    {
+      "slurm_job": 3385,
+      "approved_batch_views": {
+        "normal_view": 8
+      },
+      "unique_scene_views": 8,
+      "version": "v0001",
+      "manifest_sha256": "73a184bc7f203182ceb793af64d70862a48c184831319a313695ef6ae6cd0a57",
+      "world_size": 2,
+      "steps": 2,
+      "global_grad_norm": 6.535102844238281,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 1.5918004512786865,
+          "grad_equal_across_ranks": true,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": 0.6243566870689392,
+          "after": 0.6243466138839722,
+          "coordinate": 4295,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": true
+        },
+        "planning_decoder": {
+          "grad_norm": 0.006277247332036495,
+          "grad_equal_across_ranks": true,
+          "parameter": "planning_decoder.query",
+          "before": 0.45189860463142395,
+          "after": 0.4518885314464569,
+          "coordinate": 24,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": true
+        }
+      },
+      "local_batch": 2,
+      "workers_per_rank": 2,
+      "checkpoint_sha256": "f5924fc7c7263f9a8afeabea92c84ffd3aabbc1c1e3de683edb3fbff45b395a0",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "strict_reload": true
+    },
+    {
+      "slurm_job": 3386,
+      "approved_batch_views": {
+        "normal_view": 6,
+        "perturbated_view": 6
+      },
+      "unique_scene_views": 12,
+      "version": "v0002",
+      "manifest_sha256": "c8c23ccc0f814f701c75472edd17bfc042638b2e6d342654b425b494a452cde8",
+      "world_size": 2,
+      "steps": 3,
+      "global_grad_norm": 7.287052154541016,
+      "first_update": {
+        "backbone": {
+          "grad_norm": 1.6026238203048706,
+          "grad_equal_across_ranks": true,
+          "parameter": "backbone.image_encoder.conv1.weight",
+          "before": -0.5035743713378906,
+          "after": -0.5035642981529236,
+          "coordinate": 5357,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": true
+        },
+        "planning_decoder": {
+          "grad_norm": 0.006917089223861694,
+          "grad_equal_across_ranks": true,
+          "parameter": "planning_decoder.query",
+          "before": 0.44925957918167114,
+          "after": 0.4492495059967041,
+          "coordinate": 3224,
+          "max_abs_delta": 1.0073184967041016e-05,
+          "weights_equal_across_ranks": true
+        }
+      },
+      "local_batch": 2,
+      "workers_per_rank": 2,
+      "checkpoint_sha256": "4136b9487312ff6788344d12490bd9c18d4fee25055cb56dd91c10ad819fc466",
+      "initial_checkpoint_sha256": "807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3",
+      "strict_reload": true
+    }
+  ],
+  "quality_version": "phase5.2",
+  "research_current_exists": false,
+  "verification_manifest_v0004_sha256": "e89f01f11557333e823db48f642dbb0f1d61da701d8da68e51867fc637b73463",
+  "phase4_dataset_regression": true,
+  "totals": {
+    "sealed_collections": 9,
+    "raw_bytes": 1604894801,
+    "camera_anchors": 1285,
+    "view_status_counts": {
+      "NOT TESTED": 88,
+      "PASS": 1863
+    },
+    "episode_status_counts": {
+      "REVIEW": 6,
+      "NOT TESTED": 1,
+      "FAIL": 1,
+      "PASS": 1
+    },
+    "official_route_completions": 8,
+    "official_game_seconds": 320.74999999999994,
+    "official_wall_seconds": 1072.594,
+    "native_boxes_checked": 243420,
+    "native_light_lanes_matched": 130
+  },
+  "carla_regression": [
+    {
+      "route": 27529,
+      "official_status": "Completed",
+      "scores": {
+        "score_route": 100,
+        "score_penalty": 1.0,
+        "score_composed": 100.0
+      },
+      "infraction_counts": {
+        "min_speed_infractions": 19
+      },
+      "duration_seconds": {
+        "route_length": 69.967,
+        "duration_game": 63.35,
+        "duration_system": 187.255
+      },
+      "fresh_plan_wall_hz": 6.787213224828827,
+      "real_time_factor": 0.33830872339857415
+    },
+    {
+      "route": 25975,
+      "official_status": "Completed",
+      "scores": {
+        "score_route": 100,
+        "score_penalty": 1.0,
+        "score_composed": 100.0
+      },
+      "infraction_counts": {
+        "min_speed_infractions": 19
+      },
+      "duration_seconds": {
+        "route_length": 52.291,
+        "duration_game": 51.65,
+        "duration_system": 140.148
+      },
+      "fresh_plan_wall_hz": 7.402572670428463,
+      "real_time_factor": 0.36853897308559525
+    }
+  ]
+}

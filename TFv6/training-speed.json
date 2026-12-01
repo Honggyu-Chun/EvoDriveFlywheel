@@ -1,0 +1,10 @@
+{
+  "gpus": 3,
+  "local_batch": 8,
+  "workers_per_rank": 2,
+  "ddp_bucket_mib": null,
+  "gradient_as_bucket_view": true,
+  "peer_transport_allowed": false,
+  "cache": "TFv6/phase4-local/speed-cache/store",
+  "data_manifest_sha256": "68af46d9187e6cbe23b98f164176dd649eff06942ef7c9e2b0012b173515d2ee"
+}

@@ -58,3 +58,16 @@ Phase 2의 기준은 LEAD `main` v1.5.1, Vision-only ResNet34 seed 0이다. 독�
 | 16 | [Fine-tuning과 CARLA 회귀 실측](16_FINE_TUNING_BASELINE_VERIFICATION.md) | Single·DDP, 파라미터 변화, validation, 전송 해시, 폐루프 |
 
 **Phase 4 파이프라인 검증 PASS.** 공개 로그에서 공식 정답을 생성하고 실제 학습과 strict reload를 검증했다. 새 체크포인트는 Phase 3과 같은 두 CARLA 경로에서 100점을 기록했다. [데이터 manifest](phase4/dataset_manifest.json) · [실측 요약](phase4/results.json)
+
+## Phase 5 · 품질 관리 기반 Expert 데이터
+
+| 순서 | 문서 | 확인할 내용 |
+|---:|---|---|
+| 17 | [공식 LEAD Expert 데이터 취득](17_LEAD_EXPERT_AND_DATA_ACQUISITION.md) | 센서·GT·공식 Arrow와 CARLA 이벤트 |
+| 18 | [자동 품질 검수](18_DATA_QUALITY_VALIDATION.md) | Scenario·Expert·Integrity·TFv6 Sample 규칙 |
+| 19 | [주행 데이터 분류](19_DRIVING_DATA_TAXONOMY.md) | 실제 Ego 행동, 환경, 상호작용, 물리량 |
+| 20 | [데이터셋 관리와 대시보드](20_DATASET_MANAGEMENT_AND_DASHBOARD.md) | 사람의 검수, 제외, 감사 기록 및 불변 Manifest |
+| 21 | [Manifest-aware TFv6 학습](21_MANIFEST_AWARE_TRAINING.md) | 정확한 Scene·View 게이트, Slurm 및 Seed 0 |
+| 22 | [전체 검증과 실측](22_PHASE5_END_TO_END_VERIFICATION.md) | CARLA 수집·브라우저 검수·실제 학습·회귀 결과 |
+
+[요구사항 추적표](PHASE5_REQUIREMENTS.md) · [서버 운영 방법](../Data/README.md)

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EvoDrive · Expert dataset review</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand"><span class="symbol" aria-hidden="true">E</span><div>EvoDrive<span>Expert data workspace</span></div></div>
+    <nav aria-label="Workspace">
+      <button data-page="overview" aria-current="page">Overview</button>
+      <button data-page="collections">Collections</button>
+      <button data-page="distribution">Distribution</button>
+      <button data-page="review">Quality review</button>
+      <button data-page="scenes">Scene explorer</button>
+      <button data-page="versions">Dataset versions</button>
+    </nav>
+    <span id="connection" class="connection">Local access</span>
+  </aside>
+  <main>
+    <header class="top"><h1 id="page-title">Overview</h1><span id="revision" class="muted"></span></header>
+    <form id="login" class="card">
+      <h2>Connect to the review workspace</h2>
+      <label for="token">Access token</label>
+      <div class="controls"><input id="token" type="password" autocomplete="current-password" required><button class="primary">Connect</button></div>
+    </form>
+    <div id="status" role="status" aria-live="polite" hidden></div>
+    <section id="content" hidden></section>
+  </main>
+</body>
+</html>
