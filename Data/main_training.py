@@ -3,6 +3,7 @@
 import argparse
 import csv
 from datetime import timedelta
+from hashlib import sha256 as parameter_hash
 import importlib.metadata
 from itertools import islice
 import json
@@ -220,6 +221,20 @@ class RunChecks(pl.Callback):
     def on_train_batch_end(self, trainer, module, outputs, batch, batch_idx):
         trainer.train_dataloader.batches_consumed += 1
 
+    def on_train_end(self, trainer, module):
+        if self.args.mode != "benchmark":
+            return
+        digest = parameter_hash()
+        for name, parameter in module.named_parameters():
+            digest.update(name.encode("utf-8") + b"\0")
+            digest.update(parameter.detach().cpu().contiguous().numpy().tobytes())
+        module.parameter_sha256 = digest.hexdigest()
+        if trainer.world_size > 1:
+            gathered = [None] * trainer.world_size
+            torch.distributed.all_gather_object(gathered, module.parameter_sha256)
+            if len(set(gathered)) != 1:
+                raise RuntimeError("Final parameter digest differs between DDP ranks.")
+
     def on_save_checkpoint(self, trainer, module, checkpoint):
         rng = {
             "python": random.getstate(),
@@ -435,7 +450,7 @@ class BenchmarkLearning(PinnedLearning, MeasuredLEAD):
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("data_mode", choices=("official", "collected"))
     parser.add_argument(
         "--mode", choices=("benchmark", "production"), default="benchmark"
@@ -679,6 +694,7 @@ def run_trainer(args, config, module, contract):
             gradient_norm=module.global_grad_norm,
             first_update=module.first_update,
             measured_steps=module.steps,
+            parameter_sha256=module.parameter_sha256,
         )
     if trainer.is_global_zero:
         raw = args.output / "model_final.pth"

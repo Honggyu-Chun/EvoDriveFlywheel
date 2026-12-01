@@ -24,9 +24,14 @@ def rank_placement(env, gpus, visible_count):
         raise ValueError(
             "Per-task GPU masking found. This Lightning launcher needs shared job visibility."
         )
-    if visible_count != gpus or not env.get("CUDA_VISIBLE_DEVICES"):
-        raise ValueError("CUDA visibility differs from the Slurm GPU request.")
-    step_devices = env.get("SLURM_STEP_GPUS", "").split(",")
+    if visible_count != gpus:
+        raise ValueError(
+            f"CUDA visibility differs from the Slurm GPU request. Expected {gpus}, "
+            f"CUDA reports {visible_count}, visible IDs are {env.get('CUDA_VISIBLE_DEVICES')!r}."
+        )
+    step_devices = (env.get("SLURM_STEP_GPUS") or env.get("SLURM_JOB_GPUS", "")).split(
+        ","
+    )
     if len(set(step_devices)) != gpus or not all(
         item.isdecimal() for item in step_devices
     ):
@@ -44,6 +49,12 @@ def check_placements(records, gpus):
 
 
 def verify_placement(torch, gpus, output):
+    job = os.environ.get("SLURM_JOB_ID", "")
+    memberships = Path("/proc/self/cgroup").read_text().splitlines()
+    if not job.isdecimal() or not any(
+        f"job_{job}" in line.split(":", 2)[-1].split("/") for line in memberships
+    ):
+        raise ValueError("Process does not belong to its Slurm job cgroup.")
     rank, local_rank = rank_placement(os.environ, gpus, torch.cuda.device_count())
     ident = f"{os.environ['SLURM_JOB_ID']}-{os.environ['SLURM_STEP_ID']}"
     placement = {
@@ -53,8 +64,9 @@ def verify_placement(torch, gpus, output):
         "job_id": os.environ["SLURM_JOB_ID"],
         "step_id": os.environ["SLURM_STEP_ID"],
         "gpu_uuid": str(torch.cuda.get_device_properties(local_rank).uuid),
-        "cuda_visible_devices": os.environ["CUDA_VISIBLE_DEVICES"],
-        "slurm_step_gpus": os.environ["SLURM_STEP_GPUS"],
+        "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+        "slurm_step_gpus": os.environ.get("SLURM_STEP_GPUS"),
+        "slurm_job_gpus": os.environ.get("SLURM_JOB_GPUS"),
         "slurm_cpu_bind": os.environ.get("SLURM_CPU_BIND"),
         "slurm_mem_bind": os.environ.get("SLURM_MEM_BIND"),
         "device_files": [
@@ -73,8 +85,22 @@ def verify_placement(torch, gpus, output):
     }
     if len(placement["device_files"]) != gpus:
         raise ValueError("Device cgroup access differs from the requested GPU count.")
-    if not placement["gpu_uuid"] or placement["gpu_uuid"] == "None":
-        raise ValueError("CUDA did not report a GPU UUID.")
+    allowed_uuids = set()
+    for device in Path("/proc/driver/nvidia/gpus").glob("*/information"):
+        values = dict(
+            line.split(":", 1)
+            for line in device.read_text().splitlines()
+            if ":" in line
+        )
+        if (
+            f"nvidia{values.get('Device Minor', '').strip()}"
+            in placement["device_files"]
+        ):
+            allowed_uuids.add(values["GPU UUID"].strip().removeprefix("GPU-").lower())
+    if placement["gpu_uuid"].lower().removeprefix("gpu-") not in allowed_uuids:
+        raise ValueError(
+            "CUDA GPU UUID is outside the rank's cgroup device allocation."
+        )
     output.mkdir(parents=True, exist_ok=True)
     path = output / f"placement-{ident}-{rank}.json"
     temp = path.with_suffix(f".{os.getpid()}.tmp")

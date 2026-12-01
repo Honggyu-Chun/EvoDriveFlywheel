@@ -38,3 +38,5 @@ TFv6/.venv/bin/python -Bu TFv6/tools/train_phase4.py dataset \
 공식 Seed 0 체크포인트 SHA-256은 `807839b53d82347da7911a94a44b7d9dd23afbbb0080ca6c04360d91713c71d3`이고, 함께 받은 모델 Config SHA-256은 `2c01fa4193125200424c276a2c300b0fd9b3ee18cc09e439442ae99bd78ab1dd`다. 공식 데이터는 고정 리비전에서 받은 10개 로그, 291개 파일, 559,552,414 bytes다. 일반 View는 학습 473 Scene과 검증 369 Scene을 포함한다.
 
 GPU 작업은 Slurm 할당 내에서 `TFv6/tools/submit_training.sh`로 실행한다. `main-8gpu`는 Slurm bin·sbin 경로를 추가하며, 요청 GPU 수와 실제 rank·CUDA 가시성·장치 접근 권한을 확인한다. [실행 옵션과 실측](27_MAIN_TRAINING_AND_SCALING.md)
+
+14:47 KST에 마지막 검증 Job을 마친 뒤 Slurm GPU 할당은 0장이었고 가용 공간은 프로젝트 파일시스템 83 GiB, 데이터 볼륨 101 GiB였다. 작업 로그와 검증 체크포인트는 Git 제외 경로인 `TFv6/phase4-local/`에 남아 있다.

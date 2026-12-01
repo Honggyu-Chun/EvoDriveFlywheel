@@ -12,7 +12,7 @@ bind=()
 case "$profile:${SLURM_JOB_PARTITION:?}" in
     main-8gpu:occ)
         export PATH="/opt/slurm/25.05.9/bin:/opt/slurm/25.05.9/sbin:$PATH"
-        bind+=(--gpu-bind=none)
+        bind+=(--gpu-bind=none "--gres=gpu:rtx_a5000:$gpus")
         ;;
     validation-3gpu:gpu) test "$p2p" = disabled ;;
     *) exit 2 ;;

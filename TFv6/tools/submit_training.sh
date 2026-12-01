@@ -26,13 +26,14 @@ case "$profile" in
 esac
 case "$data_mode" in official|collected|collective) ;; *) usage ;; esac
 [[ "$output" == "$root/"* && "$output" != *%* ]] || fail 'Output must be inside the workspace and cannot contain %.'
-nodes=1 tasks= accumulate=1 mode=benchmark dry_run=0 test_only=0 wait_job=0
+nodes=1 tasks= accumulate=1 mode=benchmark dry_run=0 test_only=0 wait_job=0 enforce_gres=0
 while (( $# )); do
     case "$1" in
         --) shift; break ;;
         --dry-run) dry_run=1; shift; continue ;;
         --test-only) test_only=1; shift; continue ;;
         --wait) wait_job=1; shift; continue ;;
+        --enforce-gres-binding) enforce_gres=1; shift; continue ;;
     esac
     (( $# >= 2 )) || usage
     case "$1" in
@@ -84,6 +85,7 @@ command=(sbatch --parsable "--partition=$partition" "--gres=gpu:$gres:$gpus"
     --job-name=evodrive-training "--chdir=$root" "--output=$output/slurm-%j.log" "--error=$output/slurm-%j.log")
 (( ! test_only )) || command+=(--test-only)
 (( ! wait_job )) || command+=(--wait)
+(( ! enforce_gres )) || command+=(--gres-flags=enforce-binding)
 command+=(TFv6/tools/training_job.sh "$profile" "$data_mode" "$output" "$gpus" "$batch" "$workers"
     "$accumulate" "$p2p" "$cpu_bind" "$mem_bind" "$mode" "$@")
 if (( dry_run )); then

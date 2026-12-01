@@ -12,7 +12,7 @@ from rank_contract import verify_placement
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--gpus", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mib", nargs="+", type=int, default=[1, 16, 64])

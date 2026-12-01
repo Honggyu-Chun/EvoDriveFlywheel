@@ -44,3 +44,37 @@ for route in 27529 25975; do
     --route "$route" --checkpoint-dir "$eval_dir" --runs-dir CARLA/runs/phase52
 done
 ```
+
+## 확장 및 로더 실측
+
+RTX A5000에서 NCCL 2.27.3, 1·16·64 MiB, 준비 5회와 본 측정 50회로 AllReduce를 실행했다. 4장 비교는 동일 NUMA였고 8장은 두 NUMA를 사용했다. Slurm의 `--cpu-bind cores --mem-bind local`과 rank별 CPU 목록을 확인했다. 64 MiB의 rank 중앙값 bus bandwidth는 다음과 같다.
+
+| P2P 설정 | 4-GPU Job · GB/s | 8-GPU Job · GB/s | 실제 NCCL 전송 로그 |
+|---|---:|---:|---|
+| 비활성 | 3558 · 14.65 | 3562 · 7.94 | `SHM/direct/direct` |
+| 자동 | 3559 · 14.69 | 3563 · 7.93 | `SHM/direct/direct` |
+| NODE | 3560 · 14.67 | 3565 · 7.94 | `SHM/direct/direct` |
+| SYS | 3561 · 21.35 | 3566 · 21.78 | `P2P/CUMEM` |
+
+```bash
+TFv6/tools/submit_training.sh main-8gpu collective TFv6/phase4-local/sweep-8-sys \
+  --gpus 8 --p2p SYS --cpus-per-task 6 --memory 64G --mem-bind local -- --repeats 50
+```
+
+4장, P2P 비활성, 검증 한 Batch 및 학습 6 Step에서 다음 후보를 측정했다. 배치 처리율은 rank별 첫 Batch를 제외한 중앙값 중 가장 느린 rank로 계산했다. Fit 처리율은 초기화·검증·저장을 포함한다.
+
+| Job | Local Batch | worker/rank | 배치 samples/s | Fit samples/s | 최대 rank VRAM |
+|---:|---:|---:|---:|---:|---:|
+| 3567 | 2 | 1 | 60.79 | 5.01 | 3,535 MiB |
+| 3568 | 2 | 2 | 54.44 | 4.95 | 3,535 MiB |
+| 3569 | 2 | 4 | 59.87 | 4.75 | 3,535 MiB |
+| 3570 | 4 | 2 | 76.36 | 9.18 | 5,462 MiB |
+| 3571 | 8 | 2 | 88.45 | 16.06 | 9,295 MiB |
+| 3572 | 12 | 2 | 91.57 | 20.85 | 13,127 MiB |
+| 3573 | 16 | 2 | 92.49 | 26.00 | 16,927 MiB |
+
+4장에서는 Local Batch 8과 worker 2를 장시간 파일럿의 시작점으로 잡았다. 이 조합은 batch 16의 짧은 배치 처리율의 약 96%를 보였고 GPU당 메모리 여유가 컸다. worker 1·2·4의 비교는 Local Batch 2 조건에 한정된다. 검증 서버는 기존 P2P 비활성 설정 및 Phase 4에서 확인한 worker 설정을 유지한다.
+
+Global Batch를 바꾼 첫 1·2·4·8장 검증과 별도로, Effective Batch를 16으로 고정한 실험에서 각 optimizer step의 16개 Scene/View 목록이 네 구성 모두 일치했고 padding 중복은 없었다. Job 3574·3576·3577·3578의 배치 구간 처리율은 각각 21.10·35.73·55.02·66.01 samples/s였다. 1장 기준 배치 구간의 확장 효율은 2장 84.7%, 4장 65.2%, 8장 39.1%였다. Fit 처리율은 각각 3.38·3.39·3.32·3.17 samples/s였으며, 두 optimizer step만 실행하는 짧은 시험에서는 초기화·검증·저장의 비중이 크다.
+
+동일 시각에 시작한 두 4-GPU Job 3587·3588은 서로 다른 NUMA 그룹에서 각각 6 optimizer step을 완료했다. 이 경우 `--enforce-gres-binding --mem-bind local`을 사용했다. 한 노드의 모든 GPU를 쓰는 실험과 두 독립 실험 사이에서 스케줄링 목적에 맞춰 선택할 수 있다. 8-GPU `--p2p SYS`는 Job 3581의 실제 학습에서도 검증되었으므로 같은 서버의 장시간 통신 성능 비교에 우선 사용할 수 있다.

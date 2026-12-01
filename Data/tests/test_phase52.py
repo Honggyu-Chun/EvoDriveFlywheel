@@ -83,6 +83,19 @@ class ProfileTests(unittest.TestCase):
             "CUDA_VISIBLE_DEVICES": "0,1",
         }
         self.assertEqual(rank_placement(env, 2, 2), (1, 1))
+        self.assertEqual(
+            rank_placement(
+                {
+                    **env,
+                    "CUDA_VISIBLE_DEVICES": "",
+                    "SLURM_STEP_GPUS": "",
+                    "SLURM_JOB_GPUS": "4,5",
+                },
+                2,
+                2,
+            ),
+            (1, 1),
+        )
         with self.assertRaisesRegex(ValueError, "ranks must match"):
             rank_placement({**env, "SLURM_NTASKS": "4"}, 2, 2)
         with self.assertRaisesRegex(ValueError, "Per-task GPU masking"):
