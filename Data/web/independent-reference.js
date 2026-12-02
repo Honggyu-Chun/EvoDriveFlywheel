@@ -13,7 +13,7 @@ const cameras = { rgb_1: '전방 좌', rgb_2: '전방 정면', rgb_3: '전방 �
 let attempt, types, version = 0, pending = false, editing = null, marks = {}, retry = null, displayed = null;
 
 const burden = reviewBurden();
-let openedUrl = null, buffering = false, internalPause = false, seekOrigin = null;
+let openedUrl = null, buffering = false, internalPause = false, seekOrigin = null, lastSavedObservation = null;
 
 function foregroundReview() {
   return Boolean(attempt?.write_enabled && openedUrl === route.value && !pending && !player.hidden &&
@@ -112,8 +112,17 @@ function renderState() {
     '검수 진행 전 또는 진행 중 · 관찰 ' + items.length + '건 · 판본 ' + state.revision;
   get('observations').replaceChildren();
   for (const [id, row] of items) {
-    const li = listItem(get('observations'), types[row.event_type] + ' · ' + mark(row.start) + ' ~ ' + mark(row.end) +
-      (row.deferred ? ' · 판단 보류' : '') + ' ');
+    const justSaved = id === lastSavedObservation;
+    const li = listItem(get('observations'), (justSaved ? '방금 저장한 관찰 · ' : '') +
+      types[row.event_type] + ' · ' + mark(row.start) + ' ~ ' + mark(row.end) + (row.deferred ? ' · 판단 보류' : ''));
+    if (justSaved) li.dataset.justSaved = 'true';
+    const actor = document.createElement('p');
+    const actorDetails = [row.actor, row.actor_id == null ? null : 'ID ' + row.actor_id].filter(Boolean);
+    actor.textContent = '관련 Actor · ' + (actorDetails.join(' · ') || '미확인');
+    const memo = document.createElement('p');
+    memo.textContent = '관찰 근거 메모 · ' + (row.note || '미기록');
+    memo.style.whiteSpace = 'pre-wrap';
+    li.append(actor, memo);
     button(li, '근거 위치', () => seekFromControl(row.evidence.pts_us, 'seek'));
     if (writable && !complete) {
       button(li, '수정', () => { retry = null; fill(row, id); });
@@ -155,6 +164,7 @@ async function open() {
   retry = null;
   openedUrl = null;
   attempt = null;
+  lastSavedObservation = null;
   displayed = null;
   seekOrigin = null;
   buffering = false;
@@ -192,6 +202,19 @@ async function open() {
   syncBurden();
 }
 
+async function refreshObservationRevision(url, current, observationId) {
+  const latest = await request(url);
+  if (current !== version) return false;
+  if (latest.manifest_sha256 !== attempt.manifest_sha256 || latest.media?.sha256 !== attempt.media.sha256 ||
+      !latest.write_enabled || latest.state.completion || latest.state.revision <= attempt.state.revision) return false;
+  if (observationId && JSON.stringify(latest.state.observations[observationId]) !==
+      JSON.stringify(attempt.state.observations[observationId])) return false;
+  attempt.state = latest.state;
+  lastSavedObservation = null;
+  attempt.v1_export = latest.v1_export;
+  return true;
+}
+
 async function save(operation) {
   if (pending || !attempt?.write_enabled || openedUrl !== route.value) return;
   const url = openedUrl;
@@ -206,29 +229,53 @@ async function save(operation) {
     if (measuredHere && segment) body.review_burden = segment;
     retry = { signature, body };
   }
+  const submission = retry.body;
+  let revealSaved = false;
   pending = true;
+  status(actions[operation.action] + ' 중…');
   syncBurden();
   route.disabled = true;
   renderState();
   try {
-    const result = await request(url, retry.body);
+    const result = await request(url, submission);
     if (current !== version) return;
     attempt.state = result.state;
     attempt.v1_export = result.v1_export;
     retry = null;
+    if (operation.action === 'observe') {
+      const entry = result.state.history.find((row) => row.operation_id === submission.operation_id);
+      const saved = entry?.observation_id && result.state.observations[entry.observation_id];
+      if (!saved || JSON.stringify(saved) !== JSON.stringify(entry.observation)) {
+        lastSavedObservation = null;
+        status('저장 요청은 처리됐지만 현재 관찰 목록과 일치하지 않습니다. 작성 중인 입력은 유지했습니다.');
+        return;
+      }
+      lastSavedObservation = entry.observation_id;
+      revealSaved = true;
+      status('관찰을 저장했습니다. 내 관찰 기록에서 방금 저장한 메모와 Actor를 확인할 수 있습니다.');
+    } else {
+      status('저장했습니다.');
+    }
     fill();
     get('coverage-confirm').checked = false;
-    status('저장했습니다.');
   } catch (error) {
     if (current !== version) return;
-    if (error.code === 409) {
-      await open().catch((reload) => status(reload.message));
+    if (operation.action === 'observe') {
+      const refreshed = error.code === 409 &&
+        await refreshObservationRevision(url, current, operation.observation_id).catch(() => false);
+      if (current !== version) return;
+      const next = error.code !== 409 ? '' : refreshed ? ' 최신 판본을 확인한 뒤 다시 저장하세요.' :
+        ' 최신 기록을 새 탭에서 확인하세요.';
+      status(error.message + ' 작성 중인 입력은 유지했습니다.' + next);
+    } else {
+      if (error.code === 409) await open().catch((reload) => status(reload.message));
+      status(error.message);
     }
-    status(error.message);
   } finally {
     pending = false;
     route.disabled = false;
     if (attempt) renderState();
+    if (revealSaved) get('observations').querySelector('[data-just-saved]')?.scrollIntoView({ block: 'nearest' });
     syncBurden();
   }
 }
@@ -336,6 +383,12 @@ get('observation').addEventListener('submit', (event) => {
     deferred: get('deferred').checked, note: get('note').value,
   } });
 });
+const completionHelp = document.createElement('p');
+completionHelp.id = 'completion-help';
+completionHelp.textContent = '보이는 구간을 모두 확인한 뒤 확인란을 선택하면 완료 버튼이 활성화되며, 저장한 관찰이 0건이면 ‘관찰 사건 없음’으로 기록됩니다.';
+get('completion').prepend(completionHelp);
+get('coverage-confirm').setAttribute('aria-describedby', completionHelp.id);
+get('complete').setAttribute('aria-describedby', completionHelp.id);
 get('coverage-confirm').addEventListener('change', () => { get('complete').disabled = pending || !get('coverage-confirm').checked; });
 get('complete').addEventListener('click', () => save({ action: 'complete', confirmed_coverage: get('coverage-confirm').checked,
   result: Object.keys(attempt.state.observations).length ? 'with_observations' : 'no_observations' }));
