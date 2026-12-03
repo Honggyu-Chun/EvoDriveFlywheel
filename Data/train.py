@@ -11,6 +11,7 @@ import torch
 from lead.training import run_config
 from lead.training.train import _build_trainer
 
+from publication import read_selection
 from raw import confined, read_json, sha256, verify
 from samples import (
     ExactDataset,
@@ -19,7 +20,6 @@ from samples import (
     PERTURBATED,
     check_view,
     loader_for,
-    scene_id,
     validate_sample,
 )
 from store import POLICY, Repository, VERSION
@@ -57,45 +57,17 @@ def parse_pinned(repo, version, purpose, expected, split):
             raise ValueError(
                 f"Revalidated source requires a newly approved version: {collection}"
             )
-    seen, included = set(), {"train": [], "validation": []}
-    for name in ("train", "validation", "excluded"):
-        filename = f"{name}_scenes.jsonl"
-        listing = confined(folder, filename)
-        if listing.is_symlink() or manifest["lists"][filename]["sha256"] != sha256(
-            listing
-        ):
-            raise ValueError(f"Mutated {name} scene list")
-        rows = [
-            json.loads(line)
-            for line in listing.read_text(encoding="utf-8").splitlines()
-        ]
-        if len(rows) != manifest["lists"][filename]["rows"]:
-            raise ValueError(f"Wrong number of {name} scene rows")
-        for row in rows:
-            source = manifest["sources"][row["collection"]]
-            if row["id"] in seen or row["id"] != scene_id(
-                row["episode_id"], row["log"], row["anchor_us"], row["view"]
-            ):
-                raise ValueError("Duplicate or malformed scene identity")
-            if (
-                row["episode_id"] != source["episode_id"]
-                or row["split"] != source["split"]
-                or (name != "excluded" and row["split"] != name)
-            ):
-                raise ValueError("Scene episode or split mismatch")
-            seen.add(row["id"])
-        if name in included:
-            included[name] = rows
+    included, _ = read_selection(folder, manifest)
     if not included[split]:
         raise ValueError(f"No approved scenes in {split}")
     return manifest, included
 
 
-def dataset_for(repo, manifest, rows, config):
+def dataset_for(repo, manifest, rows, config, *, verified=None):
     loaders = {}
     for collection, source in manifest["sources"].items():
         root = confined(repo.root, "raw", collection)
-        raw = verify(root, source["source_hash"])
+        raw = verified[collection] if verified is not None else verify(root, source["source_hash"])
         if (
             raw["files"] != source["files"]
             or raw["lead_revision"] != source["lead_revision"]

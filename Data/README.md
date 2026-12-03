@@ -62,3 +62,7 @@ TFv6/.venv/bin/python Data/review_media.py Collected_Data "$collection"
 도로와 차량 지도에서 전방은 화면 위, 좌우는 실제 차량의 좌우다. Expert 수정 경로는 초록 실선, 실제 Ego 궤적은 파란 실선이다. 공식 원래 경로는 회색 점선이다. Spatial Route Label과 보라색 점·점선의 Temporal Waypoint Label은 영상을 멈춘 뒤 해당 Scene·View에 정답이 있을 때 확인할 수 있다. 주변 Actor는 원본에 기록된 위치와 차체 크기로 표시한다.
 
 영상과 상태 데이터는 기존 로그인 세션을 요구한다. HTTPS 게이트웨이에서 인증된 MP4 요청의 `206 Partial Content`와 미인증 요청의 `401`을 확인할 수 있다. 승인 및 발행 계약을 시험할 때는 분리된 데이터 루트에서 대시보드를 `--purpose verification`으로 실행한다.
+
+## 학습 서버 배포
+
+3-GPU 기준 서버에서 이미 발행한 Version을 `Data/deploy.py export`로 내보낸다. 8-GPU 학습 서버에서 검증 후 `Data/deploy.py import`로 활성화한다. 신규 연구용 Job은 기준 서버의 최신 승인을 확인한 뒤 고정 Scene·View를 사용한다. [배포 명령](../docs/26_DATASET_DEPLOYMENT.md) · [서버별 Slurm 실행](../docs/27_MAIN_TRAINING_AND_SCALING.md)
