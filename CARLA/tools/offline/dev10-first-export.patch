@@ -1,0 +1,116 @@
+--- phase6_export.py
++++ phase6_export.py
+@@ -636,0 +637,58 @@
++TERMINAL_COMPAT_FILES = {
++    "run.json": "a87318d883ab32bd85449b6687129dc442179f25cf5276da3605f8d32a87861b",
++    "attempt.json": "6ff87c2cc417333969ec16a48fa4085af97b2fd8c2fb4a7c68e962ad34af13b9",
++    "outcome.json": "eff6f4e6f54875ccb3828317cf3a0363b1e958e91a40c437bef62edd909a7854",
++    OFFICIAL: "86604cecdb192e3dae8f8bc717fe96fee504529e7b13654f444f7c2e34b34967",
++    "phase6/observations.jsonl": "7a49d22f1445d66928ce0df2d7899adacfebda3d636780f055dd033d724f19b5",
++    "phase6/official_events.jsonl": "8b6c4b036c5189394c2de711323cbb971cfa483dbef2b7ed479820717f02c55b",
++    "phase6/status.json": "d35912966b1786c8ab7bcd588ba9ed32a9865c9233af8140e041314e635a2cc8",
++}
++
++
++def registered_partial_terminal_min_speed(bundle, files, identity, source, note):
++    if (
++        source != "carla_evaluation"
++        or identity
++        != {
++            "evaluation_batch_id": "1a4acb88a2b04754a824676e87f5f20f",
++            "evaluation_run_id": "23910a58d32351e99ed2b8509e4c1cfd",
++            "attempt_id": "000001-cf3cbb7ada6045bb813f9f843c6d9362",
++            "route_id": 17569,
++        }
++        or note.get("state") != "partial"
++        or not all(
++            files.get(name, {}).get("sha256") == sha
++            for name, sha in TERMINAL_COMPAT_FILES.items()
++        )
++    ):
++        return False
++    with (bundle / "phase6/official_events.jsonl").open(encoding="utf-8") as stream:
++        candidates = [
++            row
++            for line in stream
++            if (row := json.loads(line)).get("world_frame") == 16381
++        ]
++    if len(candidates) != 1:
++        return False
++    (row,) = candidates
++    return (
++        row.get("event_id") == "off:criterion:6/event:21"
++        and row.get("criterion") == "MinSpeedTest"
++        and row.get("event_type") == "MIN_SPEED_INFRACTION"
++        and row.get("criterion_subject_id") == 28664
++        and row.get("actor_id") is None
++        and row.get("occurred_world_frame") == 16380
++        and row.get("first_seen_world_frame") == 16381
++        and row.get("occurred_simulation_time_us") == 18_650_000
++        and row.get("first_seen_simulation_time_us")
++        == row.get("simulation_time_us")
++        == 18_700_000
++        and row.get("occurred_route_time_us")
++        == row.get("first_seen_route_time_us")
++        == row.get("route_time_us")
++        == 17_750_000
++        and row.get("payload", {}).get("message")
++        == "Average speed is 103.54% of the surrounding traffic's one"
++    )
++
++
+@@ -708 +766,19 @@
+-    refs.check_lightweight(final_min_speed_messages if finished else ())
++    terminal_compat = registered_partial_terminal_min_speed(
++        bundle, files, identity, source, note
++    )
++    refs.check_lightweight(
++        final_min_speed_messages if finished or terminal_compat else ()
++    )
++    if terminal_compat:
++        require(
++            refs.terminal_event_without_observation
++            == {
++                "event_id": "off:criterion:6/event:21",
++                "criterion": "MinSpeedTest",
++                "occurred_world_frame": 16380,
++                "first_seen_world_frame": 16381,
++                "reason": "terminal_min_speed_bookkeeping_after_last_agent_observation",
++            }
++            and 16381 not in refs.frames,
++            "registered terminal MinSpeed bookkeeping was not proven",
++        )
+@@ -902,8 +978,25 @@
+-        require(
+-            run.is_relative_to(pilot) and run != pilot,
+-            "real export requires the registered SIM Pilot Runs tree",
+-        )
+-        require(
+-            store == pilot / "exports",
+-            "real export requires the registered Pilot export store",
+-        )
++        official_root = pilot.parent / "phase6-w4-dev10-ready"
++        official_run = official_root / "official-runs/1a4acb88a2b04754a824676e87f5f20f"
++        official_store = official_root / "first-execution/exports"
++        if run == official_run:
++            require(
++                store == official_store,
++                "official Dev10 uses its registered separate export store",
++            )
++            approved, raw = read_json(run / "run.json")
++            require(
++                hashlib.sha256(raw).hexdigest()
++                == "a87318d883ab32bd85449b6687129dc442179f25cf5276da3605f8d32a87861b"
++                and approved.get("phase6_level_c_observer", {}).get("role")
++                == LEVEL_C_DEV10,
++                "official Dev10 Run plan differs from the frozen registered batch",
++            )
++        else:
++            require(
++                run.is_relative_to(pilot) and run != pilot,
++                "real export requires the registered Pilot tree or assigned official Dev10 Run",
++            )
++            require(
++                store == pilot / "exports",
++                "real Pilot export requires the registered Pilot export store",
++            )

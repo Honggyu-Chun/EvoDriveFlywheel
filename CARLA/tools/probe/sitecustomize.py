@@ -192,6 +192,19 @@ if (
         if name == "transfuser_agent":
             importlib.import_module = import_module
             install_probe(imported, Path(output))
+            context = os.environ.get("EVO_PHASE6_CONTEXT")
+            route_xml = os.environ.get("EVO_PHASE6_ROUTE_XML")
+            if context and route_xml:
+                try:
+                    from phase6_hooks import install
+
+                    install(imported, Path(context), Path(route_xml))
+                except Exception as error:
+                    print(
+                        f"Phase 6 sidecar setup failed: {type(error).__name__}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
         return imported
 
     importlib.import_module = observe_agent_import

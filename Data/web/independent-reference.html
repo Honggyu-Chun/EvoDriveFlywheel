@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>독립 주행 검수</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/evaluation-review.css" />
+    <script type="module" src="/assets/independent-reference.js"></script>
+  </head>
+  <body class="evaluation-page">
+    <main>
+      <header class="evaluation-title"><h1>독립 주행 검수</h1></header>
+      <p id="status" role="status"></p>
+      <form id="login" class="evaluation-card" hidden>
+        <label for="username">사용자</label><input id="username" autocomplete="username" required />
+        <label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required />
+        <button type="submit" class="primary">로그인</button>
+      </form>
+      <section id="workspace" hidden>
+        <p id="scope" class="evaluation-notice" hidden></p>
+        <div class="evaluation-actions">
+          <label for="route">주행</label><select id="route"></select>
+          <button type="button" id="logout">로그아웃</button>
+        </div>
+        <div class="evaluation-layout">
+          <section class="evaluation-card">
+            <h2>주행 모자이크</h2>
+            <p id="media-state"></p>
+            <video id="player" controls playsinline preload="metadata" hidden></video>
+            <div class="evaluation-actions" id="frame-picker" hidden>
+              <label for="frame">실제 영상 프레임</label><select id="frame"></select>
+            </div>
+            <p id="frame-position" aria-live="off"></p>
+            <details><summary>검수 가능한 영상 구간</summary><ul id="coverage"></ul></details>
+          </section>
+          <section class="evaluation-card">
+            <h2>내 관찰 기록</h2>
+            <p id="revision"></p>
+            <p id="review-burden-note" hidden>저장할 때 이 주행의 전경 검수 시간과 조작 횟수를 함께 남깁니다.</p>
+            <p id="v1-export" hidden></p>
+            <ul id="observations"></ul>
+            <form id="observation" hidden>
+              <fieldset id="observation-fields">
+                <legend id="entry-heading">관찰 추가</legend>
+                <p>영상에서 위치를 찾고 세 프레임을 지정하세요.</p>
+                <div class="evaluation-actions">
+                  <button type="button" id="mark-start">시작</button>
+                  <button type="button" id="mark-evidence">근거</button>
+                  <button type="button" id="mark-end">종료</button>
+                </div>
+                <p id="marks"></p>
+                <label for="event-type">관찰 유형</label><select id="event-type" required></select>
+                <label for="actor">관련 Actor 묘사 (선택)</label><input id="actor" maxlength="120" />
+                <label for="actor-id">확인한 Actor ID (선택)</label><input id="actor-id" type="number" min="1" step="1" />
+                <label for="worth">검수할 가치</label>
+                <select id="worth"><option value="unconfirmed">미확인</option><option value="yes">있음</option><option value="no">없음</option></select>
+                <label for="official">공식 실패에 대한 내 확인</label>
+                <select id="official"><option value="unconfirmed">미확인</option><option value="confirmed">별도 보유 근거로 확인함</option></select>
+                <label for="deferred"><input id="deferred" type="checkbox" />판단 보류</label>
+                <label for="note">관찰 근거 메모</label><textarea id="note" maxlength="600"></textarea>
+                <div class="evaluation-actions">
+                  <button type="submit" class="primary" id="save">관찰 저장</button>
+                  <button type="button" id="clear">입력 초기화</button>
+                </div>
+              </fieldset>
+            </form>
+            <div id="completion" hidden>
+              <label for="coverage-confirm"><input type="checkbox" id="coverage-confirm" />표시된 가시 구간을 검수했습니다.</label>
+              <button type="button" class="primary" id="complete">검수 완료</button>
+            </div>
+            <button type="button" id="reopen" hidden>검수 다시 열기</button>
+            <details><summary>저장·변경 이력</summary><ol id="history"></ol></details>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

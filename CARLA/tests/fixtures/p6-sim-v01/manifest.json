@@ -1,0 +1,67 @@
+{
+  "schema": "phase6/v0.1",
+  "data_role": "evaluation_only",
+  "source_kind": "synthetic_producer_fixture",
+  "evaluation_batch_id": "12345678123456781234567812345678",
+  "evaluation_run_id": "8305248bc27c5a3787450035f1ef9862",
+  "attempt_id": "fixture-attempt-001",
+  "route_id": 17569,
+  "coordinate_frames": {
+    "carla_world": {
+      "origin": "CARLA map origin",
+      "axes": [
+        "map_x",
+        "map_y",
+        "up"
+      ],
+      "unit": "m",
+      "handedness": "left",
+      "source": "CARLA world snapshot"
+    },
+    "carla_ego_actor": {
+      "origin": "ego actor origin",
+      "axes": [
+        "forward",
+        "right",
+        "up"
+      ],
+      "unit": "m",
+      "handedness": "left",
+      "source": "CARLA actor snapshot transform"
+    },
+    "tfv6_plan_ego": {
+      "origin": "TFv6 planning reference",
+      "axes": [
+        "forward",
+        "right"
+      ],
+      "unit": "m",
+      "source": "pinned LEAD CARLA-ego planning labels",
+      "world_transform": null,
+      "world_transform_missing_reason": "estimated model reference pose not observed"
+    }
+  },
+  "capture_state": "complete",
+  "files": {
+    "observations.jsonl": {
+      "bytes": 7038,
+      "sha256": "ffff5afb2ad31c6cbd08b147fa23ad91bd832e482a3aa3fa8f3f48b1a1db0abd"
+    },
+    "predictions.jsonl": {
+      "bytes": 3126,
+      "sha256": "a3763c184d05780cda3363c8f7812b361d39d9d4638c1d398636b4844bfca165"
+    },
+    "controls.jsonl": {
+      "bytes": 6347,
+      "sha256": "e81b5b2602510542e84eaedf3e0ea19975ef58c2d0c654225bfb90c7a192f335"
+    },
+    "exposures.jsonl": {
+      "bytes": 3258,
+      "sha256": "025551e5bcc1ef6e7a172f454ceb4cbd61fc46a69b3a7a6df0fb8851ce76ae29"
+    },
+    "official_events.jsonl": {
+      "bytes": 973,
+      "sha256": "981a389672f9582122711fa441e7e4b369a298e55062b6bc42b45ae0fdd21ac7"
+    }
+  }
+}
