@@ -104,3 +104,5 @@ ScaleDrive, BridgeDrive, DRIFT, SimLingo는 후속 연구 참고 후보이며 �
 **Phase 4 완료.** 학습 서버가 공식 LEAD-123D 일부를 직접 다운로드했고, A5000 Single GPU와 3-GPU DDP에서 BF16 fine-tuning과 가중치 업데이트를 검증했다. 새 체크포인트의 SHA-256을 대조해 E2E PC로 옮긴 뒤 CARLA Town04·Town07의 공식 경로를 모두 100점으로 완주했다. 소규모 진단 validation의 weighted loss는 0.09328에서 0.11156으로 증가했다. [학습 환경과 데이터](docs/14_TRAINING_ENVIRONMENT_AND_DATASET.md) · [TFv6 학습 구조](docs/15_TFV6_TRAINING_PIPELINE.md) · [Fine-tuning과 CARLA 실측](docs/16_FINE_TUNING_BASELINE_VERIFICATION.md)
 
 **Phase 5 품질 관리 파이프라인을 검증했다.** 실제 Expert 원본을 서버에서 검수하고 승인된 정확한 Scene·View로 TFv6를 학습한 뒤 두 공식 CARLA 회귀 경로를 100점으로 완주했다. 연구용 Dataset은 검수 중이다. [운영 방법](Data/README.md) · [실측과 미검증 항목](docs/22_PHASE5_END_TO_END_VERIFICATION.md)
+
+**Phase 5.2 진행 중.** 8-GPU 학습 서버에서 고정 환경과 공식 데이터 기반 1·2·4·8 GPU 학습을 검증했다. 기준 서버의 실제 발행본 전송과 새 체크포인트의 CARLA 회귀는 통합 검증 항목으로 남아 있다. [다중 서버 구성](docs/24_MULTI_SERVER_ARCHITECTURE.md) · [검증 기록](docs/28_PHASE5_2_VERIFICATION.md)
